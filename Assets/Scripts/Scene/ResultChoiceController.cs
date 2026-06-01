@@ -21,6 +21,9 @@ namespace BugElimination
         public Button buttonA;                   // "还是快点把bug消除好了"
         public Button buttonB;                   // "把bug调出来看看"
 
+        [Header("结局B特效")]
+        public GameObject boguRotating;          // 结局B激活的旋转图片
+
         private bool _triggered;
 
         private void Start()
@@ -79,6 +82,9 @@ namespace BugElimination
             dialogueManager.dialoguePanel.SetActive(true);
             dialogueManager.onDialogueEnd += OnBranchEnd;
             dialogueManager.StartDialogue(choiceBDialogue);
+
+            if (boguRotating != null)
+                boguRotating.SetActive(true);
         }
 
         /// <summary>

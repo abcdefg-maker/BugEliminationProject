@@ -17,7 +17,7 @@ namespace BugElimination
 
         [Header("�Ի�ϵͳ")]
         public DialogueManager dialogueManager;
-        public List<NPCDialogueStage> dialogueStages = new List<NPCDialogueStage>();
+        public List<DialogueStageEntry> dialogueStages = new List<DialogueStageEntry>();
 
         [Header("������Ϊ")]
         public string triggerFlagAfterTalk; // �Ի����Զ����õľ����־����Ϊ�գ�
@@ -26,18 +26,6 @@ namespace BugElimination
 
         private bool _isTalking = false;
         private bool _hasMoved = false;
-
-        [System.Serializable]
-        public class NPCDialogueStage : IDialogueStage
-        {
-            public string unlockFlag;
-            public bool requireUnlock;
-            public DialogueData dialogue;
-
-            string IDialogueStage.UnlockFlag => unlockFlag;
-            bool IDialogueStage.RequireUnlock => requireUnlock;
-            DialogueData IDialogueStage.Dialogue => dialogue;
-        }
 
         private void OnTriggerEnter2D(Collider2D other)
         {

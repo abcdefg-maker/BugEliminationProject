@@ -6,20 +6,8 @@ namespace BugElimination
     public class MultiDialogueTrigger : MonoBehaviour
     {
         [Header("�Ի�ϵͳ����")]
-        public DialogueManager dialogueManager;    // ��� DialogueManager
-        public List<DialogueStage> dialogueStages; // ��ζԻ�
-
-        [System.Serializable]
-        public class DialogueStage : IDialogueStage
-        {
-            public string unlockFlag;
-            public bool requireUnlock;
-            public DialogueData dialogueData;
-
-            string IDialogueStage.UnlockFlag => unlockFlag;
-            bool IDialogueStage.RequireUnlock => requireUnlock;
-            DialogueData IDialogueStage.Dialogue => dialogueData;
-        }
+        public DialogueManager dialogueManager;          // ��� DialogueManager
+        public List<DialogueStageEntry> dialogueStages;  // ��ζԻ�
 
         private void OnTriggerEnter2D(Collider2D other)
         {
