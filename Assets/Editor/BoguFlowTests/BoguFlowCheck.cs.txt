@@ -1,0 +1,828 @@
+/*
+ * @Author: your name
+ * @Description: 仅在独立测试版中模拟波咕的移动、对话、小游戏和结局选择
+ * @Date: 2026-12-14 16:03:51
+ */
+#if BOGU_FLOW_SANDBOX
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using System.Reflection;
+using UnityEngine;
+using System.Text.RegularExpressions;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using BugElimination;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+namespace BugElimination
+{
+    // 仅向测试副本注入方向键、R 和对话点击，沿用原游戏的输入判断。
+    internal static class Input
+    {
+        // 当前帧的水平和竖直输入。
+        internal static Vector2 axis;
+        // 交互键和对话点击只保持一帧。
+        internal static bool r, click;
+        // 为玩家移动提供方向。
+        public static float GetAxisRaw(string s) => s == "Horizontal" ? axis.x : axis.y;
+        // 仅模拟工作交互键。
+        public static bool GetKeyDown(KeyCode key) => key == KeyCode.R && r;
+        // 对话打字结束后模拟左键。
+        public static bool GetMouseButtonDown(int b) => b == 0 && click;
+    }
+}
+
+// 桥接层，在游戏读取输入前按当前状态规划本帧操作，保留实际碰撞和剧情触发。
+[DefaultExecutionOrder(-10000)]
+public sealed class BoguFlowCheck : MonoBehaviour
+{
+    // 读取本轮构建或测试的启动参数。
+    static string Arg(string key, string d = "")
+    {
+        var a = Environment.GetCommandLineArgs();
+        int i = Array.IndexOf(a, key);
+        return i >= 0 && i + 1 < a.Length ? a[i + 1] : d;
+    }
+
+#if UNITY_EDITOR
+    // 只有编辑器启动的副本可构建测试版，正式项目中没有该入口。
+    public static void BuildCheck()
+    {
+        VerifySandbox();
+        if (!Application.isBatchMode || new DirectoryInfo(Application.dataPath).Parent.Parent.Name != "BoguFlow-" + Arg("-qaId"))
+            throw new InvalidOperationException("Refusing to build outside the test copy.");
+        var names = EditorBuildSettings.scenes.Where(i => i.enabled).Select(i => i.path).ToArray();
+        if (names.Length == 0 || !names[0].EndsWith("/MainMenu.unity"))
+            throw new InvalidOperationException("MainMenu must be the first enabled scene.");
+        var report = BuildPipeline.BuildPlayer(names, Arg("-bundle"), EditorUserBuildSettings.activeBuildTarget, BuildOptions.Development);
+        Debug.Log("[CHECK_BUILD] " + report.summary.result + " errors=" + report.summary.totalErrors + " warnings=" + report.summary.totalWarnings);
+        if (report.summary.totalErrors != 0 || report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
+            throw new InvalidOperationException("Test player build failed.");
+    }
+
+#endif
+    // 校验独立的产品名、公司名与磁盘目录，任何一项不匹配都拒绝启动。
+    static void VerifySandbox()
+    {
+        string id = Arg("-qaId");
+        var directory = new DirectoryInfo(Application.persistentDataPath);
+        if (!Regex.IsMatch(id, "^Run[a-f0-9]{32}$") || Application.productName != id ||
+            Application.companyName != "BoguFlowQA" || directory.Name != id ||
+            directory.Parent?.Name != "BoguFlowQA" ||
+            (directory.Exists && (directory.Attributes & FileAttributes.ReparsePoint) != 0))
+            throw new InvalidOperationException("Unexpected QA identity or save location: " + directory.FullName);
+    }
+
+    // 首个场景加载前隔离同轮的上一条路线存档，防止复用旧进度。
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void Init()
+    {
+        try
+        {
+            VerifySandbox();
+            string branch = Arg("-flow");
+            if (branch != "A" && branch != "B")
+                throw new InvalidOperationException("Missing route.");
+            string save = Path.Combine(Application.persistentDataPath, "sceneStates.json");
+            if (File.Exists(save))
+                File.Move(save, save + "." + Guid.NewGuid().ToString("N"));
+            var root = new GameObject("Bogu flow test");
+            DontDestroyOnLoad(root);
+            root.AddComponent<BoguFlowCheck>();
+        }
+        catch (Exception e)
+        {
+            Debug.LogException(e);
+            Application.Quit(66);
+        }
+    }
+
+    // 只读剧情、对话和触发器的私有状态。
+    static T Read<T>(object o, string f)
+    {
+        var field = o.GetType().GetField(f, BindingFlags.NonPublic | BindingFlags.Instance);
+        if (field == null) throw new MissingFieldException(o.GetType().Name, f);
+        return (T)field.GetValue(o);
+    }
+    // 查找当前场景中参与交互的实例。
+    static T First<T>()
+        where T : UnityEngine.Object => UnityEngine.Object.FindFirstObjectByType<T>();
+    // 读取持久化剧情管理器。
+    static GameStateManager G => GameStateManager.Instance;
+    // 主菜单尚未创建状态管理器时记作第零天。
+    static int Day => G ? G.currentDay : 0;
+
+    // 按游戏原有判断条件选择下一步。
+    static bool Flag(string k) => G && G.CheckFlag(k);
+    // 稳定排序便于比较不同帧的剧情状态。
+    static string Flags => G ? string.Join(",", Read<HashSet<string>>(G, "flags").OrderBy(f => f)) : "-";
+
+    // 当前场景、结局分支和已记录的进度快照。
+    string scene = "", branch, lastDialogue = "", lastState = "";
+    // 各阶段计数以及报告需要的错误、分支和交互统计。
+    int actionAge = 0, loaded = -1, age, works, clears, deaths, frames, errors, warns, yWarn, rayFails, choice, replay, dialogues;
+    // 使用实际时间限制单次测试时长。
+    float entered, started;
+    // 控制单帧输入、错误选区、死亡和片尾的重复触发。
+    bool done, waiting, attemptedBad, completed = false, sawDeath = false;
+    // 场景切换后重新绑定角色和对话组件。
+    Player player;
+    // 当前活动的剧情窗口。
+    DialogueManager dm;
+    // 按角色碰撞体中心规划路线。
+    Vector2 pos => player ? (Vector2)player.GetComponent<Collider2D>().bounds.center : Vector2.zero;
+
+    // 当前目标、行走路径及下一步索引。
+    List<Vector2> path;
+    // 下一段路径点的索引。
+    int pi;
+    // 更换目标时重新规划。
+    string plan = "";
+    // 上帧位置用于判断受阻。
+    Vector2 oldpos;
+    // 连续未移动时重新规划。
+    int idleSteps;
+    // 重试后只在危险状态且追击范围有效时记录怪物的真实移动。
+    Vector3? retryOrigin;
+    // 同一轮只记录一次恢复追击。
+    bool resumed;
+
+    // 只调整测试进程的帧率和窗口，订阅运行日志。
+    public void Awake()
+    {
+        branch = Arg("-flow");
+        started = Time.realtimeSinceStartup;
+        Application.runInBackground = true;
+        QualitySettings.vSyncCount = 0;
+        Application.targetFrameRate = -1;
+        Screen.SetResolution(1920, 1080, FullScreenMode.Windowed);
+        Application.SetStackTraceLogType(LogType.Log, StackTraceLogType.None);
+        Application.SetStackTraceLogType(LogType.Warning, StackTraceLogType.None);
+        Application.logMessageReceived += OnLog;
+        Log("BEGIN " + branch + " save=" + Application.persistentDataPath + " screen=" + Screen.width + "x" + Screen.height);
+    }
+
+    // 玩家退出时解除日志监听。
+    void OnDestroy() => Application.logMessageReceived -= OnLog;
+    // 分类统计玩家日志，异常保留原始调用栈。
+    void OnLog(string text, string trace, LogType t)
+    {
+        if (t == LogType.Warning)
+        {
+            warns++;
+            if (text.Contains("yVelocity"))
+                yWarn++;
+        }
+
+        if (t == LogType.Error || t == LogType.Assert || t == LogType.Exception)
+            errors++;
+    }
+
+    // 每一条操作记录都带帧号、场景和天数。
+    void Log(string msg) => Debug.Log("[FLOW] " + frames + " " + scene + " day=" + Day + " " + msg);
+    // 记录唯一终态并退出独立玩家进程。
+    void End(string reason, int n)
+    {
+        if (done)
+            return;
+        done = true;
+        Log($"END {reason} runs={works} solved={clears} dialogues={dialogues} branch={choice} deaths={deaths}" +
+            $" flags={lastState} errors={errors} warnings={warns} yVelocity={yWarn} rayFailures={rayFails} pos={pos}");
+        Application.Quit(n);
+    }
+
+    // 场景切换或重载时清除旧目标、旧路线和组件引用。
+    void OnLevel(Scene sc)
+    {
+        loaded = sc.handle;
+        scene = sc.name;
+        entered = Time.realtimeSinceStartup;
+        age = 0;
+        lastDialogue = "";
+        waiting = false;
+        path = null;
+        plan = "";
+        idleSteps = 0;
+        lastState = "";
+        player = null;
+        dm = null;
+        sawDeath = false;
+        Time.captureDeltaTime = 0;
+        Log("ENTER flags=" + Flags);
+    }
+
+    // 记录触发区域和关键对象，扫描场景中缺失的脚本。
+    void Describe()
+    {
+        dm = UnityEngine.Object.FindFirstObjectByType<DialogueManager>(FindObjectsInactive.Include);
+        player = First<Player>();
+        if (scene == "OfficeScene")
+            Log("OFFICE label=" + First<WorkSceneTrigger>().RLabel.activeInHierarchy + " actor=" + (G.Rlabel ? G.Rlabel.name : "null") + " boss=" + (G.Boss ? G.Boss.name : "null"));
+        Log("READY player=" + pos + " flags=" + Flags + " size=" + Screen.width + "x" + Screen.height);
+        foreach (var c in FindObjectsByType<Collider2D>(FindObjectsSortMode.None).Where(c => c.isTrigger))
+        {
+            Log("TRIGGER " + c.name + " center=" + c.bounds.center + " size=" + c.bounds.size);
+        }
+
+        foreach (var g in SceneManager.GetActiveScene().GetRootGameObjects())
+            foreach (var tr in g.GetComponentsInChildren<Transform>(true))
+                if (tr.GetComponents<Component>().Any(c => !c))
+                    Log("MISSING SCRIPT " + tr.name);
+    }
+
+    // 先清空上帧输入，再按场景和剧情标记分派一个操作。
+    void Update()
+    {
+        if (done)
+            return;
+        try
+        {
+            BugElimination.Input.axis = Vector2.zero;
+            BugElimination.Input.click = BugElimination.Input.r = false;
+            frames++;
+            var sc = SceneManager.GetActiveScene();
+            if (sc.handle != loaded)
+                OnLevel(sc);
+            // 帧数、耗时和异常总量均有上限，避免卡死。
+            if (frames > 100000 || Time.realtimeSinceStartup - started > 180 || errors > 6000)
+            {
+                End("LIMIT", 20);
+                return;
+            }
+
+            if (Time.realtimeSinceStartup - entered < 0.32f)
+            {
+                System.Threading.Thread.Sleep(6);
+                return;
+            }
+
+            Time.captureDeltaTime = scene == "ThanksScene" ? .1f : .02f;
+            age++;
+            if (age == 1)
+            {
+                Describe();
+                return;
+            }
+
+            if (age < 5 || waiting)
+                return;
+            string currentFlags = Flags;
+            if (currentFlags != lastState)
+            {
+                lastWait = -1;
+                lastState = currentFlags;
+                Log("STATE " + currentFlags + " player=" + pos);
+            }
+
+            // 回到主菜单后可继续验证同一进程再次开始。
+            if (scene == "MainMenu")
+            {
+                if (completed)
+                {
+                    if (replay == 0)
+                    {
+                        Log("CREDITS_RETURN " + branch + " flags=" + Flags);
+                        if (Arg("-replay") == "yes")
+                        {
+                            replay = 1;
+                            Press(GameObject.Find("StartButton").GetComponent<Button>());
+                            waiting = true;
+                            return;
+                        }
+
+                        End("COMPLETE", 0);
+                        return;
+                    }
+                }
+
+                Press(GameObject.Find("StartButton").GetComponent<Button>());
+                waiting = true;
+                return;
+            }
+
+            if (scene == "OfficeScene" && replay == 1)
+            {
+                if (age > 48)
+                {
+                    bool reset = Day == 1 && Flag("CanTalkToBossDay1") && !Flag("InDanger") && !Flag("CanLeave") && !Flag("ArriveExit");
+                    Log("RESTART_OK=" + reset);
+                    Log("RESTART day=" + Day + " flags=" + Flags + " startingDialogue=" + (dm && dm.canvasForDialogue.activeInHierarchy));
+                    End("RESTART_CHECK", 0);
+                }
+
+                return;
+            }
+
+            // 真实等待片尾结束，超时视为未完成。
+            if (scene == "ThanksScene")
+            {
+                if (!completed)
+                {
+                    completed = true;
+                    Log("CREDITS_REACHED " + branch + " choice=" + choice);
+                }
+
+                if (age > 4500)
+                    End("CREDITS_TIMEOUT", 21);
+                return;
+            }
+
+            if (scene == "WorkScene")
+            {
+                Work();
+                return;
+            }
+
+            if (scene == "PuzzleScene")
+            {
+                var m = First<ChasePlayerWithDeathTMP>();
+                if (m.deathPanel && m.deathPanel.activeSelf)
+                {
+                    if (!sawDeath)
+                    {
+                        deaths++;
+                        sawDeath = true;
+                        Log("CAUGHT player=" + pos + " monster=" + m.transform.position + " range=" + m.chaseRange);
+                    }
+
+                    Time.captureDeltaTime = 0;
+                    System.Threading.Thread.Sleep(8);
+                    if (deaths > 2)
+                        End("CHASE_STOP", 29);
+                    return;
+                }
+
+                if (deaths > 0 && Flag("InDanger") && m.chaseRange > 0 && !resumed && !Flag("ArriveExit"))
+                {
+                    retryOrigin ??= m.transform.position;
+                    if (Vector3.Distance(retryOrigin.Value, m.transform.position) > .2f)
+                    {
+                        resumed = true;
+                        Log("CHASE_RESUMED range=" + m.chaseRange);
+                    }
+                }
+
+                if (age % 180 == 0 || age == 5 || age == 30)
+                    Log("CHASE player=" + pos + " monster=" + m.transform.position + " range=" + m.chaseRange);
+            }
+
+            if (!dm)
+                dm = First<DialogueManager>();
+            // 只在文字显示完成后推进对话。
+            if (dm && dm.canvasForDialogue.activeInHierarchy && dm.dialoguePanel.activeInHierarchy)
+            {
+                DialogueData d = Read<DialogueData>(dm, "currentDialogue");
+                if (d)
+                {
+                    if (lastDialogue != d.name)
+                    {
+                        lastDialogue = d.name;
+                        dialogues++;
+                        Log("DIALOGUE " + d.name + " lines=" + d.lines.Count + " pos=" + pos);
+                    }
+
+                    if (!Read<bool>(dm, "isTyping") && age % 4 == 0)
+                        BugElimination.Input.click = true;
+                    if (age > 18000)
+                        End("DIALOGUE_TIMEOUT", 22);
+                    path = null;
+                    plan = "";
+                    return;
+                }
+            }
+
+            lastDialogue = "";
+            // 等到选择面板激活后点击对应结局。
+            if (scene == "ResultScene")
+            {
+                var r = First<ResultChoiceController>();
+                if (r && r.choicePanel.activeInHierarchy && choice == 0)
+                {
+                    if (actionAge++ < 4)
+                        return;
+                    Log("CHOICE_UI A=" + r.buttonA.IsActive() + " B=" + r.buttonB.IsActive() + " panel=" + r.choicePanel.name);
+                    choice = branch == "B" ? 2 : 1;
+                    Log("CHOICE " + branch);
+                    Press(choice == 2 ? r.buttonB : r.buttonA);
+                    return;
+                }
+
+                if (age > 9000)
+                    End("RESULT_TIMEOUT", 23);
+                return;
+            }
+
+            if (scene == "OfficeScene")
+            {
+                if (Day == 1)
+                {
+                    if (Flag("CanTalkToBossDay1"))
+                        Walk("Boss");
+                    else if (Flag("CanTalkToWang?Day1"))
+                        Walk("Wang");
+                    else if (Flag("CanEnterWorkScene"))
+                        Computer();
+                    else if (!Flag("Day1End"))
+                        Stall();
+                }
+                else if (Day == 2)
+                {
+                    if (Flag("Day2Start"))
+                        Walk("Day2Start");
+                    else if (Flag("SelfTalkDay2"))
+                        Walk("Day2End");
+                    else if (!Flag("Day2End"))
+                        Computer();
+                }
+                else if (Day == 4)
+                {
+                    if (Flag("Day4"))
+                        Walk("Wang");
+                    else if (Flag("CanTalkToBossDay4"))
+                        Walk("Boss");
+                    else if (Flag("CanTalkToWangDay4"))
+                        Walk("Wang");
+                    else
+                        Stall();
+                }
+                else
+                    Stall();
+                return;
+            }
+
+            if (scene == "MessScene")
+            {
+                if (!Flag("CanEnterWorkScene"))
+                    Walk("Day3Start");
+                else
+                    Computer();
+                return;
+            }
+
+            if (scene == "PuzzleScene")
+            {
+                if (deaths > 0 && age < 120)
+                    return;
+                if (Flag("SelfTalkDay3"))
+                    Walk("Day3Mid");
+                else if (Flag("CanLeave"))
+                    Walk(First<SceneTransition>().name);
+                else if (Arg("-death") == "yes" && deaths == 0 && Flag("InDanger"))
+                {
+                    if (age > 3500)
+                        End("NO_CAPTURE", 24);
+                }
+                else
+                    Walk("Day3End");
+                return;
+            }
+
+            Stall();
+        }
+        catch (Exception e)
+        {
+            Log("HARNESS " + e);
+            End("HARNESS_STOP", 25);
+        }
+    }
+
+    // 记录没有可用操作时的起始帧。
+    int lastWait = -1;
+    // 等待剧情切换并报告超时。
+    void Stall()
+    {
+        if (Flag("Result") || Flag("Thanks"))
+            return;
+        if (lastWait < 0)
+            lastWait = frames;
+        if (frames - lastWait > 350)
+            End("NO_PROGRESS", 26);
+    }
+
+    // 进入电脑触发区后按 R，通过确认按钮进入工作场景。
+    void Computer()
+    {
+        var w = First<WorkSceneTrigger>();
+        if (w.confirmPanel.activeInHierarchy)
+        {
+            Log("CONFIRM R-label=" + w.RLabel.activeInHierarchy + " required=" + Flag(w.requiredFlag));
+            Press(w.yesButton);
+            waiting = true;
+            return;
+        }
+
+        if (Read<bool>(w, "isPlayerNearby"))
+        {
+            if (age % 5 == 0)
+                BugElimination.Input.r = true;
+            if (age > 6000)
+                End("R_TIMEOUT", 27);
+        }
+        else
+            Walk(w.name);
+    }
+
+    // 命中屏幕坐标最上层的交互对象。
+    GameObject Top(Vector2 point)
+    {
+        var hits = new List<RaycastResult>();
+        EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, hits);
+        return hits.Count > 0 ? hits[0].gameObject : null;
+    }
+
+    // 检查可交互状态和射线命中，禁止穿过遮挡直接触发按钮。
+    void Press(Button b)
+    {
+        Canvas.ForceUpdateCanvases();
+        if (!b || !b.IsInteractable() || !b.gameObject.activeInHierarchy)
+            throw new Exception("Button inactive");
+        var r = (RectTransform)b.transform;
+        Vector2 point = RectTransformUtility.WorldToScreenPoint(null, r.TransformPoint(r.rect.center));
+        var hit = Top(point);
+        bool ok = hit && hit.GetComponentInParent<Button>() == b;
+        Log("BUTTON " + b.name + " at=" + point + " hit=" + (hit ? hit.name : "none") + " valid=" + ok);
+        // 中心点受遮挡时再采样按钮内部其他位置。
+        if (!ok)
+        {
+            foreach (var dx in new[] { -.32f, .32f, 0f })
+            {
+                foreach (var dy in new[] { -.32f, .32f, 0f })
+                {
+                    Vector2 sample = RectTransformUtility.WorldToScreenPoint(null, r.TransformPoint(r.rect.center + new Vector2(dx * r.rect.width, dy * r.rect.height)));
+                    var go = Top(sample);
+                    if (go && go.GetComponentInParent<Button>() == b)
+                    {
+                        hit = go;
+                        ok = true;
+                        point = sample;
+                        break;
+                    }
+                }
+
+                if (ok)
+                    break;
+            }
+
+            if (ok)
+                Log("ALTERNATE_BUTTON_HIT " + b.name + " point=" + point);
+            else
+                rayFails++;
+        }
+
+        if (!ok)
+            throw new Exception("Button raycast miss: " + b.name);
+        ExecuteEvents.ExecuteHierarchy(hit, new PointerEventData(EventSystem.current) { position = point, button = PointerEventData.InputButton.Left }, ExecuteEvents.pointerClickHandler);
+    }
+
+    // 按实际字符屏幕位置模拟选择和删除，验证字符串变化。
+    void Work()
+    {
+        var w = First<StringSelectionHandler>();
+        if (age == 5)
+        {
+            works++;
+            Log("TASK input=" + w.originalString.Replace("\n", "/") + " target=" + w.targetString);
+        }
+
+        if (age > 1800)
+        {
+            End("TASK_TIMEOUT", 28);
+            return;
+        }
+
+        if (!w.sequenceText.gameObject.activeInHierarchy || age % 12 != 6 || (attemptedBad && age < 47))
+            return;
+        w.sequenceText.ForceMeshUpdate();
+        Canvas.ForceUpdateCanvases();
+        if (string.IsNullOrEmpty(w.targetString))
+        {
+            End("EMPTY_TARGET", 34);
+            return;
+        }
+
+        int i = w.originalString.IndexOf(w.targetString, StringComparison.Ordinal);
+        if (i < 0)
+            return;
+        bool bad = !attemptedBad && Arg("-bad") == "yes";
+        if (bad)
+        {
+            // 选择与目标等长的错误片段，不跨行，也不假设首段一定错误。
+            i = -1;
+            for (int k = 0; k + w.targetString.Length <= w.originalString.Length; k++)
+            {
+                var part = w.originalString.Substring(k, w.targetString.Length);
+                if (part != w.targetString && !part.Contains("\n"))
+                {
+                    i = k;
+                    break;
+                }
+            }
+
+            if (i < 0)
+            {
+                End("INVALID_SAMPLE_UNAVAILABLE", 33);
+                return;
+            }
+
+            attemptedBad = true;
+        }
+
+        // 将字符中心转换到画布对应的屏幕坐标。
+        Vector2 Point(int k)
+        {
+            var c = w.sequenceText.textInfo.characterInfo[k];
+            return RectTransformUtility.WorldToScreenPoint(null, w.sequenceText.transform.TransformPoint((c.bottomLeft + c.topRight) * .5f));
+        }
+
+        Vector2 start = Point(i), end = Point(i + w.targetString.Length - 1);
+        var hit = Top(start);
+        bool valid = hit && hit.GetComponentInParent<StringSelectionHandler>() == w;
+        if (!valid)
+        {
+            rayFails++;
+            throw new Exception("Character raycast miss " + start + " hit=" + (hit ? hit.name : "none"));
+        }
+        Log("SELECT " + i + " start=" + start + " end=" + end + " hit=" + (hit ? hit.name : "none") + " valid=" + valid);
+        // 按下、拖动、抬起后通过原有删除按钮提交选择。
+        var e = new PointerEventData(EventSystem.current)
+        {
+            position = start,
+            button = PointerEventData.InputButton.Left
+        };
+        ExecuteEvents.ExecuteHierarchy(hit, e, ExecuteEvents.pointerDownHandler);
+        e.position = end;
+        ExecuteEvents.Execute(w.gameObject, e, ExecuteEvents.dragHandler);
+        ExecuteEvents.Execute(w.gameObject, e, ExecuteEvents.pointerUpHandler);
+        string orig = w.originalString;
+        Press(GameObject.Find("Delete").GetComponent<Button>());
+        if (bad)
+        {
+            Log("INVALID_UNCHANGED=" + (orig == w.originalString));
+            return;
+        }
+
+        if (w.originalString == orig)
+        {
+            End("NO_DELETE", 30);
+            return;
+        }
+
+        if (!w.originalString.Contains(w.targetString))
+        {
+            clears++;
+            Log("TASK_SOLVED " + clears);
+        }
+    }
+
+    // 复用寻路时的碰撞查询缓冲区。
+    readonly Collider2D[] hits = new Collider2D[32];
+    // 按实际碰撞体规划移动，只向角色提供水平与垂直方向键。
+    List<Vector2> Route(Collider2D target, float margin, bool escape)
+    {
+        var start = pos;
+        var me = player.GetComponent<Collider2D>();
+        float radius = me.bounds.extents.x;
+        var q = new Queue<Vector2Int>();
+        var prev = new Dictionary<Vector2Int, Vector2Int>();
+        q.Enqueue(Vector2Int.zero);
+        prev.Add(Vector2Int.zero, Vector2Int.zero);
+        var cf = new ContactFilter2D();
+        cf.useTriggers = false;
+        float grid = scene == "PuzzleScene" ? .25f : .15f;
+        Vector2 At(Vector2Int k) => start + new Vector2(k.x * grid, k.y * grid);
+        Vector2Int[] dirs =
+        {
+            Vector2Int.right,
+            Vector2Int.down,
+            Vector2Int.up,
+            Vector2Int.left,
+            new Vector2Int(1, 1),
+            new Vector2Int(-1, 1),
+            new Vector2Int(1, -1),
+            new Vector2Int(-1, -1)
+        };
+        float best = 99999;
+        // 使用有界八方向广度优先搜索绕开实际墙体。
+        while (q.Count > 0 && prev.Count < 150000)
+        {
+            var k = q.Dequeue();
+            var u = At(k);
+            float d = Vector2.Distance(target.ClosestPoint(u), u);
+            best = Mathf.Min(best, d);
+            if (escape ? d > radius + .55f : d < (margin > 0.04f ? .01f : radius - .17f))
+            {
+                var result = new List<Vector2>();
+                while (k != Vector2Int.zero)
+                {
+                    result.Add(At(k));
+                    k = prev[k];
+                }
+
+                result.Reverse();
+                return result;
+            }
+
+            // 按物理层碰撞规则筛选相邻网格。
+            foreach (var dir in dirs)
+            {
+                var n = k + dir;
+                if (prev.ContainsKey(n))
+                    continue;
+                var v = At(n);
+                if (scene == "PuzzleScene" && (v.x < -7f || v.x > 35f || v.y < -20f || v.y > 56f))
+                    continue;
+                if (Mathf.Abs(n.x * grid) > 70 || Mathf.Abs(n.y * grid) > 78)
+                    continue;
+                prev.Add(n, k);
+                bool ok = true;
+                int count = Physics2D.OverlapCircle(v, radius + margin, cf, hits);
+                for (int i = 0; i < count; i++)
+                {
+                    var c = hits[i];
+                    if (c != me && c.gameObject != player.gameObject && !c.isTrigger && !Physics2D.GetIgnoreLayerCollision(c.gameObject.layer, player.gameObject.layer) && !c.GetComponent<ChasePlayerWithDeathTMP>())
+                    {
+                        ok = false;
+                        break;
+                    }
+                }
+
+                if (ok)
+                    q.Enqueue(n);
+            }
+        }
+
+        Log("ROUTE_UNAVAILABLE target=" + target.name + " best=" + best + " margin=" + margin + " seen=" + prev.Count);
+        return null;
+    }
+
+    // 记录是否需要先离开触发区及重试次数。
+    bool leaving;
+    // 每个目标单独限制重新规划次数。
+    int replans;
+    // 按路径模拟方向键，受阻时限制重新规划次数。
+    void Walk(string name)
+    {
+        var target = GameObject.Find(name).GetComponent<Collider2D>();
+        if (!target || !player)
+            throw new Exception("No player or target " + name);
+        if (plan != name)
+        {
+            plan = name;
+            path = null;
+            replans = 0;
+            idleSteps = 0;
+            leaving = player.GetComponent<Collider2D>().IsTouching(target);
+            Log("WALK " + name + " from=" + pos + " to=" + target.bounds.center + " inside=" + leaving);
+        }
+
+        if ((pos - oldpos).sqrMagnitude < .000025f)
+            idleSteps++;
+        else
+            idleSteps = 0;
+        oldpos = pos;
+        // 路径耗尽或角色持续受阻时按不同余量重算。
+        if (path == null || idleSteps >= 10)
+        {
+            if (++replans > 14)
+            {
+                End("WALK_STOP " + name, 31);
+                return;
+            }
+
+            idleSteps = 0;
+            pi = 0;
+            path = Route(target, .055f, leaving) ?? Route(target, .003f, leaving) ?? Route(target, -.06f, leaving);
+            if (path == null)
+            {
+                End("UNREACHABLE " + name, 32);
+                return;
+            }
+
+            Log("PATH " + name + " size=" + path.Count + " from=" + pos + " to=" + (path.Count > 0 ? path.Last() : pos) + " exitFirst=" + leaving);
+        }
+
+        float near = scene == "PuzzleScene" ? .14f : .111f;
+        while (pi < path.Count && Vector2.Distance(pos, path[pi]) < near)
+            pi++;
+        if (pi >= path.Count)
+        {
+            path = null;
+            leaving = !leaving;
+            Log("AT_TARGET distance=" + target.Distance(player.GetComponent<Collider2D>()).distance);
+            return;
+        }
+
+        var delta = path[pi] - pos;
+        float Key(float x) => Mathf.Abs(x) < .051f ? 0f : Mathf.Sign(x);
+        BugElimination.Input.axis = new Vector2(Key(delta.x), Key(delta.y));
+        if (age % 160 == 0)
+            Log("MOVING " + name + " from=" + pos + " toward=" + path[pi] + " progress=" + pi + "/" + path.Count);
+        if (age > 16000)
+            End("WALK_TIMEOUT " + name, 35);
+    }
+}
+#endif
