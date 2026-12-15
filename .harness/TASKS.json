@@ -1,0 +1,107 @@
+[
+  {
+    "id": "D01",
+    "phase": "M0",
+    "owner": "backend",
+    "scope": "后端适配可行性",
+    "deps": [],
+    "status": "对齐中"
+  },
+  {
+    "id": "D02",
+    "phase": "M1",
+    "owner": "backend",
+    "scope": "虚拟工程、编译缓存与运行",
+    "deps": [
+      "D01"
+    ],
+    "status": "未开始"
+  },
+  {
+    "id": "B01",
+    "phase": "M1",
+    "owner": "root",
+    "scope": "独立会话、草稿、编译与终端契约",
+    "deps": [],
+    "status": "对齐中"
+  },
+  {
+    "id": "V01",
+    "phase": "M1",
+    "owner": "ui",
+    "scope": "实际场景与模块化预制体",
+    "deps": [],
+    "status": "对齐中"
+  },
+  {
+    "id": "D03",
+    "phase": "M2",
+    "owner": "root",
+    "scope": "编辑权限、版本、存储、检索",
+    "deps": [
+      "B01"
+    ],
+    "status": "未开始"
+  },
+  {
+    "id": "V02",
+    "phase": "M2",
+    "owner": "ui",
+    "scope": "文件导航、编辑、双栏与工具",
+    "deps": [
+      "V01",
+      "D03"
+    ],
+    "status": "未开始"
+  },
+  {
+    "id": "B02",
+    "phase": "M3",
+    "owner": "backend",
+    "scope": "扩展、调试和取消",
+    "deps": [
+      "D02"
+    ],
+    "status": "未开始"
+  },
+  {
+    "id": "V03",
+    "phase": "M3",
+    "owner": "ui",
+    "scope": "调试、双语终端、运行反馈",
+    "deps": [
+      "V02",
+      "B02"
+    ],
+    "status": "未开始"
+  },
+  {
+    "id": "D04",
+    "phase": "M4",
+    "owner": "backend",
+    "scope": "语言能力和保护",
+    "deps": [
+      "B02"
+    ],
+    "status": "未开始"
+  },
+  {
+    "id": "B03",
+    "phase": "M4",
+    "owner": "root",
+    "scope": "外部判定、集成验收",
+    "deps": [
+      "V03",
+      "D04"
+    ],
+    "status": "未开始"
+  },
+  {
+    "id": "Q01",
+    "phase": "M0–4",
+    "owner": "qa",
+    "scope": "独立测试与回归",
+    "deps": [],
+    "status": "对齐中"
+  }
+]

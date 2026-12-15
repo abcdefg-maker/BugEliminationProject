@@ -1,0 +1,27 @@
+{
+  "root": [
+    "Runtime/Contracts",
+    "Runtime/Core",
+    "Runtime/Entry",
+    "*.asmdef",
+    "ThirdParty",
+    ".harness except agent notes"
+  ],
+  "backend": [
+    "Runtime/Backends/CLanguage except asmdef",
+    ".harness/agents/backend*"
+  ],
+  "ui": [
+    "Runtime/UnityUI",
+    "Editor/Design",
+    "Art",
+    "Prefabs",
+    "Scenes",
+    ".harness/agents/ui*"
+  ],
+  "qa": [
+    "Tests except asmdef",
+    ".harness/agents/qa*"
+  ],
+  "unity": "root preflight"
+}

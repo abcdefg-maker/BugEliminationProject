@@ -1,0 +1,4 @@
+tmp/
+LOCKS.local
+reports/*.log
+builds/
