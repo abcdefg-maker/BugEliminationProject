@@ -1,0 +1,19 @@
+{
+  "name": "Bogu.Ide.UnityUI",
+  "rootNamespace": "Bogu.Ide.UnityUI",
+  "references": [
+    "Bogu.Ide.Contracts",
+    "Bogu.Ide.Core",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

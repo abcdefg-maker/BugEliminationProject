@@ -23,5 +23,5 @@
     "Tests except asmdef",
     ".harness/agents/qa*"
   ],
-  "unity": "root preflight"
+  "unity": "free"
 }

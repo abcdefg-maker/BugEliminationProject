@@ -5,7 +5,7 @@
     "owner": "backend",
     "scope": "后端适配可行性",
     "deps": [],
-    "status": "对齐中"
+    "status": "开发中"
   },
   {
     "id": "D02",
@@ -23,7 +23,7 @@
     "owner": "root",
     "scope": "独立会话、草稿、编译与终端契约",
     "deps": [],
-    "status": "对齐中"
+    "status": "开发中"
   },
   {
     "id": "V01",
@@ -31,7 +31,7 @@
     "owner": "ui",
     "scope": "实际场景与模块化预制体",
     "deps": [],
-    "status": "对齐中"
+    "status": "开发中"
   },
   {
     "id": "D03",
@@ -102,6 +102,6 @@
     "owner": "qa",
     "scope": "独立测试与回归",
     "deps": [],
-    "status": "对齐中"
+    "status": "开发中"
   }
 ]

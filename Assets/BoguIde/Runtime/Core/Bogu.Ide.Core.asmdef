@@ -1,0 +1,16 @@
+{
+  "name": "Bogu.Ide.Core",
+  "rootNamespace": "Bogu.Ide.Core",
+  "references": [
+    "Bogu.Ide.Contracts"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

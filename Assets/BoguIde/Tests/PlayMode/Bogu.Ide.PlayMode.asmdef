@@ -1,0 +1,25 @@
+{
+  "name": "Bogu.Ide.PlayMode",
+  "rootNamespace": "Bogu.Ide.PlayMode",
+  "references": [
+    "Bogu.Ide.Contracts",
+    "Bogu.Ide.Core",
+    "Bogu.Ide.CLanguage",
+    "Bogu.Ide.UnityUI",
+    "Bogu.Ide.Entry",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

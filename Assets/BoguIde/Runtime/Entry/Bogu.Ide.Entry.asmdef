@@ -1,0 +1,21 @@
+{
+  "name": "Bogu.Ide.Entry",
+  "rootNamespace": "Bogu.Ide.Entry",
+  "references": [
+    "Bogu.Ide.Contracts",
+    "Bogu.Ide.Core",
+    "Bogu.Ide.CLanguage",
+    "Bogu.Ide.UnityUI",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
