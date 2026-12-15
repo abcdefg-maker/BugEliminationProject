@@ -14,7 +14,7 @@ assert all((dlls/name).exists() for name in required)
 assert not list(dlls.glob('Assembly-CSharp*.dll'))
 assert not any(list(dlls.glob('Bogu.Ide.'+m+'*.dll')) for m in ['EditMode','PlayMode','Probe','Editor'])
 assert (target/'BoguIde_Data/level0').exists()
-out=root/'.harness/builds'
+out=root/'.harness/builds/HD'
 out.mkdir(parents=True,exist_ok=True)
 file=out/'BoguIde-Windows-x64.zip'
 with zipfile.ZipFile(file,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as dest:
@@ -25,6 +25,8 @@ with zipfile.ZipFile(file,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6) 
     dest.write(root/'.harness/validation/Windows-README.txt','BoguIde/先读我.txt')
     dest.write(root/'Assets/BoguIde/ThirdParty/CLanguage/LICENSE.txt','BoguIde/Licenses/CLanguage.txt')
     dest.write(root/'Assets/BoguIde/Fonts/OFL.txt','BoguIde/Licenses/PressStart2P-OFL.txt')
+    for notice in sorted((root/'Assets/BoguIde/Fonts').glob('*-OFL.txt')):
+        dest.write(notice,'BoguIde/Licenses/'+notice.name)
 with zipfile.ZipFile(file) as check:
     assert check.testzip() is None
     n=len(check.namelist())

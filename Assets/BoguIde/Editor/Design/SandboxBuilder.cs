@@ -149,7 +149,7 @@ namespace Bogu.Ide.Editor
                 importer.SaveAndReimport();
             }
             font.fallback = AssetDatabase.LoadAssetAtPath<Font>(fallback);
-            font.glyphs = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "Art/PreviewGlyphs.bytes");
+            font.glyphs = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "Fonts/WorkspacePixels.bytes");
             EditorUtility.SetDirty(font);
             return font;
         }

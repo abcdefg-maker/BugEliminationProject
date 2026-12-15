@@ -1,6 +1,6 @@
 /*
  * @Author: your name
- * @Description: 从拼装预览的点阵表构建只读字图，补字交给项目内的 ipix。
+ * @Description: 按双倍像素密度构建工作区字图，保留原有逻辑列宽。
  * @Date: 2026-12-15 12:00:00
  */
 
@@ -19,12 +19,15 @@ namespace Bogu.Ide.UnityUI
 
         public struct Glyph
         {
-            public int left, top, height;
+            // 字形的偏移量和尺寸均为点阵原生像素。
+            public int left, top, width, height;
             public Rect uv;
         }
 
-        private const int Size = 512;
-        private const int Cell = 20;
+        private const int Size = 2048;
+        internal const float UnitsPerPixel = 0.5f;
+        // 首个字格专供色块和图标使用，双线性采样不会读到字形。
+        internal static readonly Vector2 SolidUv = new Vector2(1f / Size, 1f / Size);
         private Texture2D texture;
         private readonly Dictionary<int, Glyph> lookup = new Dictionary<int, Glyph>();
 
@@ -66,27 +69,39 @@ namespace Bogu.Ide.UnityUI
             texture = new Texture2D(Size, Size, TextureFormat.Alpha8, false)
             {
                 name = "Bogu IDE Glyphs", hideFlags = HideFlags.HideAndDontSave,
-                filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
+                filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp
             };
             var pixels = new byte[Size * Size];
-            pixels[0] = 255;
+            pixels[0] = pixels[1] = pixels[Size] = pixels[Size + 1] = 255;
             using (var stream = new MemoryStream(glyphs.bytes))
             using (var reader = new BinaryReader(stream))
             {
+                // 每行按最高字形排布，较高的括号和标点仍保留完整的原生字面。
+                int x = 3, y = 1, rowHeight = 0;
                 while (stream.Position < stream.Length)
                 {
                     int key = reader.ReadUInt16() + reader.ReadByte() * 65536;
-                    reader.ReadSByte();
-                    var g = new Glyph { left = reader.ReadSByte(), top = reader.ReadSByte(), height = reader.ReadByte() };
-                    int n = lookup.Count + 1, x = n % (Size / Cell) * Cell, y = n / (Size / Cell) * Cell;
-                    g.uv = new Rect(x / (float)Size, y / (float)Size, 18f / Size, g.height / (float)Size);
+                    var g = new Glyph { width = reader.ReadByte(), left = reader.ReadSByte(),
+                        top = reader.ReadSByte(), height = reader.ReadByte() };
+                    // 各字形四周至少一个透明像素，分数缩放时也能隔离相邻字格。
+                    if (x + g.width >= Size)
+                    {
+                        x = 1;
+                        y += rowHeight + 2;
+                        rowHeight = 0;
+                    }
+                    if (g.width < 1 || g.width > 32 || g.height < 1 || y + g.height >= Size)
+                        throw new InvalidDataException("Invalid workspace glyph bounds.");
+                    g.uv = new Rect(x / (float)Size, y / (float)Size, g.width / (float)Size, g.height / (float)Size);
                     lookup.Add(key, g);
                     for (int j = g.height - 1; j >= 0; j--)
                     {
                         uint bits = reader.ReadUInt32();
-                        for (int i = 0; bits != 0; bits >>= 1, i++)
+                        for (int i = 0; bits != 0 && i < g.width; bits >>= 1, i++)
                             if ((bits & 1) != 0) pixels[x + i + (y + j) * Size] = 255;
                     }
+                    x += g.width + 2;
+                    rowHeight = Mathf.Max(rowHeight, g.height);
                 }
             }
             texture.LoadRawTextureData(pixels);

@@ -86,7 +86,7 @@ namespace Bogu.Ide.UnityUI
             {
                 if (run.w > 0)
                 {
-                    var solid = new Vector2(0.5f / 512, 0.5f / 512);
+                    var solid = IdeTypeface.SolidUv;
                     Quad(mesh, run.x, -run.y, run.w, run.h, run.ink, solid, solid, solid, solid);
                     continue;
                 }
@@ -97,8 +97,10 @@ namespace Bogu.Ide.UnityUI
                     if (x > -20 && c > ' ' && typeface.Lookup(c, run.face, out var g))
                     {
                         var uv = g.uv;
+                        const float unit = IdeTypeface.UnitsPerPixel;
                         for (int i = 0; i <= (run.bold ? 1 : 0); i++)
-                            Quad(mesh, x + g.left + i, -run.y - g.top, 18, g.height, run.ink,
+                            Quad(mesh, x + (g.left + i) * unit, -run.y - g.top * unit,
+                                g.width * unit, g.height * unit, run.ink,
                                 new Vector2(uv.xMin, uv.yMax), uv.max, new Vector2(uv.xMax, uv.yMin), uv.min,
                                 run.italic ? 3 : 0);
                     }

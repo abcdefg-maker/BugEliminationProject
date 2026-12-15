@@ -40,6 +40,10 @@
 - 文件存储校验修订和内容摘要，并保留上次有效备份。加载失败时可重试，存在可用备份时可请求恢复，已损坏的主档另存。没有可验证备份时保留原件。输入、旧运行现场、日志和撤销栈不持久化。
 - `Tools/Bogu IDE/Rebuild Sandbox` 会重建样例场景和预制体，适用于维护时重新导出，手动定制布局前请保留副本。Windows 构建入口为 `Tools/Bogu IDE/Build Windows x64 Sandbox`，需要已选 Windows x64 目标和对应模块。
 
+## 双倍密度点阵字
+
+IDE 在 960×540 逻辑画布中以每单位两个原生像素排字。1080p 下一个点阵像素对应一个屏幕像素。菜单、文件名和行号的西文取自 [Terminus 4.49](https://terminus-font.sourceforge.net/)，代码使用 [JetBrains Mono Medium 2.305](https://github.com/JetBrains/JetBrainsMono) 的 33 像素单色点阵，中文和符号使用 [Noto Sans SC Medium 2.004](https://github.com/notofonts/noto-cjk/tree/main/Sans) 的 28 像素单色点阵。字表名为 WorkspacePixels，总计 4,095 个字形。项目现有 ipix 字体用于补绘未收录的生僻字。字库许可保留在 Fonts 目录。
+
 ## 移植与范围
 
 把整个 `Assets/BoguIde` 和 `BoguIde.meta` 一起复制到同版工程。使用 uGUI 2.0.0、内置输入管理器及 Unity Test Framework 1.3.9。保留插件导入设置、字体、位图资源、预制体和全部 meta。CLanguage 0.23.230 的来源和 MIT 许可在 ThirdParty/CLanguage。Press Start 2P 的许可在 Fonts/OFL.txt。其他项目自有美术与中文字体沿用工程现有素材，公开发行前需核对授权。
