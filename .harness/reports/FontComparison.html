@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>波咕 IDE · 字体对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101518;color:#e8ede9;font:15px system-ui,sans-serif}
+main{width:min(98vw,1920px);margin:16px auto}header,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin:0 0 12px}h1{font:600 17px system-ui,sans-serif;margin:0 auto 0 0}button,select{color:#eef7f3;background:#1e2c2e;border:1px solid #475957;border-radius:5px;font:inherit;padding:6px 12px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #efc88b}button[aria-pressed=true]{background:#255650}
+figure{position:relative;margin:0;aspect-ratio:16/9;user-select:none;touch-action:pan-y;cursor:ew-resize;background:#181c20}
+img{display:block;position:absolute;width:100%;height:100%;pointer-events:none}#after{clip-path:inset(0 0 0 var(--split))}
+figure:after{content:"";position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#ffcf87;box-shadow:0 0 4px #000}
+footer{margin:12px 0 0;color:#b5c8c6}input{accent-color:#efbf78;flex:1;min-width:80px}small{display:block;color:#8a9d9b;margin-top:8px}
+</style>
+<main><header><h1>波咕 IDE　字体对比</h1>
+<select aria-label="选择实际画面" id="scene"><option value="Initial_1920x1080">代码 · 1080p</option><option value="Initial_1280x720">代码 · 720p</option><option value="Reference_1920x1080">双栏阅读</option><option value="English_1920x1080">英文界面</option></select>
+<button data-x="100">原版</button><button data-x="50">左右对照</button><button data-x="0">新版</button></header>
+<figure id="frame" style="--split:50%"><img id="before" alt="原版"><img id="after" alt="双倍密度版"></figure>
+<footer><span>左侧 · 原版</span><input type="range" aria-label="移动对比线" min="0" max="100" value="50"><span>右侧 · 新版</span></footer>
+<small>Unity PlayMode 实际截图。拖动画面移动分界线，按左右键微调。</small></main>
+<script>
+const frame=document.querySelector('figure'), slider=document.querySelector('input'), scene=document.querySelector('select');
+function change(){for(const id of ['before','after'])document.getElementById(id).src=(id==='before'?'previous':'screens')+'/'+scene.value+'.png'}
+function update(v){slider.value=v; frame.style.setProperty('--split',slider.value+'%');document.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.x===slider.value))}
+function move(e){const r=frame.getBoundingClientRect();update(100*(e.clientX-r.left)/r.width)}
+frame.onpointerdown=e=>{frame.setPointerCapture(e.pointerId);move(e);slider.focus({preventScroll:true})};
+frame.onpointermove=e=>{if(frame.hasPointerCapture(e.pointerId))move(e)};
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>update(b.dataset.x));
+slider.oninput=()=>update(slider.value);scene.onchange=change;change();update(50)
+</script></html>

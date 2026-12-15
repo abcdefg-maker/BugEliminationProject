@@ -8,8 +8,8 @@ Bogu.Ide.Entry.dll
 Bogu.Ide.UnityUI.dll
 CLanguage.dll
 No game Assembly-CSharp or test assemblies
-ZIP entries: 142
+ZIP entries: 145
 ZIP CRC: passed
-ZIP bytes: 30431743
-SHA-256: 4322ad0d135fb7d0ce80d3733901101357c8d0e43a361055edfb4f29410433ec
+ZIP bytes: 30640817
+SHA-256: 8d328072bd4e73ebbed0846d551c4cfdb3116e741cd76fad71382c151df8bbcf
 Cross-build checked on macOS. Not launched on Windows.

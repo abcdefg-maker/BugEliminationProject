@@ -1,5 +1,5 @@
 Reference hashes: 37
-Unique local GUIDs: 131
+Unique local GUIDs: 136
 External component references: CanvasScaler.cs, EventSystem.cs, GraphicRaycaster.cs, RawImage.cs, RectMask2D.cs, StandaloneInputModule.cs
 Bogu.Ide.Editor -> Bogu.Ide.Contracts, Bogu.Ide.Core, Bogu.Ide.CLanguage, Bogu.Ide.UnityUI, Bogu.Ide.Entry, UnityEngine.UI, Unity.TextMeshPro
 Bogu.Ide.CLanguage -> Bogu.Ide.Contracts
@@ -10,5 +10,5 @@ Bogu.Ide.UnityUI -> Bogu.Ide.Contracts, Bogu.Ide.Core, UnityEngine.UI, Unity.Tex
 Bogu.Ide.EditMode -> Bogu.Ide.Contracts, Bogu.Ide.Core, Bogu.Ide.CLanguage, Bogu.Ide.UnityUI, Bogu.Ide.Entry, UnityEngine.UI, Unity.TextMeshPro
 Bogu.Ide.PlayMode -> Bogu.Ide.Contracts, Bogu.Ide.Core, Bogu.Ide.CLanguage, Bogu.Ide.UnityUI, Bogu.Ide.Entry, UnityEngine.UI, Unity.TextMeshPro
 CLanguage.dll: 8f0171a55ab4e909a05d35f2062af57ef09279177a1fe95f46bf974df2ddbe51
-EditMode passed: 114
+EditMode passed: 121
 PlayMode passed: 22

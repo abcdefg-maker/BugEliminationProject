@@ -23,5 +23,5 @@
     "Tests except asmdef",
     ".harness/agents/qa*"
   ],
-  "unity": "已释放，所有成员已结束"
+  "unity": "已释放，无运行中任务"
 }

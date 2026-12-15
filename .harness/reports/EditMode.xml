@@ -1,96 +1,96 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="114" result="Passed" total="114" passed="114" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:09Z" duration="0.5775744">
-  <test-suite type="TestSuite" id="1000" name="波咕清除计划" fullname="波咕清除计划" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:09Z" duration="0.577574" total="114" passed="114" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="121" result="Passed" total="121" passed="121" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.4769599">
+  <test-suite type="TestSuite" id="1000" name="波咕清除计划" fullname="波咕清除计划" runstate="Runnable" testcasecount="121" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.476960" total="121" passed="121" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="EditMode" />
     </properties>
-    <test-suite type="Assembly" id="1145" name="Bogu.Ide.EditMode.dll" fullname="./Library/ScriptAssemblies/Bogu.Ide.EditMode.dll" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:09Z" duration="0.574197" total="114" passed="114" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1154" name="Bogu.Ide.EditMode.dll" fullname="./Library/ScriptAssemblies/Bogu.Ide.EditMode.dll" runstate="Runnable" testcasecount="121" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.473361" total="121" passed="121" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="16239" />
+        <property name="_PID" value="36045" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="EditMode" />
       </properties>
-      <test-suite type="TestSuite" id="1146" name="Bogu" fullname="Bogu" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:09Z" duration="0.571431" total="114" passed="114" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1155" name="Bogu" fullname="Bogu" runstate="Runnable" testcasecount="121" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.470318" total="121" passed="121" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties>
           <property name="platform" value="EditMode" />
         </properties>
-        <test-suite type="TestSuite" id="1147" name="Ide" fullname="Bogu.Ide" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:09Z" duration="0.567276" total="114" passed="114" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1156" name="Ide" fullname="Bogu.Ide" runstate="Runnable" testcasecount="121" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.465980" total="121" passed="121" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties>
             <property name="platform" value="EditMode" />
           </properties>
-          <test-suite type="TestSuite" id="1148" name="Tests" fullname="Bogu.Ide.Tests" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:09Z" duration="0.562986" total="114" passed="114" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestSuite" id="1157" name="Tests" fullname="Bogu.Ide.Tests" runstate="Runnable" testcasecount="121" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.461628" total="121" passed="121" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties>
               <property name="platform" value="EditMode" />
             </properties>
-            <test-suite type="TestSuite" id="1149" name="Editor" fullname="Bogu.Ide.Tests.Editor" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:09Z" duration="0.558590" total="114" passed="114" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestSuite" id="1158" name="Editor" fullname="Bogu.Ide.Tests.Editor" runstate="Runnable" testcasecount="121" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.457250" total="121" passed="121" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties>
                 <property name="platform" value="EditMode" />
               </properties>
-              <test-suite type="TestFixture" id="1001" name="BoundaryTests" fullname="Bogu.Ide.Tests.Editor.BoundaryTests" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.059763" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1001" name="BoundaryTests" fullname="Bogu.Ide.Tests.Editor.BoundaryTests" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.057532" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties>
                   <property name="platform" value="EditMode" />
                 </properties>
-                <test-case id="1012" name="RegisteredStructPointerWritesBackOnlyItsDeclaredFields" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.RegisteredStructPointerWritesBackOnlyItsDeclaredFields" methodname="RegisteredStructPointerWritesBackOnlyItsDeclaredFields" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="1220634960" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.041653" asserts="0">
+                <test-case id="1012" name="RegisteredStructPointerWritesBackOnlyItsDeclaredFields" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.RegisteredStructPointerWritesBackOnlyItsDeclaredFields" methodname="RegisteredStructPointerWritesBackOnlyItsDeclaredFields" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="999954242" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.040151" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1010" name="T06_ScopeShadowingAndNotificationDispatchUseTheCorrectCaller" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T06_ScopeShadowingAndNotificationDispatchUseTheCorrectCaller" methodname="T06_ScopeShadowingAndNotificationDispatchUseTheCorrectCaller" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="736521588" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.001191" asserts="0">
+                <test-case id="1010" name="T06_ScopeShadowingAndNotificationDispatchUseTheCorrectCaller" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T06_ScopeShadowingAndNotificationDispatchUseTheCorrectCaller" methodname="T06_ScopeShadowingAndNotificationDispatchUseTheCorrectCaller" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="757268165" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001261" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1013" name="T11_AsyncBufferWritesRequireMatchingRequestAndExactLength" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T11_AsyncBufferWritesRequireMatchingRequestAndExactLength" methodname="T11_AsyncBufferWritesRequireMatchingRequestAndExactLength" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="1202210582" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.001230" asserts="0">
+                <test-case id="1013" name="T11_AsyncBufferWritesRequireMatchingRequestAndExactLength" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T11_AsyncBufferWritesRequireMatchingRequestAndExactLength" methodname="T11_AsyncBufferWritesRequireMatchingRequestAndExactLength" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="1628625627" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001174" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1009" name="T15_MissingDefinitionCannotBecomeAnImplicitZeroReturn" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T15_MissingDefinitionCannotBecomeAnImplicitZeroReturn" methodname="T15_MissingDefinitionCannotBecomeAnImplicitZeroReturn" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="120315927" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000268" asserts="0">
+                <test-case id="1009" name="T15_MissingDefinitionCannotBecomeAnImplicitZeroReturn" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T15_MissingDefinitionCannotBecomeAnImplicitZeroReturn" methodname="T15_MissingDefinitionCannotBecomeAnImplicitZeroReturn" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="1553982917" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000257" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-suite type="ParameterizedMethod" id="1008" name="T16_OtherObjectsCannotMakeAnInvalidReferenceValid" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T16_OtherObjectsCannotMakeAnInvalidReferenceValid" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.005572" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1008" name="T16_OtherObjectsCannotMakeAnInvalidReferenceValid" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T16_OtherObjectsCannotMakeAnInvalidReferenceValid" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.005576" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1003" name="T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int *p=NULL; return p[1];&quot;)" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int *p=NULL; return p[1];&quot;)" methodname="T16_OtherObjectsCannotMakeAnInvalidReferenceValid" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="411381141" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.001710" asserts="0">
+                  <test-case id="1003" name="T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int *p=NULL; return p[1];&quot;)" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int *p=NULL; return p[1];&quot;)" methodname="T16_OtherObjectsCannotMakeAnInvalidReferenceValid" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="1669697936" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001754" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1004" name="T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int m[2][3];int k=3;m[1][0]=31;return m[0][k];&quot;)" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int m[2][3];int k=3;m[1][0]=31;return m[0][k];&quot;)" methodname="T16_OtherObjectsCannotMakeAnInvalidReferenceValid" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="1988994308" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000324" asserts="0">
+                  <test-case id="1004" name="T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int m[2][3];int k=3;m[1][0]=31;return m[0][k];&quot;)" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int m[2][3];int k=3;m[1][0]=31;return m[0][k];&quot;)" methodname="T16_OtherObjectsCannotMakeAnInvalidReferenceValid" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="1706376354" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000317" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1005" name="T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int a[2];memset(a,0,sizeof(a)+1);return 0;&quot;)" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int a[2];memset(a,0,sizeof(a)+1);return 0;&quot;)" methodname="T16_OtherObjectsCannotMakeAnInvalidReferenceValid" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="431843380" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.001373" asserts="0">
+                  <test-case id="1005" name="T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int a[2];memset(a,0,sizeof(a)+1);return 0;&quot;)" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int a[2];memset(a,0,sizeof(a)+1);return 0;&quot;)" methodname="T16_OtherObjectsCannotMakeAnInvalidReferenceValid" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="401848330" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001350" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1006" name="T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int a[2];int b[3];memcpy(a,b,sizeof(b));return 0;&quot;)" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int a[2];int b[3];memcpy(a,b,sizeof(b));return 0;&quot;)" methodname="T16_OtherObjectsCannotMakeAnInvalidReferenceValid" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="1737560772" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000308" asserts="0">
+                  <test-case id="1006" name="T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int a[2];int b[3];memcpy(a,b,sizeof(b));return 0;&quot;)" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int a[2];int b[3];memcpy(a,b,sizeof(b));return 0;&quot;)" methodname="T16_OtherObjectsCannotMakeAnInvalidReferenceValid" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="1198144740" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000301" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1007" name="T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int *p=malloc(4);*p=11;free(p);int *q=malloc(4);*q=12;return *p;&quot;)" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int *p=malloc(4);*p=11;free(p);int *q=malloc(4);*q=12;return *p;&quot;)" methodname="T16_OtherObjectsCannotMakeAnInvalidReferenceValid" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="1310657272" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000583" asserts="0">
+                  <test-case id="1007" name="T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int *p=malloc(4);*p=11;free(p);int *q=malloc(4);*q=12;return *p;&quot;)" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.T16_OtherObjectsCannotMakeAnInvalidReferenceValid(&quot;int *p=malloc(4);*p=11;free(p);int *q=malloc(4);*q=12;return *p;&quot;)" methodname="T16_OtherObjectsCannotMakeAnInvalidReferenceValid" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="861018712" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000866" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -98,14 +98,14 @@
                     </properties>
                   </test-case>
                 </test-suite>
-                <test-case id="1011" name="TwoDimensionalBufferWritesOnlyTheBoundedMatrix" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.TwoDimensionalBufferWritesOnlyTheBoundedMatrix" methodname="TwoDimensionalBufferWritesOnlyTheBoundedMatrix" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="1130723413" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000692" asserts="0">
+                <test-case id="1011" name="TwoDimensionalBufferWritesOnlyTheBoundedMatrix" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.TwoDimensionalBufferWritesOnlyTheBoundedMatrix" methodname="TwoDimensionalBufferWritesOnlyTheBoundedMatrix" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="844383854" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000686" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1002" name="Utf8GetcharAndPutcharPreserveTheOriginalByteStream" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.Utf8GetcharAndPutcharPreserveTheOriginalByteStream" methodname="Utf8GetcharAndPutcharPreserveTheOriginalByteStream" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="1455356652" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.001181" asserts="0">
+                <test-case id="1002" name="Utf8GetcharAndPutcharPreserveTheOriginalByteStream" fullname="Bogu.Ide.Tests.Editor.BoundaryTests.Utf8GetcharAndPutcharPreserveTheOriginalByteStream" methodname="Utf8GetcharAndPutcharPreserveTheOriginalByteStream" classname="Bogu.Ide.Tests.Editor.BoundaryTests" runstate="Runnable" seed="1980799410" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001233" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
@@ -113,22 +113,22 @@
                   </properties>
                 </test-case>
               </test-suite>
-              <test-suite type="TestFixture" id="1014" name="CapacityTests" fullname="Bogu.Ide.Tests.Editor.CapacityTests" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.014373" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1014" name="CapacityTests" fullname="Bogu.Ide.Tests.Editor.CapacityTests" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.013296" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties>
                   <property name="platform" value="EditMode" />
                 </properties>
-                <test-suite type="ParameterizedMethod" id="1017" name="A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft" fullname="Bogu.Ide.Tests.Editor.CapacityTests.A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.011625" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1017" name="A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft" fullname="Bogu.Ide.Tests.Editor.CapacityTests.A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.010984" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1015" name="A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft(False)" fullname="Bogu.Ide.Tests.Editor.CapacityTests.A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft(False)" methodname="A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" seed="203885422" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.007273" asserts="0">
+                  <test-case id="1015" name="A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft(False)" fullname="Bogu.Ide.Tests.Editor.CapacityTests.A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft(False)" methodname="A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" seed="776181040" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.006623" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1016" name="A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft(True)" fullname="Bogu.Ide.Tests.Editor.CapacityTests.A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft(True)" methodname="A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" seed="1194081707" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000219" asserts="0">
+                  <test-case id="1016" name="A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft(True)" fullname="Bogu.Ide.Tests.Editor.CapacityTests.A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft(True)" methodname="A03_RejectPartialPersistenceThatWouldLeaveAnUnreadableDraft" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" seed="1300160393" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000210" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -136,32 +136,32 @@
                     </properties>
                   </test-case>
                 </test-suite>
-                <test-case id="1022" name="FailedRedoSurvivesUntilAnotherFileReleasesSpace" fullname="Bogu.Ide.Tests.Editor.CapacityTests.FailedRedoSurvivesUntilAnotherFileReleasesSpace" methodname="FailedRedoSurvivesUntilAnotherFileReleasesSpace" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" seed="410737160" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000405" asserts="0">
+                <test-case id="1022" name="FailedRedoSurvivesUntilAnotherFileReleasesSpace" fullname="Bogu.Ide.Tests.Editor.CapacityTests.FailedRedoSurvivesUntilAnotherFileReleasesSpace" methodname="FailedRedoSurvivesUntilAnotherFileReleasesSpace" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" seed="1556735351" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000378" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-suite type="ParameterizedMethod" id="1021" name="ProjectLimitCannotBeBypassedByUndoOrReset" fullname="Bogu.Ide.Tests.Editor.CapacityTests.ProjectLimitCannotBeBypassedByUndoOrReset" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.001414" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1021" name="ProjectLimitCannotBeBypassedByUndoOrReset" fullname="Bogu.Ide.Tests.Editor.CapacityTests.ProjectLimitCannotBeBypassedByUndoOrReset" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001064" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1018" name="ProjectLimitCannotBeBypassedByUndoOrReset(&quot;Undo&quot;)" fullname="Bogu.Ide.Tests.Editor.CapacityTests.ProjectLimitCannotBeBypassedByUndoOrReset(&quot;Undo&quot;)" methodname="ProjectLimitCannotBeBypassedByUndoOrReset" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" seed="737071053" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000349" asserts="0">
+                  <test-case id="1018" name="ProjectLimitCannotBeBypassedByUndoOrReset(&quot;Undo&quot;)" fullname="Bogu.Ide.Tests.Editor.CapacityTests.ProjectLimitCannotBeBypassedByUndoOrReset(&quot;Undo&quot;)" methodname="ProjectLimitCannotBeBypassedByUndoOrReset" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" seed="1510389584" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000263" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1019" name="ProjectLimitCannotBeBypassedByUndoOrReset(&quot;ResetFile&quot;)" fullname="Bogu.Ide.Tests.Editor.CapacityTests.ProjectLimitCannotBeBypassedByUndoOrReset(&quot;ResetFile&quot;)" methodname="ProjectLimitCannotBeBypassedByUndoOrReset" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" seed="490799832" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000375" asserts="0">
+                  <test-case id="1019" name="ProjectLimitCannotBeBypassedByUndoOrReset(&quot;ResetFile&quot;)" fullname="Bogu.Ide.Tests.Editor.CapacityTests.ProjectLimitCannotBeBypassedByUndoOrReset(&quot;ResetFile&quot;)" methodname="ProjectLimitCannotBeBypassedByUndoOrReset" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" seed="1802687270" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000238" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1020" name="ProjectLimitCannotBeBypassedByUndoOrReset(&quot;ResetRegion&quot;)" fullname="Bogu.Ide.Tests.Editor.CapacityTests.ProjectLimitCannotBeBypassedByUndoOrReset(&quot;ResetRegion&quot;)" methodname="ProjectLimitCannotBeBypassedByUndoOrReset" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" seed="625761272" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000224" asserts="0">
+                  <test-case id="1020" name="ProjectLimitCannotBeBypassedByUndoOrReset(&quot;ResetRegion&quot;)" fullname="Bogu.Ide.Tests.Editor.CapacityTests.ProjectLimitCannotBeBypassedByUndoOrReset(&quot;ResetRegion&quot;)" methodname="ProjectLimitCannotBeBypassedByUndoOrReset" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" seed="1819964879" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000197" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -169,7 +169,7 @@
                     </properties>
                   </test-case>
                 </test-suite>
-                <test-case id="1023" name="T04_ResettingPartOfAFileCannotExceedItsIndividualLimit" fullname="Bogu.Ide.Tests.Editor.CapacityTests.T04_ResettingPartOfAFileCannotExceedItsIndividualLimit" methodname="T04_ResettingPartOfAFileCannotExceedItsIndividualLimit" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" seed="398245278" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000221" asserts="0">
+                <test-case id="1023" name="T04_ResettingPartOfAFileCannotExceedItsIndividualLimit" fullname="Bogu.Ide.Tests.Editor.CapacityTests.T04_ResettingPartOfAFileCannotExceedItsIndividualLimit" methodname="T04_ResettingPartOfAFileCannotExceedItsIndividualLimit" classname="Bogu.Ide.Tests.Editor.CapacityTests" runstate="Runnable" seed="1878895130" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000183" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
@@ -177,74 +177,74 @@
                   </properties>
                 </test-case>
               </test-suite>
-              <test-suite type="TestFixture" id="1024" name="CompilerTests" fullname="Bogu.Ide.Tests.Editor.CompilerTests" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.216734" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1024" name="CompilerTests" fullname="Bogu.Ide.Tests.Editor.CompilerTests" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.136977" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties>
                   <property name="platform" value="EditMode" />
                 </properties>
-                <test-case id="1034" name="RecompileAndExecuteFiveHundredDistinctPrograms" fullname="Bogu.Ide.Tests.Editor.CompilerTests.RecompileAndExecuteFiveHundredDistinctPrograms" methodname="RecompileAndExecuteFiveHundredDistinctPrograms" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="1670355862" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.206357" asserts="0">
+                <test-case id="1034" name="RecompileAndExecuteFiveHundredDistinctPrograms" fullname="Bogu.Ide.Tests.Editor.CompilerTests.RecompileAndExecuteFiveHundredDistinctPrograms" methodname="RecompileAndExecuteFiveHundredDistinctPrograms" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="496898832" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.126824" asserts="0">
                   <properties>
                     <property name="Category" value="Stress" />
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
-                  <output><![CDATA[Compiled and ran 500 programs in 205 ms, slowest 6.41 ms.
+                  <output><![CDATA[Compiled and ran 500 programs in 126 ms, slowest 5.88 ms.
 ]]></output>
                 </test-case>
-                <test-case id="1025" name="T01_T08_ManifestAndCacheRespectInputsHeadersAndEnvironment" fullname="Bogu.Ide.Tests.Editor.CompilerTests.T01_T08_ManifestAndCacheRespectInputsHeadersAndEnvironment" methodname="T01_T08_ManifestAndCacheRespectInputsHeadersAndEnvironment" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="58856637" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.001998" asserts="0">
+                <test-case id="1025" name="T01_T08_ManifestAndCacheRespectInputsHeadersAndEnvironment" fullname="Bogu.Ide.Tests.Editor.CompilerTests.T01_T08_ManifestAndCacheRespectInputsHeadersAndEnvironment" methodname="T01_T08_ManifestAndCacheRespectInputsHeadersAndEnvironment" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="750367329" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001757" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1026" name="T07_ErrorInSecondUnitCannotFallBackToPreviousBinary" fullname="Bogu.Ide.Tests.Editor.CompilerTests.T07_ErrorInSecondUnitCannotFallBackToPreviousBinary" methodname="T07_ErrorInSecondUnitCannotFallBackToPreviousBinary" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="1718027598" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.001876" asserts="0">
+                <test-case id="1026" name="T07_ErrorInSecondUnitCannotFallBackToPreviousBinary" fullname="Bogu.Ide.Tests.Editor.CompilerTests.T07_ErrorInSecondUnitCannotFallBackToPreviousBinary" methodname="T07_ErrorInSecondUnitCannotFallBackToPreviousBinary" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="655959662" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001788" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1032" name="T09_ClearDisplayDoesNotRefillTheExecutionOutputBudget" fullname="Bogu.Ide.Tests.Editor.CompilerTests.T09_ClearDisplayDoesNotRefillTheExecutionOutputBudget" methodname="T09_ClearDisplayDoesNotRefillTheExecutionOutputBudget" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="919758563" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.001717" asserts="0">
+                <test-case id="1032" name="T09_ClearDisplayDoesNotRefillTheExecutionOutputBudget" fullname="Bogu.Ide.Tests.Editor.CompilerTests.T09_ClearDisplayDoesNotRefillTheExecutionOutputBudget" methodname="T09_ClearDisplayDoesNotRefillTheExecutionOutputBudget" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="1282883750" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001620" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1031" name="T09_StandardStreamsPreserveOrderAndEof" fullname="Bogu.Ide.Tests.Editor.CompilerTests.T09_StandardStreamsPreserveOrderAndEof" methodname="T09_StandardStreamsPreserveOrderAndEof" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="69865255" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000629" asserts="0">
+                <test-case id="1031" name="T09_StandardStreamsPreserveOrderAndEof" fullname="Bogu.Ide.Tests.Editor.CompilerTests.T09_StandardStreamsPreserveOrderAndEof" methodname="T09_StandardStreamsPreserveOrderAndEof" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="1173477417" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000596" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1033" name="T16_UnboundedLoopYieldsAndRespondsToStop" fullname="Bogu.Ide.Tests.Editor.CompilerTests.T16_UnboundedLoopYieldsAndRespondsToStop" methodname="T16_UnboundedLoopYieldsAndRespondsToStop" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="485829766" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000352" asserts="0">
+                <test-case id="1033" name="T16_UnboundedLoopYieldsAndRespondsToStop" fullname="Bogu.Ide.Tests.Editor.CompilerTests.T16_UnboundedLoopYieldsAndRespondsToStop" methodname="T16_UnboundedLoopYieldsAndRespondsToStop" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="1813418070" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000314" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-suite type="ParameterizedMethod" id="1030" name="VirtualIncludesNeverFallBackToTheHost" fullname="Bogu.Ide.Tests.Editor.CompilerTests.VirtualIncludesNeverFallBackToTheHost" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000801" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1030" name="VirtualIncludesNeverFallBackToTheHost" fullname="Bogu.Ide.Tests.Editor.CompilerTests.VirtualIncludesNeverFallBackToTheHost" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000833" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1027" name="VirtualIncludesNeverFallBackToTheHost(&quot;missing.h&quot;)" fullname="Bogu.Ide.Tests.Editor.CompilerTests.VirtualIncludesNeverFallBackToTheHost(&quot;missing.h&quot;)" methodname="VirtualIncludesNeverFallBackToTheHost" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="1080210578" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000134" asserts="0">
+                  <test-case id="1027" name="VirtualIncludesNeverFallBackToTheHost(&quot;missing.h&quot;)" fullname="Bogu.Ide.Tests.Editor.CompilerTests.VirtualIncludesNeverFallBackToTheHost(&quot;missing.h&quot;)" methodname="VirtualIncludesNeverFallBackToTheHost" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="1122620617" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000150" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1028" name="VirtualIncludesNeverFallBackToTheHost(&quot;../../outside.h&quot;)" fullname="Bogu.Ide.Tests.Editor.CompilerTests.VirtualIncludesNeverFallBackToTheHost(&quot;../../outside.h&quot;)" methodname="VirtualIncludesNeverFallBackToTheHost" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="1228999427" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000102" asserts="0">
+                  <test-case id="1028" name="VirtualIncludesNeverFallBackToTheHost(&quot;../../outside.h&quot;)" fullname="Bogu.Ide.Tests.Editor.CompilerTests.VirtualIncludesNeverFallBackToTheHost(&quot;../../outside.h&quot;)" methodname="VirtualIncludesNeverFallBackToTheHost" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="1841762517" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000106" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1029" name="VirtualIncludesNeverFallBackToTheHost(&quot;/forbidden.h&quot;)" fullname="Bogu.Ide.Tests.Editor.CompilerTests.VirtualIncludesNeverFallBackToTheHost(&quot;/forbidden.h&quot;)" methodname="VirtualIncludesNeverFallBackToTheHost" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="880513542" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000091" asserts="0">
+                  <test-case id="1029" name="VirtualIncludesNeverFallBackToTheHost(&quot;/forbidden.h&quot;)" fullname="Bogu.Ide.Tests.Editor.CompilerTests.VirtualIncludesNeverFallBackToTheHost(&quot;/forbidden.h&quot;)" methodname="VirtualIncludesNeverFallBackToTheHost" classname="Bogu.Ide.Tests.Editor.CompilerTests" runstate="Runnable" seed="1969388379" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000090" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -253,42 +253,42 @@
                   </test-case>
                 </test-suite>
               </test-suite>
-              <test-suite type="TestFixture" id="1035" name="DocumentTests" fullname="Bogu.Ide.Tests.Editor.DocumentTests" classname="Bogu.Ide.Tests.Editor.DocumentTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.051730" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1035" name="DocumentTests" fullname="Bogu.Ide.Tests.Editor.DocumentTests" classname="Bogu.Ide.Tests.Editor.DocumentTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.061484" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties>
                   <property name="platform" value="EditMode" />
                 </properties>
-                <test-case id="1036" name="T02_AllPermissionsRejectInvalidEditsWithoutPollutingUndo" fullname="Bogu.Ide.Tests.Editor.DocumentTests.T02_AllPermissionsRejectInvalidEditsWithoutPollutingUndo" methodname="T02_AllPermissionsRejectInvalidEditsWithoutPollutingUndo" classname="Bogu.Ide.Tests.Editor.DocumentTests" runstate="Runnable" seed="1840777350" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000746" asserts="0">
+                <test-case id="1036" name="T02_AllPermissionsRejectInvalidEditsWithoutPollutingUndo" fullname="Bogu.Ide.Tests.Editor.DocumentTests.T02_AllPermissionsRejectInvalidEditsWithoutPollutingUndo" methodname="T02_AllPermissionsRejectInvalidEditsWithoutPollutingUndo" classname="Bogu.Ide.Tests.Editor.DocumentTests" runstate="Runnable" seed="618603779" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000705" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1040" name="T02_TenThousandEditsMatchAnIndependentStringModel" fullname="Bogu.Ide.Tests.Editor.DocumentTests.T02_TenThousandEditsMatchAnIndependentStringModel" methodname="T02_TenThousandEditsMatchAnIndependentStringModel" classname="Bogu.Ide.Tests.Editor.DocumentTests" runstate="Runnable" seed="1169881836" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.041557" asserts="0">
+                <test-case id="1040" name="T02_TenThousandEditsMatchAnIndependentStringModel" fullname="Bogu.Ide.Tests.Editor.DocumentTests.T02_TenThousandEditsMatchAnIndependentStringModel" methodname="T02_TenThousandEditsMatchAnIndependentStringModel" classname="Bogu.Ide.Tests.Editor.DocumentTests" runstate="Runnable" seed="1392894437" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.051654" asserts="0">
                   <properties>
                     <property name="Category" value="Stress" />
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
-                  <output><![CDATA[Validated 10000 edits and 1250 rejected pastes in 41 ms.
+                  <output><![CDATA[Validated 10000 edits and 1250 rejected pastes in 51 ms.
 ]]></output>
                 </test-case>
-                <test-case id="1038" name="T03_EachFileKeepsOneHundredChangesAcrossSaveRunAndTabClose" fullname="Bogu.Ide.Tests.Editor.DocumentTests.T03_EachFileKeepsOneHundredChangesAcrossSaveRunAndTabClose" methodname="T03_EachFileKeepsOneHundredChangesAcrossSaveRunAndTabClose" classname="Bogu.Ide.Tests.Editor.DocumentTests" runstate="Runnable" seed="504961133" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.004991" asserts="0">
+                <test-case id="1038" name="T03_EachFileKeepsOneHundredChangesAcrossSaveRunAndTabClose" fullname="Bogu.Ide.Tests.Editor.DocumentTests.T03_EachFileKeepsOneHundredChangesAcrossSaveRunAndTabClose" methodname="T03_EachFileKeepsOneHundredChangesAcrossSaveRunAndTabClose" classname="Bogu.Ide.Tests.Editor.DocumentTests" runstate="Runnable" seed="406544018" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.004780" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1037" name="T03_TypingBackspacePasteAndClockBoundaries" fullname="Bogu.Ide.Tests.Editor.DocumentTests.T03_TypingBackspacePasteAndClockBoundaries" methodname="T03_TypingBackspacePasteAndClockBoundaries" classname="Bogu.Ide.Tests.Editor.DocumentTests" runstate="Runnable" seed="1245719274" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000277" asserts="0">
+                <test-case id="1037" name="T03_TypingBackspacePasteAndClockBoundaries" fullname="Bogu.Ide.Tests.Editor.DocumentTests.T03_TypingBackspacePasteAndClockBoundaries" methodname="T03_TypingBackspacePasteAndClockBoundaries" classname="Bogu.Ide.Tests.Editor.DocumentTests" runstate="Runnable" seed="689700417" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000265" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1039" name="T13_LanguageOnlyChangesTemplateProjection" fullname="Bogu.Ide.Tests.Editor.DocumentTests.T13_LanguageOnlyChangesTemplateProjection" methodname="T13_LanguageOnlyChangesTemplateProjection" classname="Bogu.Ide.Tests.Editor.DocumentTests" runstate="Runnable" seed="320130779" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000495" asserts="0">
+                <test-case id="1039" name="T13_LanguageOnlyChangesTemplateProjection" fullname="Bogu.Ide.Tests.Editor.DocumentTests.T13_LanguageOnlyChangesTemplateProjection" methodname="T13_LanguageOnlyChangesTemplateProjection" classname="Bogu.Ide.Tests.Editor.DocumentTests" runstate="Runnable" seed="1668438686" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000478" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
@@ -296,36 +296,36 @@
                   </properties>
                 </test-case>
               </test-suite>
-              <test-suite type="TestFixture" id="1041" name="DraftStoreTests" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.023738" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1041" name="DraftStoreTests" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.023091" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties>
                   <property name="platform" value="EditMode" />
                 </properties>
-                <test-case id="1049" name="A03_InterruptedCommitAndCorruptionRequireExplicitRecovery" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_InterruptedCommitAndCorruptionRequireExplicitRecovery" methodname="A03_InterruptedCommitAndCorruptionRequireExplicitRecovery" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" seed="306230087" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.010116" asserts="0">
+                <test-case id="1049" name="A03_InterruptedCommitAndCorruptionRequireExplicitRecovery" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_InterruptedCommitAndCorruptionRequireExplicitRecovery" methodname="A03_InterruptedCommitAndCorruptionRequireExplicitRecovery" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" seed="1501638358" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.009983" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1048" name="A03_RecoveryCannotRestoreOverANewerValidFile" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_RecoveryCannotRestoreOverANewerValidFile" methodname="A03_RecoveryCannotRestoreOverANewerValidFile" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" seed="2103411977" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.003086" asserts="0">
+                <test-case id="1048" name="A03_RecoveryCannotRestoreOverANewerValidFile" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_RecoveryCannotRestoreOverANewerValidFile" methodname="A03_RecoveryCannotRestoreOverANewerValidFile" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" seed="970471959" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.003177" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-suite type="ParameterizedMethod" id="1047" name="A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.006247" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1047" name="A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.005896" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1045" name="A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile(False)" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile(False)" methodname="A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" seed="1609241655" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.003318" asserts="0">
+                  <test-case id="1045" name="A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile(False)" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile(False)" methodname="A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" seed="1595466837" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.003191" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1046" name="A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile(True)" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile(True)" methodname="A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" seed="391951517" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.002587" asserts="0">
+                  <test-case id="1046" name="A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile(True)" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile(True)" methodname="A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" seed="608203564" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.002457" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -333,18 +333,18 @@
                     </properties>
                   </test-case>
                 </test-suite>
-                <test-suite type="ParameterizedMethod" id="1044" name="A03_StaleWritesNeverReplaceACompleteNewerDraft" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_StaleWritesNeverReplaceACompleteNewerDraft" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.003454" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1044" name="A03_StaleWritesNeverReplaceACompleteNewerDraft" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_StaleWritesNeverReplaceACompleteNewerDraft" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.003425" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1042" name="A03_StaleWritesNeverReplaceACompleteNewerDraft(True)" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_StaleWritesNeverReplaceACompleteNewerDraft(True)" methodname="A03_StaleWritesNeverReplaceACompleteNewerDraft" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" seed="1186191065" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.003066" asserts="0">
+                  <test-case id="1042" name="A03_StaleWritesNeverReplaceACompleteNewerDraft(True)" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_StaleWritesNeverReplaceACompleteNewerDraft(True)" methodname="A03_StaleWritesNeverReplaceACompleteNewerDraft" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" seed="2084745801" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.003053" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1043" name="A03_StaleWritesNeverReplaceACompleteNewerDraft(False)" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_StaleWritesNeverReplaceACompleteNewerDraft(False)" methodname="A03_StaleWritesNeverReplaceACompleteNewerDraft" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" seed="62757883" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000111" asserts="0">
+                  <test-case id="1043" name="A03_StaleWritesNeverReplaceACompleteNewerDraft(False)" fullname="Bogu.Ide.Tests.Editor.DraftStoreTests.A03_StaleWritesNeverReplaceACompleteNewerDraft(False)" methodname="A03_StaleWritesNeverReplaceACompleteNewerDraft" classname="Bogu.Ide.Tests.Editor.DraftStoreTests" runstate="Runnable" seed="1707624894" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000109" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -353,50 +353,50 @@
                   </test-case>
                 </test-suite>
               </test-suite>
-              <test-suite type="TestFixture" id="1050" name="ExtensionTests" fullname="Bogu.Ide.Tests.Editor.ExtensionTests" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:09Z" duration="0.100785" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1050" name="ExtensionTests" fullname="Bogu.Ide.Tests.Editor.ExtensionTests" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.037089" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties>
                   <property name="platform" value="EditMode" />
                 </properties>
-                <test-case id="1051" name="T06_BreakpointPrecedesDispatchAndAStepAdvancesOnlyOneIteration" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T06_BreakpointPrecedesDispatchAndAStepAdvancesOnlyOneIteration" methodname="T06_BreakpointPrecedesDispatchAndAStepAdvancesOnlyOneIteration" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="337790844" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000764" asserts="0">
+                <test-case id="1051" name="T06_BreakpointPrecedesDispatchAndAStepAdvancesOnlyOneIteration" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T06_BreakpointPrecedesDispatchAndAStepAdvancesOnlyOneIteration" methodname="T06_BreakpointPrecedesDispatchAndAStepAdvancesOnlyOneIteration" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="905383049" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000733" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1052" name="T06_StepHonorsShortCircuitAndDistinctCallSites" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T06_StepHonorsShortCircuitAndDistinctCallSites" methodname="T06_StepHonorsShortCircuitAndDistinctCallSites" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="996009456" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000384" asserts="0">
+                <test-case id="1052" name="T06_StepHonorsShortCircuitAndDistinctCallSites" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T06_StepHonorsShortCircuitAndDistinctCallSites" methodname="T06_StepHonorsShortCircuitAndDistinctCallSites" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="188802964" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000394" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1053" name="T08_T15_IdenticalSignatureNeverPinsOldBindingsOrOutput" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T08_T15_IdenticalSignatureNeverPinsOldBindingsOrOutput" methodname="T08_T15_IdenticalSignatureNeverPinsOldBindingsOrOutput" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="1253530038" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000549" asserts="0">
+                <test-case id="1053" name="T08_T15_IdenticalSignatureNeverPinsOldBindingsOrOutput" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T08_T15_IdenticalSignatureNeverPinsOldBindingsOrOutput" methodname="T08_T15_IdenticalSignatureNeverPinsOldBindingsOrOutput" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="642914154" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000583" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1054" name="T10_HandledFailureAndExternalFaultAreDifferentOutcomes" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T10_HandledFailureAndExternalFaultAreDifferentOutcomes" methodname="T10_HandledFailureAndExternalFaultAreDifferentOutcomes" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="386250404" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000528" asserts="0">
+                <test-case id="1054" name="T10_HandledFailureAndExternalFaultAreDifferentOutcomes" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T10_HandledFailureAndExternalFaultAreDifferentOutcomes" methodname="T10_HandledFailureAndExternalFaultAreDifferentOutcomes" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="1945608022" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000538" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-suite type="ParameterizedMethod" id="1057" name="T10_TimeoutAndUnloadDoNotReturnFakeZero" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T10_TimeoutAndUnloadDoNotReturnFakeZero" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.002186" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1057" name="T10_TimeoutAndUnloadDoNotReturnFakeZero" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T10_TimeoutAndUnloadDoNotReturnFakeZero" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.002228" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1055" name="T10_TimeoutAndUnloadDoNotReturnFakeZero(False)" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T10_TimeoutAndUnloadDoNotReturnFakeZero(False)" methodname="T10_TimeoutAndUnloadDoNotReturnFakeZero" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="1235461328" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000366" asserts="0">
+                  <test-case id="1055" name="T10_TimeoutAndUnloadDoNotReturnFakeZero(False)" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T10_TimeoutAndUnloadDoNotReturnFakeZero(False)" methodname="T10_TimeoutAndUnloadDoNotReturnFakeZero" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="1054518038" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000328" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1056" name="T10_TimeoutAndUnloadDoNotReturnFakeZero(True)" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T10_TimeoutAndUnloadDoNotReturnFakeZero(True)" methodname="T10_TimeoutAndUnloadDoNotReturnFakeZero" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="1726727774" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:08Z" duration="0.000198" asserts="0">
+                  <test-case id="1056" name="T10_TimeoutAndUnloadDoNotReturnFakeZero(True)" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T10_TimeoutAndUnloadDoNotReturnFakeZero(True)" methodname="T10_TimeoutAndUnloadDoNotReturnFakeZero" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="143325435" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000202" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -404,49 +404,49 @@
                     </properties>
                   </test-case>
                 </test-suite>
-                <test-case id="1064" name="T11_CancelFiveHundredRequestsAndRejectLateCompletions" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T11_CancelFiveHundredRequestsAndRejectLateCompletions" methodname="T11_CancelFiveHundredRequestsAndRejectLateCompletions" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="525183224" result="Passed" start-time="2026-12-15 04:29:08Z" end-time="2026-12-15 04:29:09Z" duration="0.038898" asserts="0">
+                <test-case id="1064" name="T11_CancelFiveHundredRequestsAndRejectLateCompletions" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T11_CancelFiveHundredRequestsAndRejectLateCompletions" methodname="T11_CancelFiveHundredRequestsAndRejectLateCompletions" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="675491850" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.029527" asserts="0">
                   <properties>
                     <property name="Category" value="Stress" />
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
-                  <output><![CDATA[Issued and cancelled 500 requests in 38 ms.
+                  <output><![CDATA[Issued and cancelled 500 requests in 29 ms.
 ]]></output>
                 </test-case>
-                <test-case id="1058" name="T11_TwoOutstandingMachinesRejectForeignAndDuplicateSignals" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T11_TwoOutstandingMachinesRejectForeignAndDuplicateSignals" methodname="T11_TwoOutstandingMachinesRejectForeignAndDuplicateSignals" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="1438166932" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000824" asserts="0">
+                <test-case id="1058" name="T11_TwoOutstandingMachinesRejectForeignAndDuplicateSignals" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T11_TwoOutstandingMachinesRejectForeignAndDuplicateSignals" methodname="T11_TwoOutstandingMachinesRejectForeignAndDuplicateSignals" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="1302196991" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000810" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1059" name="T11_WaitingCallCannotExecuteTwiceOnResumption" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T11_WaitingCallCannotExecuteTwiceOnResumption" methodname="T11_WaitingCallCannotExecuteTwiceOnResumption" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="1348318287" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000355" asserts="0">
+                <test-case id="1059" name="T11_WaitingCallCannotExecuteTwiceOnResumption" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T11_WaitingCallCannotExecuteTwiceOnResumption" methodname="T11_WaitingCallCannotExecuteTwiceOnResumption" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="1558100839" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000356" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-suite type="ParameterizedMethod" id="1063" name="T15_InvalidRegistrationsPreventExecution" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T15_InvalidRegistrationsPreventExecution" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.055151" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1063" name="T15_InvalidRegistrationsPreventExecution" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T15_InvalidRegistrationsPreventExecution" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000772" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1060" name="T15_InvalidRegistrationsPreventExecution(&quot;duplicate&quot;)" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T15_InvalidRegistrationsPreventExecution(&quot;duplicate&quot;)" methodname="T15_InvalidRegistrationsPreventExecution" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="222851750" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000284" asserts="0">
+                  <test-case id="1060" name="T15_InvalidRegistrationsPreventExecution(&quot;duplicate&quot;)" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T15_InvalidRegistrationsPreventExecution(&quot;duplicate&quot;)" methodname="T15_InvalidRegistrationsPreventExecution" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="1875991970" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000167" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1061" name="T15_InvalidRegistrationsPreventExecution(&quot;library&quot;)" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T15_InvalidRegistrationsPreventExecution(&quot;library&quot;)" methodname="T15_InvalidRegistrationsPreventExecution" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="1843193797" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000076" asserts="0">
+                  <test-case id="1061" name="T15_InvalidRegistrationsPreventExecution(&quot;library&quot;)" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T15_InvalidRegistrationsPreventExecution(&quot;library&quot;)" methodname="T15_InvalidRegistrationsPreventExecution" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="1983249153" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000069" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1062" name="T15_InvalidRegistrationsPreventExecution(&quot;declaration&quot;)" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T15_InvalidRegistrationsPreventExecution(&quot;declaration&quot;)" methodname="T15_InvalidRegistrationsPreventExecution" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="1241347403" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000156" asserts="0">
+                  <test-case id="1062" name="T15_InvalidRegistrationsPreventExecution(&quot;declaration&quot;)" fullname="Bogu.Ide.Tests.Editor.ExtensionTests.T15_InvalidRegistrationsPreventExecution(&quot;declaration&quot;)" methodname="T15_InvalidRegistrationsPreventExecution" classname="Bogu.Ide.Tests.Editor.ExtensionTests" runstate="Runnable" seed="660167439" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000124" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -455,22 +455,22 @@
                   </test-case>
                 </test-suite>
               </test-suite>
-              <test-suite type="TestFixture" id="1065" name="LanguageTests" fullname="Bogu.Ide.Tests.Editor.LanguageTests" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.021713" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1065" name="LanguageTests" fullname="Bogu.Ide.Tests.Editor.LanguageTests" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.030780" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties>
                   <property name="platform" value="EditMode" />
                 </properties>
-                <test-suite type="ParameterizedMethod" id="1093" name="ExtensionBufferOnlyCopiesBackAuthorizedElements" fullname="Bogu.Ide.Tests.Editor.LanguageTests.ExtensionBufferOnlyCopiesBackAuthorizedElements" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.004726" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1093" name="ExtensionBufferOnlyCopiesBackAuthorizedElements" fullname="Bogu.Ide.Tests.Editor.LanguageTests.ExtensionBufferOnlyCopiesBackAuthorizedElements" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.004686" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1091" name="ExtensionBufferOnlyCopiesBackAuthorizedElements(False)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.ExtensionBufferOnlyCopiesBackAuthorizedElements(False)" methodname="ExtensionBufferOnlyCopiesBackAuthorizedElements" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1504166365" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000439" asserts="0">
+                  <test-case id="1091" name="ExtensionBufferOnlyCopiesBackAuthorizedElements(False)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.ExtensionBufferOnlyCopiesBackAuthorizedElements(False)" methodname="ExtensionBufferOnlyCopiesBackAuthorizedElements" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="511214969" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000399" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1092" name="ExtensionBufferOnlyCopiesBackAuthorizedElements(True)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.ExtensionBufferOnlyCopiesBackAuthorizedElements(True)" methodname="ExtensionBufferOnlyCopiesBackAuthorizedElements" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1669553213" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000263" asserts="0">
+                  <test-case id="1092" name="ExtensionBufferOnlyCopiesBackAuthorizedElements(True)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.ExtensionBufferOnlyCopiesBackAuthorizedElements(True)" methodname="ExtensionBufferOnlyCopiesBackAuthorizedElements" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1305732983" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000248" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -478,46 +478,46 @@
                     </properties>
                   </test-case>
                 </test-suite>
-                <test-suite type="ParameterizedMethod" id="1089" name="StandardLibraryExamplesReturnComputedValues" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StandardLibraryExamplesReturnComputedValues" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.006417" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1089" name="StandardLibraryExamplesReturnComputedValues" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StandardLibraryExamplesReturnComputedValues" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.006293" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1083" name="StandardLibraryExamplesReturnComputedValues(&quot;string.h&quot;,&quot;char s[8]=\&quot;cat\&quot;; return strlen(s) + (strcmp(s,\&quot;cat\&quot;)==0);&quot;,4)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StandardLibraryExamplesReturnComputedValues(&quot;string.h&quot;,&quot;char s[8]=\&quot;cat\&quot;; return strlen(s) + (strcmp(s,\&quot;cat\&quot;)==0);&quot;,4)" methodname="StandardLibraryExamplesReturnComputedValues" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="707255024" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000934" asserts="0">
+                  <test-case id="1083" name="StandardLibraryExamplesReturnComputedValues(&quot;string.h&quot;,&quot;char s[8]=\&quot;cat\&quot;; return strlen(s) + (strcmp(s,\&quot;cat\&quot;)==0);&quot;,4)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StandardLibraryExamplesReturnComputedValues(&quot;string.h&quot;,&quot;char s[8]=\&quot;cat\&quot;; return strlen(s) + (strcmp(s,\&quot;cat\&quot;)==0);&quot;,4)" methodname="StandardLibraryExamplesReturnComputedValues" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1994404164" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000851" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1084" name="StandardLibraryExamplesReturnComputedValues(&quot;math.h&quot;,&quot;return (int)sqrt(81.0)+(int)fabs(-3.0);&quot;,12)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StandardLibraryExamplesReturnComputedValues(&quot;math.h&quot;,&quot;return (int)sqrt(81.0)+(int)fabs(-3.0);&quot;,12)" methodname="StandardLibraryExamplesReturnComputedValues" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="883166539" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001119" asserts="0">
+                  <test-case id="1084" name="StandardLibraryExamplesReturnComputedValues(&quot;math.h&quot;,&quot;return (int)sqrt(81.0)+(int)fabs(-3.0);&quot;,12)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StandardLibraryExamplesReturnComputedValues(&quot;math.h&quot;,&quot;return (int)sqrt(81.0)+(int)fabs(-3.0);&quot;,12)" methodname="StandardLibraryExamplesReturnComputedValues" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="34685970" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001053" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1085" name="StandardLibraryExamplesReturnComputedValues(&quot;stdlib.h&quot;,&quot;return atoi(\&quot;-13\&quot;) + abs(-27);&quot;,14)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StandardLibraryExamplesReturnComputedValues(&quot;stdlib.h&quot;,&quot;return atoi(\&quot;-13\&quot;) + abs(-27);&quot;,14)" methodname="StandardLibraryExamplesReturnComputedValues" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1601907836" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000293" asserts="0">
+                  <test-case id="1085" name="StandardLibraryExamplesReturnComputedValues(&quot;stdlib.h&quot;,&quot;return atoi(\&quot;-13\&quot;) + abs(-27);&quot;,14)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StandardLibraryExamplesReturnComputedValues(&quot;stdlib.h&quot;,&quot;return atoi(\&quot;-13\&quot;) + abs(-27);&quot;,14)" methodname="StandardLibraryExamplesReturnComputedValues" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1808880640" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000283" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1086" name="StandardLibraryExamplesReturnComputedValues(&quot;stdbool.h&quot;,&quot;bool x=true; return x &amp;&amp; !false;&quot;,1)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StandardLibraryExamplesReturnComputedValues(&quot;stdbool.h&quot;,&quot;bool x=true; return x &amp;&amp; !false;&quot;,1)" methodname="StandardLibraryExamplesReturnComputedValues" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1887212621" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000182" asserts="0">
+                  <test-case id="1086" name="StandardLibraryExamplesReturnComputedValues(&quot;stdbool.h&quot;,&quot;bool x=true; return x &amp;&amp; !false;&quot;,1)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StandardLibraryExamplesReturnComputedValues(&quot;stdbool.h&quot;,&quot;bool x=true; return x &amp;&amp; !false;&quot;,1)" methodname="StandardLibraryExamplesReturnComputedValues" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1020370404" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000174" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1087" name="StandardLibraryExamplesReturnComputedValues(&quot;limits.h&quot;,&quot;return INT_MAX&gt;1000 &amp;&amp; CHAR_BIT==8;&quot;,1)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StandardLibraryExamplesReturnComputedValues(&quot;limits.h&quot;,&quot;return INT_MAX&gt;1000 &amp;&amp; CHAR_BIT==8;&quot;,1)" methodname="StandardLibraryExamplesReturnComputedValues" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1550127676" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000257" asserts="0">
+                  <test-case id="1087" name="StandardLibraryExamplesReturnComputedValues(&quot;limits.h&quot;,&quot;return INT_MAX&gt;1000 &amp;&amp; CHAR_BIT==8;&quot;,1)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StandardLibraryExamplesReturnComputedValues(&quot;limits.h&quot;,&quot;return INT_MAX&gt;1000 &amp;&amp; CHAR_BIT==8;&quot;,1)" methodname="StandardLibraryExamplesReturnComputedValues" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="874096302" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000250" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1088" name="StandardLibraryExamplesReturnComputedValues(&quot;stdint.h&quot;,&quot;uint8_t v=23; int32_t s=-7; return v+s;&quot;,16)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StandardLibraryExamplesReturnComputedValues(&quot;stdint.h&quot;,&quot;uint8_t v=23; int32_t s=-7; return v+s;&quot;,16)" methodname="StandardLibraryExamplesReturnComputedValues" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1704066990" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000201" asserts="0">
+                  <test-case id="1088" name="StandardLibraryExamplesReturnComputedValues(&quot;stdint.h&quot;,&quot;uint8_t v=23; int32_t s=-7; return v+s;&quot;,16)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StandardLibraryExamplesReturnComputedValues(&quot;stdint.h&quot;,&quot;uint8_t v=23; int32_t s=-7; return v+s;&quot;,16)" methodname="StandardLibraryExamplesReturnComputedValues" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1962032154" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000203" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -525,39 +525,39 @@
                     </properties>
                   </test-case>
                 </test-suite>
-                <test-case id="1090" name="StructuresAndTwoDimensionalArraysUseTheirOwnAddresses" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StructuresAndTwoDimensionalArraysUseTheirOwnAddresses" methodname="StructuresAndTwoDimensionalArraysUseTheirOwnAddresses" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1800493964" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000871" asserts="0">
+                <test-case id="1090" name="StructuresAndTwoDimensionalArraysUseTheirOwnAddresses" fullname="Bogu.Ide.Tests.Editor.LanguageTests.StructuresAndTwoDimensionalArraysUseTheirOwnAddresses" methodname="StructuresAndTwoDimensionalArraysUseTheirOwnAddresses" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="779266269" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000530" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-suite type="ParameterizedMethod" id="1070" name="T16_AllocationLimitsAndValidWrites" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_AllocationLimitsAndValidWrites" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001729" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1070" name="T16_AllocationLimitsAndValidWrites" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_AllocationLimitsAndValidWrites" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001709" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1066" name="T16_AllocationLimitsAndValidWrites(&quot;int *p=malloc(2*sizeof(int)); p[0]=5; p[1]=7; int v=p[0]+p[1]; free(p); return v;&quot;,12)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_AllocationLimitsAndValidWrites(&quot;int *p=malloc(2*sizeof(int)); p[0]=5; p[1]=7; int v=p[0]+p[1]; free(p); return v;&quot;,12)" methodname="T16_AllocationLimitsAndValidWrites" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="2001667077" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000461" asserts="0">
+                  <test-case id="1066" name="T16_AllocationLimitsAndValidWrites(&quot;int *p=malloc(2*sizeof(int)); p[0]=5; p[1]=7; int v=p[0]+p[1]; free(p); return v;&quot;,12)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_AllocationLimitsAndValidWrites(&quot;int *p=malloc(2*sizeof(int)); p[0]=5; p[1]=7; int v=p[0]+p[1]; free(p); return v;&quot;,12)" methodname="T16_AllocationLimitsAndValidWrites" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="93013772" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000431" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1067" name="T16_AllocationLimitsAndValidWrites(&quot;int *p=calloc(2,sizeof(int)); int v=p[0]+p[1]; free(p); return v;&quot;,0)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_AllocationLimitsAndValidWrites(&quot;int *p=calloc(2,sizeof(int)); int v=p[0]+p[1]; free(p); return v;&quot;,0)" methodname="T16_AllocationLimitsAndValidWrites" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1236632141" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000250" asserts="0">
+                  <test-case id="1067" name="T16_AllocationLimitsAndValidWrites(&quot;int *p=calloc(2,sizeof(int)); int v=p[0]+p[1]; free(p); return v;&quot;,0)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_AllocationLimitsAndValidWrites(&quot;int *p=calloc(2,sizeof(int)); int v=p[0]+p[1]; free(p); return v;&quot;,0)" methodname="T16_AllocationLimitsAndValidWrites" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="980432226" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000243" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1068" name="T16_AllocationLimitsAndValidWrites(&quot;int *p=malloc(sizeof(int)); *p=27; p=realloc(p,2*sizeof(int)); int v=*p; free(p); return v;&quot;,27)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_AllocationLimitsAndValidWrites(&quot;int *p=malloc(sizeof(int)); *p=27; p=realloc(p,2*sizeof(int)); int v=*p; free(p); return v;&quot;,27)" methodname="T16_AllocationLimitsAndValidWrites" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="761792286" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000392" asserts="0">
+                  <test-case id="1068" name="T16_AllocationLimitsAndValidWrites(&quot;int *p=malloc(sizeof(int)); *p=27; p=realloc(p,2*sizeof(int)); int v=*p; free(p); return v;&quot;,27)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_AllocationLimitsAndValidWrites(&quot;int *p=malloc(sizeof(int)); *p=27; p=realloc(p,2*sizeof(int)); int v=*p; free(p); return v;&quot;,27)" methodname="T16_AllocationLimitsAndValidWrites" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="2055656424" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000383" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1069" name="T16_AllocationLimitsAndValidWrites(&quot;int *p=malloc(1024); if(!p) return 19; free(p); return 2;&quot;,19)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_AllocationLimitsAndValidWrites(&quot;int *p=malloc(1024); if(!p) return 19; free(p); return 2;&quot;,19)" methodname="T16_AllocationLimitsAndValidWrites" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="2066809724" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000254" asserts="0">
+                  <test-case id="1069" name="T16_AllocationLimitsAndValidWrites(&quot;int *p=malloc(1024); if(!p) return 19; free(p); return 2;&quot;,19)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_AllocationLimitsAndValidWrites(&quot;int *p=malloc(1024); if(!p) return 19; free(p); return 2;&quot;,19)" methodname="T16_AllocationLimitsAndValidWrites" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1136477878" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000249" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -565,53 +565,53 @@
                     </properties>
                   </test-case>
                 </test-suite>
-                <test-suite type="ParameterizedMethod" id="1079" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.005269" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1079" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.012463" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1072" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=malloc(sizeof(int));free(p);free(p);return 7;&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=malloc(sizeof(int));free(p);free(p);return 7;&quot;)" methodname="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1903283936" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000516" asserts="0">
+                  <test-case id="1072" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=malloc(sizeof(int));free(p);free(p);return 7;&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=malloc(sizeof(int));free(p);free(p);return 7;&quot;)" methodname="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1570795329" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000542" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1073" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=malloc(sizeof(int));free(p);return *p;&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=malloc(sizeof(int));free(p);return *p;&quot;)" methodname="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="426642752" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000359" asserts="0">
+                  <test-case id="1073" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=malloc(sizeof(int));free(p);return *p;&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=malloc(sizeof(int));free(p);return *p;&quot;)" methodname="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="496948398" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000377" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1074" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=malloc(sizeof(int));p[1]=42;free(p);return 7;&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=malloc(sizeof(int));p[1]=42;free(p);return 7;&quot;)" methodname="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="825698989" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000363" asserts="0">
+                  <test-case id="1074" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=malloc(sizeof(int));p[1]=42;free(p);return 7;&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=malloc(sizeof(int));p[1]=42;free(p);return 7;&quot;)" methodname="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="988981279" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000375" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1075" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int a[2];int b=37;int i=2;return a[i];&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int a[2];int b=37;int i=2;return a[i];&quot;)" methodname="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1604803169" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000347" asserts="0">
+                  <test-case id="1075" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int a[2];int b=37;int i=2;return a[i];&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int a[2];int b=37;int i=2;return a[i];&quot;)" methodname="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="2052418546" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000357" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1076" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int a[2];int i=-1;a[i]=37;return 7;&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int a[2];int i=-1;a[i]=37;return 7;&quot;)" methodname="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="427260310" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000324" asserts="0">
+                  <test-case id="1076" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int a[2];int i=-1;a[i]=37;return 7;&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int a[2];int i=-1;a[i]=37;return 7;&quot;)" methodname="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="281295496" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000337" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1077" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=NULL;return *p;&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=NULL;return *p;&quot;)" methodname="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="2105664983" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000309" asserts="0">
+                  <test-case id="1077" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=NULL;return *p;&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int *p=NULL;return *p;&quot;)" methodname="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="42772284" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.003379" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1078" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int n=0;return 1/n;&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int n=0;return 1/n;&quot;)" methodname="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1147343494" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000359" asserts="0">
+                  <test-case id="1078" name="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int n=0;return 1/n;&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun(&quot;int n=0;return 1/n;&quot;)" methodname="T16_InvalidAccessStopsPreservesOutputAndAllowsAnotherRun" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1811049633" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.004180" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -619,25 +619,25 @@
                     </properties>
                   </test-case>
                 </test-suite>
-                <test-case id="1071" name="T16_LeaksWarnWithoutChangingTheProgramReturn" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_LeaksWarnWithoutChangingTheProgramReturn" methodname="T16_LeaksWarnWithoutChangingTheProgramReturn" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1028802990" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000251" asserts="0">
+                <test-case id="1071" name="T16_LeaksWarnWithoutChangingTheProgramReturn" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_LeaksWarnWithoutChangingTheProgramReturn" methodname="T16_LeaksWarnWithoutChangingTheProgramReturn" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1038867291" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000303" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-suite type="ParameterizedMethod" id="1082" name="T16_RecursionAndBusyLoopsHaveFiniteBudgets" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_RecursionAndBusyLoopsHaveFiniteBudgets" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001539" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1082" name="T16_RecursionAndBusyLoopsHaveFiniteBudgets" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_RecursionAndBusyLoopsHaveFiniteBudgets" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000950" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1080" name="T16_RecursionAndBusyLoopsHaveFiniteBudgets(&quot;int main(void){for(;;){}return 0;}&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_RecursionAndBusyLoopsHaveFiniteBudgets(&quot;int main(void){for(;;){}return 0;}&quot;)" methodname="T16_RecursionAndBusyLoopsHaveFiniteBudgets" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1599261439" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000380" asserts="0">
+                  <test-case id="1080" name="T16_RecursionAndBusyLoopsHaveFiniteBudgets(&quot;int main(void){for(;;){}return 0;}&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_RecursionAndBusyLoopsHaveFiniteBudgets(&quot;int main(void){for(;;){}return 0;}&quot;)" methodname="T16_RecursionAndBusyLoopsHaveFiniteBudgets" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="1149832156" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000392" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1081" name="T16_RecursionAndBusyLoopsHaveFiniteBudgets(&quot;int f(int n){return f(n+1)+1;}int main(void){return f(1);}&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_RecursionAndBusyLoopsHaveFiniteBudgets(&quot;int f(int n){return f(n+1)+1;}int main(void){return f(1);}&quot;)" methodname="T16_RecursionAndBusyLoopsHaveFiniteBudgets" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="229668848" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000293" asserts="0">
+                  <test-case id="1081" name="T16_RecursionAndBusyLoopsHaveFiniteBudgets(&quot;int f(int n){return f(n+1)+1;}int main(void){return f(1);}&quot;)" fullname="Bogu.Ide.Tests.Editor.LanguageTests.T16_RecursionAndBusyLoopsHaveFiniteBudgets(&quot;int f(int n){return f(n+1)+1;}int main(void){return f(1);}&quot;)" methodname="T16_RecursionAndBusyLoopsHaveFiniteBudgets" classname="Bogu.Ide.Tests.Editor.LanguageTests" runstate="Runnable" seed="436351385" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000298" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -646,99 +646,99 @@
                   </test-case>
                 </test-suite>
               </test-suite>
-              <test-suite type="TestFixture" id="1094" name="PersistenceTests" fullname="Bogu.Ide.Tests.Editor.PersistenceTests" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.009883" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1094" name="PersistenceTests" fullname="Bogu.Ide.Tests.Editor.PersistenceTests" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.009498" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties>
                   <property name="platform" value="EditMode" />
                 </properties>
-                <test-case id="1100" name="A03_CloseCannotSilentlyDropAnEditAcceptedDuringCommit" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.A03_CloseCannotSilentlyDropAnEditAcceptedDuringCommit" methodname="A03_CloseCannotSilentlyDropAnEditAcceptedDuringCommit" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="2061366182" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000477" asserts="0">
+                <test-case id="1100" name="A03_CloseCannotSilentlyDropAnEditAcceptedDuringCommit" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.A03_CloseCannotSilentlyDropAnEditAcceptedDuringCommit" methodname="A03_CloseCannotSilentlyDropAnEditAcceptedDuringCommit" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="967284889" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000413" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1099" name="A03_EditsDuringSaveStayDirtyAndDoNotChangeCapturedRun" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.A03_EditsDuringSaveStayDirtyAndDoNotChangeCapturedRun" methodname="A03_EditsDuringSaveStayDirtyAndDoNotChangeCapturedRun" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="593181358" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001150" asserts="0">
+                <test-case id="1099" name="A03_EditsDuringSaveStayDirtyAndDoNotChangeCapturedRun" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.A03_EditsDuringSaveStayDirtyAndDoNotChangeCapturedRun" methodname="A03_EditsDuringSaveStayDirtyAndDoNotChangeCapturedRun" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="498858293" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001089" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1101" name="A03_OldRegionIdIsRejectedInsteadOfBeingAppliedByOffset" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.A03_OldRegionIdIsRejectedInsteadOfBeingAppliedByOffset" methodname="A03_OldRegionIdIsRejectedInsteadOfBeingAppliedByOffset" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="2076277594" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000413" asserts="0">
+                <test-case id="1101" name="A03_OldRegionIdIsRejectedInsteadOfBeingAppliedByOffset" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.A03_OldRegionIdIsRejectedInsteadOfBeingAppliedByOffset" methodname="A03_OldRegionIdIsRejectedInsteadOfBeingAppliedByOffset" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="1821977122" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000387" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1102" name="A03_ProjectReplacementRejectsReentrantEditsAndNestedSaves" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.A03_ProjectReplacementRejectsReentrantEditsAndNestedSaves" methodname="A03_ProjectReplacementRejectsReentrantEditsAndNestedSaves" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="356640756" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000407" asserts="0">
+                <test-case id="1102" name="A03_ProjectReplacementRejectsReentrantEditsAndNestedSaves" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.A03_ProjectReplacementRejectsReentrantEditsAndNestedSaves" methodname="A03_ProjectReplacementRejectsReentrantEditsAndNestedSaves" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="494075924" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000390" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1098" name="A03_StorageFailureBlocksRunResetAndCloseUntilRetry" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.A03_StorageFailureBlocksRunResetAndCloseUntilRetry" methodname="A03_StorageFailureBlocksRunResetAndCloseUntilRetry" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="425378840" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000510" asserts="0">
+                <test-case id="1098" name="A03_StorageFailureBlocksRunResetAndCloseUntilRetry" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.A03_StorageFailureBlocksRunResetAndCloseUntilRetry" methodname="A03_StorageFailureBlocksRunResetAndCloseUntilRetry" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="967056971" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000480" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1095" name="T04_ResetScopeAndHistorySurviveReopenAsSpecified" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.T04_ResetScopeAndHistorySurviveReopenAsSpecified" methodname="T04_ResetScopeAndHistorySurviveReopenAsSpecified" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="2057343455" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000334" asserts="0">
+                <test-case id="1095" name="T04_ResetScopeAndHistorySurviveReopenAsSpecified" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.T04_ResetScopeAndHistorySurviveReopenAsSpecified" methodname="T04_ResetScopeAndHistorySurviveReopenAsSpecified" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="924046062" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000342" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1096" name="T05_AutoSaveGroupsDirtyFilesAndSurvivesSubscriberExceptions" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.T05_AutoSaveGroupsDirtyFilesAndSurvivesSubscriberExceptions" methodname="T05_AutoSaveGroupsDirtyFilesAndSurvivesSubscriberExceptions" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="729668747" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001169" asserts="0">
+                <test-case id="1096" name="T05_AutoSaveGroupsDirtyFilesAndSurvivesSubscriberExceptions" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.T05_AutoSaveGroupsDirtyFilesAndSurvivesSubscriberExceptions" methodname="T05_AutoSaveGroupsDirtyFilesAndSurvivesSubscriberExceptions" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="571609745" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001130" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1097" name="T05_SingleFileSaveNeverStagesOtherDirtyDocuments" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.T05_SingleFileSaveNeverStagesOtherDirtyDocuments" methodname="T05_SingleFileSaveNeverStagesOtherDirtyDocuments" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="469420274" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000361" asserts="0">
+                <test-case id="1097" name="T05_SingleFileSaveNeverStagesOtherDirtyDocuments" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.T05_SingleFileSaveNeverStagesOtherDirtyDocuments" methodname="T05_SingleFileSaveNeverStagesOtherDirtyDocuments" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="1474971248" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000349" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-suite type="ParameterizedMethod" id="1108" name="UnsafeOrAmbiguousVirtualPathsAreRejected" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.UnsafeOrAmbiguousVirtualPathsAreRejected" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001441" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1108" name="UnsafeOrAmbiguousVirtualPathsAreRejected" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.UnsafeOrAmbiguousVirtualPathsAreRejected" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001431" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1103" name="UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;../escape.c&quot;)" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;../escape.c&quot;)" methodname="UnsafeOrAmbiguousVirtualPathsAreRejected" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="715741322" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000293" asserts="0">
+                  <test-case id="1103" name="UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;../escape.c&quot;)" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;../escape.c&quot;)" methodname="UnsafeOrAmbiguousVirtualPathsAreRejected" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="1242843842" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000283" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1104" name="UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;/root.c&quot;)" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;/root.c&quot;)" methodname="UnsafeOrAmbiguousVirtualPathsAreRejected" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="755624475" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000195" asserts="0">
+                  <test-case id="1104" name="UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;/root.c&quot;)" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;/root.c&quot;)" methodname="UnsafeOrAmbiguousVirtualPathsAreRejected" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="829379447" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000184" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1105" name="UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;src//bad.c&quot;)" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;src//bad.c&quot;)" methodname="UnsafeOrAmbiguousVirtualPathsAreRejected" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="2076996048" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000187" asserts="0">
+                  <test-case id="1105" name="UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;src//bad.c&quot;)" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;src//bad.c&quot;)" methodname="UnsafeOrAmbiguousVirtualPathsAreRejected" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="916844980" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000180" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1106" name="UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;src/MAIN.c&quot;)" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;src/MAIN.c&quot;)" methodname="UnsafeOrAmbiguousVirtualPathsAreRejected" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="1018635721" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000187" asserts="0">
+                  <test-case id="1106" name="UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;src/MAIN.c&quot;)" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;src/MAIN.c&quot;)" methodname="UnsafeOrAmbiguousVirtualPathsAreRejected" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="2096376955" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000182" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1107" name="UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;src\\wrong.c&quot;)" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;src\\wrong.c&quot;)" methodname="UnsafeOrAmbiguousVirtualPathsAreRejected" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="673674452" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000183" asserts="0">
+                  <test-case id="1107" name="UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;src\\wrong.c&quot;)" fullname="Bogu.Ide.Tests.Editor.PersistenceTests.UnsafeOrAmbiguousVirtualPathsAreRejected(&quot;src\\wrong.c&quot;)" methodname="UnsafeOrAmbiguousVirtualPathsAreRejected" classname="Bogu.Ide.Tests.Editor.PersistenceTests" runstate="Runnable" seed="664704372" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000183" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -747,39 +747,39 @@
                   </test-case>
                 </test-suite>
               </test-suite>
-              <test-suite type="TestFixture" id="1109" name="ProjectionTests" fullname="Bogu.Ide.Tests.Editor.ProjectionTests" classname="Bogu.Ide.Tests.Editor.ProjectionTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.010253" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1109" name="ProjectionTests" fullname="Bogu.Ide.Tests.Editor.ProjectionTests" classname="Bogu.Ide.Tests.Editor.ProjectionTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.009868" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties>
                   <property name="platform" value="EditMode" />
                 </properties>
-                <test-case id="1112" name="T06_CommentsAndStringsCannotBindAKeyEventBreakpoint" fullname="Bogu.Ide.Tests.Editor.ProjectionTests.T06_CommentsAndStringsCannotBindAKeyEventBreakpoint" methodname="T06_CommentsAndStringsCannotBindAKeyEventBreakpoint" classname="Bogu.Ide.Tests.Editor.ProjectionTests" runstate="Runnable" seed="690800049" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001161" asserts="0">
+                <test-case id="1112" name="T06_CommentsAndStringsCannotBindAKeyEventBreakpoint" fullname="Bogu.Ide.Tests.Editor.ProjectionTests.T06_CommentsAndStringsCannotBindAKeyEventBreakpoint" methodname="T06_CommentsAndStringsCannotBindAKeyEventBreakpoint" classname="Bogu.Ide.Tests.Editor.ProjectionTests" runstate="Runnable" seed="407087082" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001108" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1110" name="T13_SavedDifferenceAndUnsavedMarkerHaveSeparateBaselines" fullname="Bogu.Ide.Tests.Editor.ProjectionTests.T13_SavedDifferenceAndUnsavedMarkerHaveSeparateBaselines" methodname="T13_SavedDifferenceAndUnsavedMarkerHaveSeparateBaselines" classname="Bogu.Ide.Tests.Editor.ProjectionTests" runstate="Runnable" seed="281704591" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000670" asserts="0">
+                <test-case id="1110" name="T13_SavedDifferenceAndUnsavedMarkerHaveSeparateBaselines" fullname="Bogu.Ide.Tests.Editor.ProjectionTests.T13_SavedDifferenceAndUnsavedMarkerHaveSeparateBaselines" methodname="T13_SavedDifferenceAndUnsavedMarkerHaveSeparateBaselines" classname="Bogu.Ide.Tests.Editor.ProjectionTests" runstate="Runnable" seed="2137817957" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000657" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1111" name="T13_T14_LanguageChangesDoNotCreateAStaleVersion" fullname="Bogu.Ide.Tests.Editor.ProjectionTests.T13_T14_LanguageChangesDoNotCreateAStaleVersion" methodname="T13_T14_LanguageChangesDoNotCreateAStaleVersion" classname="Bogu.Ide.Tests.Editor.ProjectionTests" runstate="Runnable" seed="1973341811" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.003647" asserts="0">
+                <test-case id="1111" name="T13_T14_LanguageChangesDoNotCreateAStaleVersion" fullname="Bogu.Ide.Tests.Editor.ProjectionTests.T13_T14_LanguageChangesDoNotCreateAStaleVersion" methodname="T13_T14_LanguageChangesDoNotCreateAStaleVersion" classname="Bogu.Ide.Tests.Editor.ProjectionTests" runstate="Runnable" seed="119310268" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.003402" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1114" name="T15_ReopeningAClosedWindowCannotReuseThePreviousCompilerImage" fullname="Bogu.Ide.Tests.Editor.ProjectionTests.T15_ReopeningAClosedWindowCannotReuseThePreviousCompilerImage" methodname="T15_ReopeningAClosedWindowCannotReuseThePreviousCompilerImage" classname="Bogu.Ide.Tests.Editor.ProjectionTests" runstate="Runnable" seed="1907003604" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000954" asserts="0">
+                <test-case id="1114" name="T15_ReopeningAClosedWindowCannotReuseThePreviousCompilerImage" fullname="Bogu.Ide.Tests.Editor.ProjectionTests.T15_ReopeningAClosedWindowCannotReuseThePreviousCompilerImage" methodname="T15_ReopeningAClosedWindowCannotReuseThePreviousCompilerImage" classname="Bogu.Ide.Tests.Editor.ProjectionTests" runstate="Runnable" seed="1227461655" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000897" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1113" name="T15_SubmissionCompilerCacheIsReleasedOnClose" fullname="Bogu.Ide.Tests.Editor.ProjectionTests.T15_SubmissionCompilerCacheIsReleasedOnClose" methodname="T15_SubmissionCompilerCacheIsReleasedOnClose" classname="Bogu.Ide.Tests.Editor.ProjectionTests" runstate="Runnable" seed="1470911019" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000974" asserts="0">
+                <test-case id="1113" name="T15_SubmissionCompilerCacheIsReleasedOnClose" fullname="Bogu.Ide.Tests.Editor.ProjectionTests.T15_SubmissionCompilerCacheIsReleasedOnClose" methodname="T15_SubmissionCompilerCacheIsReleasedOnClose" classname="Bogu.Ide.Tests.Editor.ProjectionTests" runstate="Runnable" seed="1806426851" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000949" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
@@ -787,50 +787,50 @@
                   </properties>
                 </test-case>
               </test-suite>
-              <test-suite type="TestFixture" id="1115" name="ProtocolTests" fullname="Bogu.Ide.Tests.Editor.ProtocolTests" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.006702" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1115" name="ProtocolTests" fullname="Bogu.Ide.Tests.Editor.ProtocolTests" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.006443" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties>
                   <property name="platform" value="EditMode" />
                 </properties>
-                <test-case id="1120" name="T07_CompileDiagnosticsRemainTiedToTheirOriginalRun" fullname="Bogu.Ide.Tests.Editor.ProtocolTests.T07_CompileDiagnosticsRemainTiedToTheirOriginalRun" methodname="T07_CompileDiagnosticsRemainTiedToTheirOriginalRun" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" seed="1703060781" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001835" asserts="0">
+                <test-case id="1120" name="T07_CompileDiagnosticsRemainTiedToTheirOriginalRun" fullname="Bogu.Ide.Tests.Editor.ProtocolTests.T07_CompileDiagnosticsRemainTiedToTheirOriginalRun" methodname="T07_CompileDiagnosticsRemainTiedToTheirOriginalRun" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" seed="365488773" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001779" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1121" name="T10_TimeoutIsDistinctFromAHostConfirmedDeadlock" fullname="Bogu.Ide.Tests.Editor.ProtocolTests.T10_TimeoutIsDistinctFromAHostConfirmedDeadlock" methodname="T10_TimeoutIsDistinctFromAHostConfirmedDeadlock" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" seed="1838084185" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001178" asserts="0">
+                <test-case id="1121" name="T10_TimeoutIsDistinctFromAHostConfirmedDeadlock" fullname="Bogu.Ide.Tests.Editor.ProtocolTests.T10_TimeoutIsDistinctFromAHostConfirmedDeadlock" methodname="T10_TimeoutIsDistinctFromAHostConfirmedDeadlock" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" seed="815807359" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001121" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1122" name="T11_ACompletedRequestCannotTurnIntoADeadlock" fullname="Bogu.Ide.Tests.Editor.ProtocolTests.T11_ACompletedRequestCannotTurnIntoADeadlock" methodname="T11_ACompletedRequestCannotTurnIntoADeadlock" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" seed="354583536" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000462" asserts="0">
+                <test-case id="1122" name="T11_ACompletedRequestCannotTurnIntoADeadlock" fullname="Bogu.Ide.Tests.Editor.ProtocolTests.T11_ACompletedRequestCannotTurnIntoADeadlock" methodname="T11_ACompletedRequestCannotTurnIntoADeadlock" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" seed="934082017" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000448" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1119" name="T15_HiddenHeaderRemainsUsableWithoutAGraphicsStage" fullname="Bogu.Ide.Tests.Editor.ProtocolTests.T15_HiddenHeaderRemainsUsableWithoutAGraphicsStage" methodname="T15_HiddenHeaderRemainsUsableWithoutAGraphicsStage" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" seed="1662133699" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000542" asserts="0">
+                <test-case id="1119" name="T15_HiddenHeaderRemainsUsableWithoutAGraphicsStage" fullname="Bogu.Ide.Tests.Editor.ProtocolTests.T15_HiddenHeaderRemainsUsableWithoutAGraphicsStage" methodname="T15_HiddenHeaderRemainsUsableWithoutAGraphicsStage" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" seed="276722064" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000530" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-suite type="ParameterizedMethod" id="1118" name="T15_VisibleHeaderIncludesUserTypesAndBilingualNotes" fullname="Bogu.Ide.Tests.Editor.ProtocolTests.T15_VisibleHeaderIncludesUserTypesAndBilingualNotes" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001997" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1118" name="T15_VisibleHeaderIncludesUserTypesAndBilingualNotes" fullname="Bogu.Ide.Tests.Editor.ProtocolTests.T15_VisibleHeaderIncludesUserTypesAndBilingualNotes" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001944" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1116" name="T15_VisibleHeaderIncludesUserTypesAndBilingualNotes(False)" fullname="Bogu.Ide.Tests.Editor.ProtocolTests.T15_VisibleHeaderIncludesUserTypesAndBilingualNotes(False)" methodname="T15_VisibleHeaderIncludesUserTypesAndBilingualNotes" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" seed="702831548" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001148" asserts="0">
+                  <test-case id="1116" name="T15_VisibleHeaderIncludesUserTypesAndBilingualNotes(False)" fullname="Bogu.Ide.Tests.Editor.ProtocolTests.T15_VisibleHeaderIncludesUserTypesAndBilingualNotes(False)" methodname="T15_VisibleHeaderIncludesUserTypesAndBilingualNotes" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" seed="304061527" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001083" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1117" name="T15_VisibleHeaderIncludesUserTypesAndBilingualNotes(True)" fullname="Bogu.Ide.Tests.Editor.ProtocolTests.T15_VisibleHeaderIncludesUserTypesAndBilingualNotes(True)" methodname="T15_VisibleHeaderIncludesUserTypesAndBilingualNotes" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" seed="2113904706" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000611" asserts="0">
+                  <test-case id="1117" name="T15_VisibleHeaderIncludesUserTypesAndBilingualNotes(True)" fullname="Bogu.Ide.Tests.Editor.ProtocolTests.T15_VisibleHeaderIncludesUserTypesAndBilingualNotes(True)" methodname="T15_VisibleHeaderIncludesUserTypesAndBilingualNotes" classname="Bogu.Ide.Tests.Editor.ProtocolTests" runstate="Runnable" seed="580920328" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000597" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -839,50 +839,50 @@
                   </test-case>
                 </test-suite>
               </test-suite>
-              <test-suite type="TestFixture" id="1123" name="SessionTests" fullname="Bogu.Ide.Tests.Editor.SessionTests" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.016660" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1123" name="SessionTests" fullname="Bogu.Ide.Tests.Editor.SessionTests" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.016398" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties>
                   <property name="platform" value="EditMode" />
                 </properties>
-                <test-case id="1129" name="A02_NoGraphicsNoValidatorStillExecutesTheSelectedProgram" fullname="Bogu.Ide.Tests.Editor.SessionTests.A02_NoGraphicsNoValidatorStillExecutesTheSelectedProgram" methodname="A02_NoGraphicsNoValidatorStillExecutesTheSelectedProgram" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="2064910021" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000705" asserts="0">
+                <test-case id="1129" name="A02_NoGraphicsNoValidatorStillExecutesTheSelectedProgram" fullname="Bogu.Ide.Tests.Editor.SessionTests.A02_NoGraphicsNoValidatorStillExecutesTheSelectedProgram" methodname="A02_NoGraphicsNoValidatorStillExecutesTheSelectedProgram" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="1647589600" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000703" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1134" name="SearchRespectsWordCaseAndSourceKindWithoutCompiling" fullname="Bogu.Ide.Tests.Editor.SessionTests.SearchRespectsWordCaseAndSourceKindWithoutCompiling" methodname="SearchRespectsWordCaseAndSourceKindWithoutCompiling" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="2130670198" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000873" asserts="0">
+                <test-case id="1134" name="SearchRespectsWordCaseAndSourceKindWithoutCompiling" fullname="Bogu.Ide.Tests.Editor.SessionTests.SearchRespectsWordCaseAndSourceKindWithoutCompiling" methodname="SearchRespectsWordCaseAndSourceKindWithoutCompiling" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="1349490727" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000853" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-suite type="ParameterizedMethod" id="1128" name="T01_DemoDependsOnBothBoundariesAndSelectedInput" fullname="Bogu.Ide.Tests.Editor.SessionTests.T01_DemoDependsOnBothBoundariesAndSelectedInput" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.007600" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1128" name="T01_DemoDependsOnBothBoundariesAndSelectedInput" fullname="Bogu.Ide.Tests.Editor.SessionTests.T01_DemoDependsOnBothBoundariesAndSelectedInput" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.007612" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1124" name="T01_DemoDependsOnBothBoundariesAndSelectedInput(1)" fullname="Bogu.Ide.Tests.Editor.SessionTests.T01_DemoDependsOnBothBoundariesAndSelectedInput(1)" methodname="T01_DemoDependsOnBothBoundariesAndSelectedInput" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="597041912" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001408" asserts="0">
+                  <test-case id="1124" name="T01_DemoDependsOnBothBoundariesAndSelectedInput(1)" fullname="Bogu.Ide.Tests.Editor.SessionTests.T01_DemoDependsOnBothBoundariesAndSelectedInput(1)" methodname="T01_DemoDependsOnBothBoundariesAndSelectedInput" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="469167548" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001324" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1125" name="T01_DemoDependsOnBothBoundariesAndSelectedInput(5)" fullname="Bogu.Ide.Tests.Editor.SessionTests.T01_DemoDependsOnBothBoundariesAndSelectedInput(5)" methodname="T01_DemoDependsOnBothBoundariesAndSelectedInput" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="1319983405" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001266" asserts="0">
+                  <test-case id="1125" name="T01_DemoDependsOnBothBoundariesAndSelectedInput(5)" fullname="Bogu.Ide.Tests.Editor.SessionTests.T01_DemoDependsOnBothBoundariesAndSelectedInput(5)" methodname="T01_DemoDependsOnBothBoundariesAndSelectedInput" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="1925733364" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001209" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1126" name="T01_DemoDependsOnBothBoundariesAndSelectedInput(6)" fullname="Bogu.Ide.Tests.Editor.SessionTests.T01_DemoDependsOnBothBoundariesAndSelectedInput(6)" methodname="T01_DemoDependsOnBothBoundariesAndSelectedInput" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="118040154" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001236" asserts="0">
+                  <test-case id="1126" name="T01_DemoDependsOnBothBoundariesAndSelectedInput(6)" fullname="Bogu.Ide.Tests.Editor.SessionTests.T01_DemoDependsOnBothBoundariesAndSelectedInput(6)" methodname="T01_DemoDependsOnBothBoundariesAndSelectedInput" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="245313648" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001233" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1127" name="T01_DemoDependsOnBothBoundariesAndSelectedInput(13)" fullname="Bogu.Ide.Tests.Editor.SessionTests.T01_DemoDependsOnBothBoundariesAndSelectedInput(13)" methodname="T01_DemoDependsOnBothBoundariesAndSelectedInput" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="1044155084" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001357" asserts="0">
+                  <test-case id="1127" name="T01_DemoDependsOnBothBoundariesAndSelectedInput(13)" fullname="Bogu.Ide.Tests.Editor.SessionTests.T01_DemoDependsOnBothBoundariesAndSelectedInput(13)" methodname="T01_DemoDependsOnBothBoundariesAndSelectedInput" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="555309780" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001342" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -890,35 +890,35 @@
                     </properties>
                   </test-case>
                 </test-suite>
-                <test-case id="1131" name="T06_ChangeBreakpointsWhileRunningAndStepFromManualPause" fullname="Bogu.Ide.Tests.Editor.SessionTests.T06_ChangeBreakpointsWhileRunningAndStepFromManualPause" methodname="T06_ChangeBreakpointsWhileRunningAndStepFromManualPause" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="1713814411" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000674" asserts="0">
+                <test-case id="1131" name="T06_ChangeBreakpointsWhileRunningAndStepFromManualPause" fullname="Bogu.Ide.Tests.Editor.SessionTests.T06_ChangeBreakpointsWhileRunningAndStepFromManualPause" methodname="T06_ChangeBreakpointsWhileRunningAndStepFromManualPause" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="1174049565" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000631" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1130" name="T06_RunningDraftChangesRebindOnlyTheNextRun" fullname="Bogu.Ide.Tests.Editor.SessionTests.T06_RunningDraftChangesRebindOnlyTheNextRun" methodname="T06_RunningDraftChangesRebindOnlyTheNextRun" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="1888165758" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000975" asserts="0">
+                <test-case id="1130" name="T06_RunningDraftChangesRebindOnlyTheNextRun" fullname="Bogu.Ide.Tests.Editor.SessionTests.T06_RunningDraftChangesRebindOnlyTheNextRun" methodname="T06_RunningDraftChangesRebindOnlyTheNextRun" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="581622162" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000967" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1132" name="T07_InvalidCodeCanBeSavedButOnlyRunningReportsDiagnostics" fullname="Bogu.Ide.Tests.Editor.SessionTests.T07_InvalidCodeCanBeSavedButOnlyRunningReportsDiagnostics" methodname="T07_InvalidCodeCanBeSavedButOnlyRunningReportsDiagnostics" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="1382775025" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001282" asserts="0">
+                <test-case id="1132" name="T07_InvalidCodeCanBeSavedButOnlyRunningReportsDiagnostics" fullname="Bogu.Ide.Tests.Editor.SessionTests.T07_InvalidCodeCanBeSavedButOnlyRunningReportsDiagnostics" methodname="T07_InvalidCodeCanBeSavedButOnlyRunningReportsDiagnostics" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="61892329" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001255" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1135" name="T11_OldCallbacksCannotAdvanceAnotherRunAndFrozenCompletionAppliesOnce" fullname="Bogu.Ide.Tests.Editor.SessionTests.T11_OldCallbacksCannotAdvanceAnotherRunAndFrozenCompletionAppliesOnce" methodname="T11_OldCallbacksCannotAdvanceAnotherRunAndFrozenCompletionAppliesOnce" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="1022747415" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001059" asserts="0">
+                <test-case id="1135" name="T11_OldCallbacksCannotAdvanceAnotherRunAndFrozenCompletionAppliesOnce" fullname="Bogu.Ide.Tests.Editor.SessionTests.T11_OldCallbacksCannotAdvanceAnotherRunAndFrozenCompletionAppliesOnce" methodname="T11_OldCallbacksCannotAdvanceAnotherRunAndFrozenCompletionAppliesOnce" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="1847790126" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001001" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1133" name="T12_T18_ManualAndBreakpointPausesOutliveMinimization" fullname="Bogu.Ide.Tests.Editor.SessionTests.T12_T18_ManualAndBreakpointPausesOutliveMinimization" methodname="T12_T18_ManualAndBreakpointPausesOutliveMinimization" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="167673836" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000895" asserts="0">
+                <test-case id="1133" name="T12_T18_ManualAndBreakpointPausesOutliveMinimization" fullname="Bogu.Ide.Tests.Editor.SessionTests.T12_T18_ManualAndBreakpointPausesOutliveMinimization" methodname="T12_T18_ManualAndBreakpointPausesOutliveMinimization" classname="Bogu.Ide.Tests.Editor.SessionTests" runstate="Runnable" seed="936694199" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000861" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
@@ -926,22 +926,22 @@
                   </properties>
                 </test-case>
               </test-suite>
-              <test-suite type="TestFixture" id="1136" name="SubmissionTests" fullname="Bogu.Ide.Tests.Editor.SubmissionTests" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.020957" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1136" name="SubmissionTests" fullname="Bogu.Ide.Tests.Editor.SubmissionTests" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.011540" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties>
                   <property name="platform" value="EditMode" />
                 </properties>
-                <test-suite type="ParameterizedMethod" id="1142" name="A04_RealHiddenFailureNeverEntersThePublicRun" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.A04_RealHiddenFailureNeverEntersThePublicRun" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.007130" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1142" name="A04_RealHiddenFailureNeverEntersThePublicRun" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.A04_RealHiddenFailureNeverEntersThePublicRun" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.007031" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1140" name="A04_RealHiddenFailureNeverEntersThePublicRun(True)" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.A04_RealHiddenFailureNeverEntersThePublicRun(True)" methodname="A04_RealHiddenFailureNeverEntersThePublicRun" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" seed="2144386940" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001742" asserts="0">
+                  <test-case id="1140" name="A04_RealHiddenFailureNeverEntersThePublicRun(True)" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.A04_RealHiddenFailureNeverEntersThePublicRun(True)" methodname="A04_RealHiddenFailureNeverEntersThePublicRun" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" seed="1618343425" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001718" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1141" name="A04_RealHiddenFailureNeverEntersThePublicRun(False)" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.A04_RealHiddenFailureNeverEntersThePublicRun(False)" methodname="A04_RealHiddenFailureNeverEntersThePublicRun" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" seed="481861521" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001350" asserts="0">
+                  <test-case id="1141" name="A04_RealHiddenFailureNeverEntersThePublicRun(False)" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.A04_RealHiddenFailureNeverEntersThePublicRun(False)" methodname="A04_RealHiddenFailureNeverEntersThePublicRun" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" seed="1585206094" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001259" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -949,25 +949,25 @@
                     </properties>
                   </test-case>
                 </test-suite>
-                <test-case id="1144" name="T14_GatewayExceptionCannotExposePrivateInputs" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.T14_GatewayExceptionCannotExposePrivateInputs" methodname="T14_GatewayExceptionCannotExposePrivateInputs" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" seed="1374490569" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000494" asserts="0">
+                <test-case id="1144" name="T14_GatewayExceptionCannotExposePrivateInputs" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.T14_GatewayExceptionCannotExposePrivateInputs" methodname="T14_GatewayExceptionCannotExposePrivateInputs" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" seed="1343462157" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000461" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-suite type="ParameterizedMethod" id="1139" name="T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.012302" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="ParameterizedMethod" id="1139" name="T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.003145" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                   </properties>
-                  <test-case id="1137" name="T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept(True)" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept(True)" methodname="T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" seed="234088644" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.010586" asserts="0">
+                  <test-case id="1137" name="T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept(True)" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept(True)" methodname="T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" seed="1514588827" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001472" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
                       <property name="repeatIteration" value="0" />
                     </properties>
                   </test-case>
-                  <test-case id="1138" name="T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept(False)" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept(False)" methodname="T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" seed="1826970490" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.001282" asserts="0">
+                  <test-case id="1138" name="T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept(False)" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept(False)" methodname="T14_RealValidationOfAnOlderSnapshotCanBeRestoredOrKept" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" seed="1424867287" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.001215" asserts="0">
                     <properties>
                       <property name="platform" value="EditMode" />
                       <property name="retryIteration" value="0" />
@@ -975,7 +975,68 @@
                     </properties>
                   </test-case>
                 </test-suite>
-                <test-case id="1143" name="T18_TimeoutRetryReusesIdentityAndDuplicateOrStaleRepliesHaveNoEffect" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.T18_TimeoutRetryReusesIdentityAndDuplicateOrStaleRepliesHaveNoEffect" methodname="T18_TimeoutRetryReusesIdentityAndDuplicateOrStaleRepliesHaveNoEffect" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" seed="1156819224" result="Passed" start-time="2026-12-15 04:29:09Z" end-time="2026-12-15 04:29:09Z" duration="0.000451" asserts="0">
+                <test-case id="1143" name="T18_TimeoutRetryReusesIdentityAndDuplicateOrStaleRepliesHaveNoEffect" fullname="Bogu.Ide.Tests.Editor.SubmissionTests.T18_TimeoutRetryReusesIdentityAndDuplicateOrStaleRepliesHaveNoEffect" methodname="T18_TimeoutRetryReusesIdentityAndDuplicateOrStaleRepliesHaveNoEffect" classname="Bogu.Ide.Tests.Editor.SubmissionTests" runstate="Runnable" seed="188728010" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000397" asserts="0">
+                  <properties>
+                    <property name="platform" value="EditMode" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1145" name="TypefaceTests" fullname="Bogu.Ide.Tests.Editor.TypefaceTests" classname="Bogu.Ide.Tests.Editor.TypefaceTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.037794" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="platform" value="EditMode" />
+                </properties>
+                <test-case id="1152" name="AllGlyphRectanglesStayInsideAtlasAndDoNotSharePixels" fullname="Bogu.Ide.Tests.Editor.TypefaceTests.AllGlyphRectanglesStayInsideAtlasAndDoNotSharePixels" methodname="AllGlyphRectanglesStayInsideAtlasAndDoNotSharePixels" classname="Bogu.Ide.Tests.Editor.TypefaceTests" runstate="Runnable" seed="62478389" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.025902" asserts="0">
+                  <properties>
+                    <property name="platform" value="EditMode" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Validated 4095 isolated rectangles on the 2048 pixel atlas.
+]]></output>
+                </test-case>
+                <test-case id="1151" name="LabelsSymbolsAndDemoCommentsUseTheAtlasWithoutFallback" fullname="Bogu.Ide.Tests.Editor.TypefaceTests.LabelsSymbolsAndDemoCommentsUseTheAtlasWithoutFallback" methodname="LabelsSymbolsAndDemoCommentsUseTheAtlasWithoutFallback" classname="Bogu.Ide.Tests.Editor.TypefaceTests" runstate="Runnable" seed="609128234" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.002275" asserts="0">
+                  <properties>
+                    <property name="platform" value="EditMode" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-suite type="ParameterizedMethod" id="1150" name="PrintableAsciiAndMixedLinesRetainOriginalAdvances" fullname="Bogu.Ide.Tests.Editor.TypefaceTests.PrintableAsciiAndMixedLinesRetainOriginalAdvances" classname="Bogu.Ide.Tests.Editor.TypefaceTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.002175" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties>
+                    <property name="platform" value="EditMode" />
+                  </properties>
+                  <test-case id="1146" name="PrintableAsciiAndMixedLinesRetainOriginalAdvances(Normal,9)" fullname="Bogu.Ide.Tests.Editor.TypefaceTests.PrintableAsciiAndMixedLinesRetainOriginalAdvances(Normal,9)" methodname="PrintableAsciiAndMixedLinesRetainOriginalAdvances" classname="Bogu.Ide.Tests.Editor.TypefaceTests" runstate="Runnable" seed="1201353340" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000518" asserts="0">
+                    <properties>
+                      <property name="platform" value="EditMode" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1147" name="PrintableAsciiAndMixedLinesRetainOriginalAdvances(Small,8)" fullname="Bogu.Ide.Tests.Editor.TypefaceTests.PrintableAsciiAndMixedLinesRetainOriginalAdvances(Small,8)" methodname="PrintableAsciiAndMixedLinesRetainOriginalAdvances" classname="Bogu.Ide.Tests.Editor.TypefaceTests" runstate="Runnable" seed="162071294" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000326" asserts="0">
+                    <properties>
+                      <property name="platform" value="EditMode" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1148" name="PrintableAsciiAndMixedLinesRetainOriginalAdvances(Strong,10)" fullname="Bogu.Ide.Tests.Editor.TypefaceTests.PrintableAsciiAndMixedLinesRetainOriginalAdvances(Strong,10)" methodname="PrintableAsciiAndMixedLinesRetainOriginalAdvances" classname="Bogu.Ide.Tests.Editor.TypefaceTests" runstate="Runnable" seed="982844483" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000314" asserts="0">
+                    <properties>
+                      <property name="platform" value="EditMode" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1149" name="PrintableAsciiAndMixedLinesRetainOriginalAdvances(Code,10)" fullname="Bogu.Ide.Tests.Editor.TypefaceTests.PrintableAsciiAndMixedLinesRetainOriginalAdvances(Code,10)" methodname="PrintableAsciiAndMixedLinesRetainOriginalAdvances" classname="Bogu.Ide.Tests.Editor.TypefaceTests" runstate="Runnable" seed="1097618847" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.000313" asserts="0">
+                    <properties>
+                      <property name="platform" value="EditMode" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-case id="1153" name="RealPixelLineMeshHalvesNativePixelsAndPreservesTheSolidTexel" fullname="Bogu.Ide.Tests.Editor.TypefaceTests.RealPixelLineMeshHalvesNativePixelsAndPreservesTheSolidTexel" methodname="RealPixelLineMeshHalvesNativePixelsAndPreservesTheSolidTexel" classname="Bogu.Ide.Tests.Editor.TypefaceTests" runstate="Runnable" seed="1477123912" result="Passed" start-time="2026-12-15 06:41:12Z" end-time="2026-12-15 06:41:12Z" duration="0.006515" asserts="0">
                   <properties>
                     <property name="platform" value="EditMode" />
                     <property name="retryIteration" value="0" />
