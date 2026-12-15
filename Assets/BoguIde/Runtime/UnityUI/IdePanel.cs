@@ -39,7 +39,12 @@ namespace Bogu.Ide.UnityUI
 
         public PixelLine Row(int y = 0, int height = 0)
         {
-            if (used == rows.Count) rows.Add(Instantiate(rowTemplate, transform, false));
+            if (used == rows.Count)
+            {
+                var instance = Instantiate(rowTemplate, transform, false);
+                instance.name = rowTemplate.name + " " + (used + 1).ToString("D2");
+                rows.Add(instance);
+            }
             var row = rows[used++];
             row.gameObject.SetActive(true);
             Place(row.rectTransform, 0, y, W, height == 0 ? H : height);

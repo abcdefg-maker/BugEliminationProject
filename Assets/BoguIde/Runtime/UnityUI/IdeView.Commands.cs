@@ -183,7 +183,7 @@ namespace Bogu.Ide.UnityUI
                 var row = overlay.Row(y, 25);
                 if (menuIndex == i) row.Box(4, 0, w - 8, 24, Shade);
                 row.Write(Fit(menu[i].label, w - 16, Face.Small), 12, 12, White, Face.Small);
-                Button(overlay, 0, y, w, 25, () => Pick(selected));
+                Button(overlay, 0, y, w, 25, () => Pick(selected)).actionIndex = selected;
             }
             popupDrawing = false;
             overlay.Finish();

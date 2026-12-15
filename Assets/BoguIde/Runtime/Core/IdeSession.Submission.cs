@@ -18,6 +18,7 @@ namespace Bogu.Ide.Core
         private Submission submission;
         private Draft submittedDraft, passedDraft;
         private long submittedVersion;
+        private bool submittedEnglish;
         private double submissionAge;
         private ConcurrentQueue<Receipt> mailbox;
         public bool Submitting => submission!=null;
@@ -30,6 +31,7 @@ namespace Bogu.Ide.Core
         public void Submit()
         {
             if(closing || saving || IsClosed || IsMinimized || !CanSubmit || Submitting)return;
+            submittedEnglish=en;
             var frozen=Capture();
             long version=SourceVersion;
             if(!Persist(null,"Submit") || IsClosed)return;
@@ -88,7 +90,7 @@ namespace Bogu.Ide.Core
                 return;
             }
             // 只向当前相同源码发布有效编译标记。
-            bool current=submission.Files.All(f=>Text(f.Key)==f.Value);
+            bool current=submission.Files.All(f=>docs[f.Key].Text(submittedEnglish)==f.Value);
             if(current && report.CompileErrors!=null && report.CompileErrors.Length!=0)
             {
                 Diagnostics.Clear();

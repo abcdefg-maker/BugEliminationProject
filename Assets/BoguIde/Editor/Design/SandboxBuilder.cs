@@ -45,6 +45,8 @@ namespace Bogu.Ide.Editor
             var root = Rect(null, "IdeSandbox");
             var canvas = root.gameObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            // 线性颜色空间下让着色器执行颜色转换，避免暗色窗格在顶点阶段被量化。
+            canvas.vertexColorAlwaysGammaSpace = true;
             var scaler = root.gameObject.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(960, 540);
@@ -85,6 +87,10 @@ namespace Bogu.Ide.Editor
             view.stage = ((GameObject)PrefabUtility.InstantiatePrefab(actor.gameObject, view.graphics.transform)).GetComponent<ArchiveStage>();
             view.dividers = Panel(view.window, "Resize Handles", label, 0);
             view.dividers.background.raycastTarget = false;
+            view.hoverLight = Rect(view.window, "Button Hover").gameObject.AddComponent<RawImage>();
+            view.hoverLight.color = new Color32(171, 220, 215, 22);
+            view.hoverLight.raycastTarget = false;
+            view.hoverLight.gameObject.SetActive(false);
             Slice(view.window, "Loose Walnut", frame[10], 907, 148, 53, 197);
             view.find = Panel(view.window, "Search", label, 0x232A2C);
             view.overlay = Panel(view.window, "Menu and Prompt", label, 0x202729);
@@ -134,7 +140,14 @@ namespace Bogu.Ide.Editor
                 font = ScriptableObject.CreateInstance<IdeTypeface>();
                 AssetDatabase.CreateAsset(font, path);
             }
-            font.fallback = AssetDatabase.LoadAssetAtPath<Font>(Root + "Fonts/ipix_12px.ttf");
+            const string fallback = Root + "Fonts/ipix_12px.ttf";
+            var importer = (TrueTypeFontImporter)AssetImporter.GetAtPath(fallback);
+            if (importer.fontRenderingMode != FontRenderingMode.HintedRaster)
+            {
+                importer.fontRenderingMode = FontRenderingMode.HintedRaster;
+                importer.SaveAndReimport();
+            }
+            font.fallback = AssetDatabase.LoadAssetAtPath<Font>(fallback);
             font.glyphs = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "Art/PreviewGlyphs.bytes");
             EditorUtility.SetDirty(font);
             return font;

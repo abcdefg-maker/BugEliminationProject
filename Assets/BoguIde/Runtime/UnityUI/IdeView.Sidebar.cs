@@ -56,7 +56,7 @@ namespace Bogu.Ide.UnityUI
             var bar = activity.Row();
             if (!showSide || side != Side.Files || full != Full.None) bar.Box(0, 0, 38, 45, new Color32(24, 30, 30, 110));
             if (showSide && side != Side.Files && full == Full.None)
-                bar.Box(0, (int)side * 45 + 1, 2, 44, Gold);
+                bar.Box(0, (side == Side.Debug ? 135 : 45) + 1, 2, 44, Gold);
             Button(activity, 0, 0, 38, 45, () => SwitchSide(Side.Files), L("资源管理器", "Explorer"));
             Button(activity, 0, 45, 38, 45, () => Search(true), L("全局搜索", "Find in project"));
             Button(activity, 0, 90, 38, 45, () => ShowReferences(), L("查看引用", "References"));
@@ -92,6 +92,7 @@ namespace Bogu.Ide.UnityUI
                 Button(sidebar, 0, 36, width, 25, () => rootClosed = !rootClosed);
             }
             else h.Write(side == Side.Debug ? L("变量", "Variables") : L("匹配", "Matches") + "  " + results.Count, 15, 48, Dim);
+            sidebarMenu.rectTransform.SetAsLastSibling();
             sidebar.Finish();
             int titleY = side == Side.Search ? 515 : 397;
             tree.StartPanel(48, 97, width, titleY - 97);

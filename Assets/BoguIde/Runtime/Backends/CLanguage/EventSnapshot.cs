@@ -90,7 +90,15 @@ namespace Bogu.Ide.CLanguage
         internal static double Number(Value value, CType type)
         {
             if (type is CFloatType fp) return fp.Bits == 32 ? (float)value : (double)value;
-            if (type is CIntType integer && integer.Signedness == Signedness.Unsigned) return (uint)value;
+            if (type is CIntType integer)
+            {
+                bool unsigned = integer.Signedness == Signedness.Unsigned;
+                int size = integer.GetByteSize(MachineInfo.Windows32);
+                if (size == 1) return unsigned ? (int)(byte)value : (sbyte)value;
+                if (size == 2) return unsigned ? (int)(ushort)value : (short)value;
+                if (size == 8) return unsigned ? (double)(ulong)value : (long)value;
+                if (unsigned) return (uint)value;
+            }
             return (int)value;
         }
 

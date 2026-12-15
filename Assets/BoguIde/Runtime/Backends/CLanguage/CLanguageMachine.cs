@@ -37,7 +37,7 @@ namespace Bogu.Ide.CLanguage
         private double elapsed;
         private bool step;
         private bool initializing;
-        private bool advancing;
+        private bool advancing, finishing;
 
         public RunState State { get; private set; }
         public RunResult Result { get; }
@@ -55,14 +55,19 @@ namespace Bogu.Ide.CLanguage
             Result = result;
             release = onRelease;
             image = program;
-            instructionLimit = Math.Min(10000000, Math.Max(1, request.MaxInstructions));
-            frameLimit = Math.Min(1024, Math.Max(1, request.MaxStack));
+            instructionLimit = Math.Min(2000000, Math.Max(1, request.MaxInstructions));
+            frameLimit = Math.Min(256, Math.Max(1, request.MaxStack));
             waitLimit = double.IsNaN(request.MaxWaitSeconds) ? 30 : Math.Max(0, Math.Min(300, request.MaxWaitSeconds));
             step = request.Step;
             breakpoints = request.Breakpoints;
-            functions = request.Functions.ToDictionary(f => f.Name);
+            // 回调可报告失效，但不得在等待期间通过修改原配置扩大写回范围。
+            functions = request.Functions.ToDictionary(f => f.Name, f => new FunctionSpec {
+                Name = f.Name, Mode = f.Mode, IsEvent = f.IsEvent, Invoke = f.Invoke,
+                Cancel = f.Cancel, IsAvailable = f.IsAvailable,
+                Lengths = (int[])f.Lengths.Clone(), Writable = (bool[])f.Writable.Clone()
+            });
             publish = request.OnEvent;
-            int heap = Math.Min(262144, Math.Max(0, request.MaxHeap));
+            int heap = Math.Min(65536, Math.Max(0, request.MaxHeap));
             vm = new CInterpreter(program.Code, VirtualMemory.StackSize + heap, frameLimit + 2) { CpuSpeed = 1 };
             memory = new VirtualMemory(vm, result);
             library = new StandardLibrary(vm, memory, request, result);
@@ -227,9 +232,10 @@ namespace Bogu.Ide.CLanguage
 
         private void Return(Value result)
         {
-            if (!vm.ActiveFrame.Function.FunctionType.ReturnType.IsVoid) vm.Push(result);
+            bool hasResult = !vm.ActiveFrame.Function.FunctionType.ReturnType.IsVoid;
+            if (hasResult) vm.Push(result);
             vm.Return();
-            memory.RegisterResult(site.Name);
+            if (hasResult) memory.RegisterResult(site.Name);
             Pending = null;
             site = null;
             binding = null;
@@ -255,7 +261,8 @@ namespace Bogu.Ide.CLanguage
 
         private void Finish(RunState state)
         {
-            if (vm == null) return;
+            if (vm == null || finishing) return;
+            finishing = true;
             State = state;
             long cancel = waitingId;
             waitingId = 0;

@@ -30,10 +30,11 @@ namespace Bogu.Ide.CLanguage
 
         private readonly Dictionary<string,string> files = new Dictionary<string,string>();
         private readonly Dictionary<string, Token[]> defines = new Dictionary<string,Token[]>();
+        private readonly Dictionary<string, string[]> parameters = new Dictionary<string, string[]>();
         private readonly HashSet<string> once = new HashSet<string>();
         private readonly string[] includes;
         private readonly Report report;
-        private int remaining = 65536;
+        private int remaining = 65536, generated = 65536;
         private int includeCount;
 
         internal VirtualSource(RunRequest request, Report report)
@@ -94,6 +95,7 @@ namespace Bogu.Ide.CLanguage
         {
             once.Clear();
             defines.Clear();
+            parameters.Clear();
             var result = new List<Token>();
             defines["NULL"] = new[] { new Token(TokenKind.CONSTANT, 0) };
             Expand(Normalize(path), result, 0);
@@ -111,6 +113,7 @@ namespace Bogu.Ide.CLanguage
             string contents;
             if (Headers.TryGetValue(path, out contents)) once.Add(path);
             else contents = files[path];
+            CheckComments(path, contents);
             var tokens = new LexedDocument(new Document(path, contents + "\n"), report).Tokens;
             var conditions = new Stack<bool>();
             bool enabled = true;
@@ -120,7 +123,7 @@ namespace Bogu.Ide.CLanguage
                 if (tok.Kind == TokenKind.EOL) continue;
                 if (tok.Kind != '#')
                 {
-                    if (enabled) Substitute(tok, destination, 0);
+                    if (enabled) index = Substitute(tokens, index, destination, 0);
                     continue;
                 }
                 int start = index + 1;
@@ -169,10 +172,24 @@ namespace Bogu.Ide.CLanguage
                         case "define":
                             if (string.IsNullOrEmpty(operand))
                                 throw new BackendFault("DEFINE", "Macro name expected.", ErrorSource.Program, tok.Location);
-                            if (start + 2 < index && tokens[start + 2].Kind == '(' &&
-                                tokens[start + 1].EndLocation.Index == tokens[start + 2].Location.Index)
-                                throw new BackendFault("DEFINE", "Function-like macros are unsupported.", ErrorSource.Program, tok.Location);
-                            defines[operand] = tokens.Skip(start + 2).Take(index - start - 2).ToArray();
+                            int body = start + 2;
+                            parameters.Remove(operand);
+                            if (body < index && tokens[body].Kind == '(' &&
+                                tokens[body - 1].EndLocation.Index == tokens[body].Location.Index)
+                            {
+                                var names = new List<string>();
+                                for (body++; body < index && tokens[body].Kind != ')'; body++)
+                                {
+                                    if (tokens[body].Kind == ',') continue;
+                                    if (tokens[body].Kind != TokenKind.IDENTIFIER || names.Count >= 32 ||
+                                        names.Contains((string)tokens[body].Value))
+                                        throw new BackendFault("DEFINE", "Invalid macro parameter.", ErrorSource.Program, tok.Location);
+                                    names.Add((string)tokens[body].Value);
+                                }
+                                if (body++ >= index) throw new BackendFault("DEFINE", "Unterminated macro parameters.", ErrorSource.Program, tok.Location);
+                                parameters.Add(operand, names.ToArray());
+                            }
+                            defines[operand] = tokens.Skip(body).Take(index - body).ToArray();
                             break;
                         case "undef": defines.Remove(operand ?? ""); break;
                         case "pragma": if (operand == "once") once.Add(path); break;
@@ -184,17 +201,97 @@ namespace Bogu.Ide.CLanguage
                 throw new BackendFault("IF", "Unterminated conditional in " + path + ".");
         }
 
-        private void Substitute(Token token, List<Token> destination, int depth)
+        // 词法器会忽略到文件末尾仍未闭合的块注释。显式报错，避免误执行截断的程序。
+        private static void CheckComments(string path, string source)
         {
+            for (int index = 0; index < source.Length; index++)
+            {
+                char c = source[index];
+                if (c == '"' || c == '\'')
+                {
+                    while (++index < source.Length && source[index] != c)
+                        if (source[index] == '\\') index++;
+                }
+                else if (c == '/' && index + 1 < source.Length)
+                {
+                    if (source[index + 1] == '/')
+                    {
+                        index = source.IndexOf('\n', index + 2);
+                        if (index < 0) return;
+                    }
+                    else if (source[index + 1] == '*')
+                    {
+                        int close = source.IndexOf("*/", index + 2, StringComparison.Ordinal);
+                        if (close < 0)
+                        {
+                            var failure = new BackendFault("COMMENT", "Unterminated block comment.");
+                            failure.Diagnostic.File = path;
+                            failure.Diagnostic.Line = 1;
+                            for (int i = 0; i < index; i++) if (source[i] == '\n') failure.Diagnostic.Line++;
+                            failure.Diagnostic.Column = index - source.LastIndexOf('\n', index);
+                            throw failure;
+                        }
+                        index = close + 1;
+                    }
+                }
+            }
+        }
+
+        // 支持定长形参的宏。展开前后都计数，避免重复参数造成指数级临时分配。
+        private int Substitute(IList<Token> tokens, int pos, List<Token> destination, int depth)
+        {
+            Token token = tokens[pos];
             if (--remaining < 0 || depth > 24)
                 throw new BackendFault("TOKEN_LIMIT", "Macro or token limit exceeded.", ErrorSource.Resource, token.Location);
             if (token.Kind == '#') throw new BackendFault("DEFINE", "Invalid macro replacement.", ErrorSource.Program, token.Location);
-            if (token.Kind == TokenKind.IDENTIFIER && defines.TryGetValue((string)token.Value, out var expansion))
+            if (token.Kind != TokenKind.IDENTIFIER || !defines.TryGetValue((string)token.Value, out var expansion))
             {
-                foreach (var part in expansion)
-                    Substitute(new Token(part.Kind, part.Value, token.Location, token.EndLocation), destination, depth + 1);
+                destination.Add(token);
+                return pos;
             }
-            else destination.Add(token);
+            var arguments = new List<List<Token>>();
+            if (parameters.TryGetValue((string)token.Value, out var names))
+            {
+                if (pos + 1 >= tokens.Count || tokens[pos + 1].Kind != '(')
+                {
+                    destination.Add(token);
+                    return pos;
+                }
+                var current = new List<Token>();
+                int nesting = 0;
+                for (pos += 2; pos < tokens.Count; pos++)
+                {
+                    var part = tokens[pos];
+                    if (part.Kind == ')' && nesting == 0)
+                    {
+                        if (current.Count != 0) arguments.Add(current);
+                        break;
+                    }
+                    if (part.Kind == ',' && nesting == 0)
+                    {
+                        arguments.Add(current);
+                        current = new List<Token>();
+                        continue;
+                    }
+                    if (part.Kind == '(') nesting++;
+                    if (part.Kind == ')') nesting--;
+                    if (part.Kind != TokenKind.EOL) current.Add(part);
+                }
+                if (pos >= tokens.Count || arguments.Count != names.Length)
+                    throw new BackendFault("DEFINE", "Invalid macro arguments.", ErrorSource.Program, token.Location);
+            }
+            var replaced = new List<Token>();
+            foreach (var part in expansion)
+            {
+                int parameter = names != null && part.Kind == TokenKind.IDENTIFIER ? Array.IndexOf(names, (string)part.Value) : -1;
+                generated -= parameter >= 0 ? arguments[parameter].Count : 1;
+                if (generated < 0)
+                    throw new BackendFault("TOKEN_LIMIT", "Macro output limit exceeded.", ErrorSource.Resource, token.Location);
+                if (parameter >= 0) replaced.AddRange(arguments[parameter]);
+                else replaced.Add(new Token(part.Kind, part.Value, token.Location, token.EndLocation));
+            }
+            for (int i = 0; i < replaced.Count; i++) i = Substitute(replaced, i, destination, depth + 1);
+            return pos;
         }
     }
 }

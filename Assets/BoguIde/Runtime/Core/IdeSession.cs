@@ -22,7 +22,7 @@ namespace Bogu.Ide.Core
         // 当前窗口的数据和成功保存基准。
         private Dictionary<string,Document> docs;
         private Draft baseline;
-        private bool en, editing, disposed, ran, closing, saving;
+        private bool en, editing, disposed, ran, closing, saving, replacing;
         private int batchSize;
         // UI 用修订号判断是否刷新，源版本只跟随有效编辑改变。
         public int Revision {get;private set;}
@@ -122,6 +122,8 @@ namespace Bogu.Ide.Core
         public bool Dirty(string path)=>docs.TryGetValue(path,out var d) && d.Dirty;
         public bool ReadOnly(string path)=>!docs.TryGetValue(path,out var d) || d.ReadOnly;
         public int UndoCount(string path)=>docs.TryGetValue(path,out var d)?d.UndoCount:0;
+        // 标识当前语言下的区域范围，调用者无需自行比对注释。
+        public IEnumerable<Region> ChangedRegions(string path)=>docs.TryGetValue(path,out var d)?d.Changes(en):Array.Empty<Region>();
         public Region At(string path,int offset)=>docs.TryGetValue(path,out var d)?d.At(en,offset):null;
         public string[] Choices(string path,int offset)=>At(path,offset)?.Options??Array.Empty<string>();
         public void BreakUndoGroup(string path){if(docs.TryGetValue(path,out var d))d.BreakGroup();}
@@ -144,7 +146,7 @@ namespace Bogu.Ide.Core
         // 选区修改必须限定于一个区域。过期视图和副栏无法取得写权限。
         public bool Edit(string path,int start,int length,string text,EditAction action=EditAction.Auto,int expectedRevision=-1,bool secondary=false)
         {
-            if(closing || !editing || secondary || IsClosed || IsMinimized || (expectedRevision>=0 && expectedRevision!=Revision)
+            if(replacing || closing || !editing || secondary || IsClosed || IsMinimized || (expectedRevision>=0 && expectedRevision!=Revision)
                 || !docs.TryGetValue(path,out var doc)) return false;
             var before=doc.Text(en);
             var remaining=Math.Min(project.MaxFileChars-doc.Size,project.MaxProjectChars-docs.Values.Sum(d=>d.Size));
@@ -154,7 +156,7 @@ namespace Bogu.Ide.Core
         // 可逆操作只作用于当前文档。
         private bool Change(string path,Func<Document,bool> apply)
         {
-            if(closing || IsClosed || IsMinimized || !docs.TryGetValue(path,out var doc) || doc.ReadOnly) return false;
+            if(replacing || closing || IsClosed || IsMinimized || !docs.TryGetValue(path,out var doc) || doc.ReadOnly) return false;
             string before=doc.Text(en);
             return Changed(path,before,apply(doc));
         }
@@ -207,7 +209,15 @@ namespace Bogu.Ide.Core
         // 项目重置和恢复通过版本共享一次原子替换。判定中不允许整体替换。
         private bool ReplaceProject(Draft next)
         {
-            if(saving || closing || Submitting || IsClosed)return false;
+            if(saving || closing || Submitting || IsClosed || IsMinimized)return false;
+            saving=replacing=true;
+            try { return CommitReplacement(next); }
+            finally { saving=replacing=false; }
+        }
+
+        // 整体替换期间不接受存储层回调中的二次编辑，避免新输入被覆盖。
+        private bool CommitReplacement(Draft next)
+        {
             next.Revision=baseline.Revision+1;
             Dictionary<string,Document> rebuilt;
             try
@@ -263,6 +273,7 @@ namespace Bogu.Ide.Core
             Diagnostics.Clear();
             ClearSubmission();
             (backend as IProjectCache)?.ClearCache();
+            (gateway as IProjectCache)?.ClearCache();
             docs.Clear();
             baseline=null;
             Revision++;

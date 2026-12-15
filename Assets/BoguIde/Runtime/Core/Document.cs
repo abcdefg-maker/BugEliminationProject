@@ -71,6 +71,20 @@ namespace Bogu.Ide.Core
         // 展示与配置的最大长度，切语言时仍满足源码限额。
         internal int Size => Math.Max(Text(false).Length,Text(true).Length);
 
+        // 与作者初始模板比较。保存只更新草稿基准，不能消除玩家改过的标记。
+        internal IEnumerable<Region> Changes(bool en)
+        {
+            int pos=0;
+            for(int i=0;i<values.Length;i++)
+            {
+                var p=spec.Parts[i];
+                var n=TextOf(i,en).Length;
+                if(p.Kind!=EditKind.ReadOnly && values[i]!=p.Text)
+                    yield return new Region{Start=pos,Length=n,Id=p.Id,Kind=p.Kind,Options=p.Options.ToArray()};
+                pos+=n;
+            }
+        }
+
         // 取当前区域，以插入点保留空块。非空选区必须完整包含于单个区域内。
         internal Region At(bool en,int start,int length=0)
         {

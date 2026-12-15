@@ -59,7 +59,9 @@ namespace Bogu.Ide.UnityUI
                     var seal = Instantiate(paperTemplate, paper.transform, false);
                     seal.name = "Stamp";
                     seals.Add(seal);
-                    numbers.Add(Instantiate(labelTemplate, paper.transform, false));
+                    var number = Instantiate(labelTemplate, paper.transform, false);
+                    number.name = "Sequence and copies";
+                    numbers.Add(number);
                 }
                 var sheet = papers[i];
                 sheet.gameObject.SetActive(i < showing);

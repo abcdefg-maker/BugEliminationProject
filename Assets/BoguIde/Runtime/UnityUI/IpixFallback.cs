@@ -48,6 +48,8 @@ namespace Bogu.Ide.UnityUI
             rendering = true;
             try { font.RequestCharactersInTexture(requested.ToString(), 16, FontStyle.Normal); }
             finally { rendering = false; }
+            // 本模块的动态字图只做最近邻采样，避免高倍率缩放混入相邻笔画。
+            if (font.material.mainTexture) font.material.mainTexture.filterMode = FilterMode.Point;
             foreach (var run in owner.runs)
             {
                 if (run.w != 0) continue;

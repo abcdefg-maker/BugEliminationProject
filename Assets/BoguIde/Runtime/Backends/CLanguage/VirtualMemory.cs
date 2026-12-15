@@ -21,7 +21,8 @@ namespace Bogu.Ide.CLanguage
         private sealed class Region
         {
             internal int Start, Length, Bytes;
-            internal bool ReadOnly, Invalid;
+            internal bool ReadOnly, Invalid, Global;
+            internal Region Parent;
             internal CType Type;
         }
 
@@ -43,7 +44,7 @@ namespace Bogu.Ide.CLanguage
             foreach (var global in vm.Executable.Globals)
             {
                 if (global.Name == "__zero__") continue;
-                Register(global.StackOffset, global.VariableType, global.InitialValue != null);
+                Register(global.StackOffset, global.VariableType, global.InitialValue != null).Global = true;
             }
         }
 
@@ -95,8 +96,8 @@ namespace Bogu.Ide.CLanguage
 
         private Region Check(int address, int count, bool write, Region origin)
         {
-            var region = origin ?? Find(address);
-            if (region == null || region.Invalid || count <= 0 || address < region.Start ||
+            var region = origin;
+            if (region == null || region.Invalid || (region.Parent != null && region.Parent.Invalid) || count <= 0 || address < region.Start ||
                 count > region.Length || address - region.Start > region.Length - count)
                 throw new BackendFault("MEMORY", "Invalid, expired or out-of-bounds memory access.");
             if (write && region.ReadOnly)
@@ -167,7 +168,7 @@ namespace Bogu.Ide.CLanguage
             switch (op)
             {
                 case OpCode.LoadConstant:
-                    origins[sp] = arg > 0 && arg < StackSize && objects[arg]?.Start == arg ? objects[arg] : null;
+                    origins[sp] = arg > 0 && arg < StackSize && objects[arg]?.Start == arg && objects[arg].Global ? objects[arg] : null;
                     break;
                 case OpCode.LoadFramePointer: origins[sp] = null; break;
                 case OpCode.Dup: origins[sp] = origins[sp - 1]; break;
@@ -181,7 +182,20 @@ namespace Bogu.Ide.CLanguage
                     int offset = (int)stack[sp - 2];
                     if (frame.IP > 0 && ((CompiledFunction)frame.Function).Instructions[frame.IP - 1].Op == OpCode.LoadFramePointer)
                         origins[sp - 2] = Find(frame.FP + offset);
-                    else if (origins[sp - 2] == null) origins[sp - 2] = Find(offset);
+                    else
+                    {
+                        var parent = origins[sp - 2];
+                        if (parent == null)
+                            throw new BackendFault("MEMORY", "Offset from a null or invalid pointer.");
+                        if (parent.Type is CArrayType array && array.ElementType is CArrayType row &&
+                            frame.IP > 0 && ((CompiledFunction)frame.Function).Instructions[frame.IP - 1].Op == OpCode.MultiplyInt32)
+                        {
+                            int start = checked(offset + (int)stack[sp - 1]);
+                            Check(start, row.NumValues, false, parent);
+                            origins[sp - 2] = new Region { Start = start, Length = row.NumValues, Type = row,
+                                Parent = parent.Parent ?? parent, ReadOnly = parent.ReadOnly };
+                        }
+                    }
                     break;
                 case OpCode.LoadPointer:
                 case OpCode.StorePointer:
@@ -212,8 +226,47 @@ namespace Bogu.Ide.CLanguage
         {
             if (vm.SP < 1) return;
             if (name == "malloc" || name == "calloc" || name == "realloc" ||
-                name == "strcpy" || name == "strcat" || name == "fgets")
+                name == "strcpy" || name == "strcat" || name == "fgets" ||
+                name == "memset" || name == "memcpy" || name == "memmove")
                 origins[vm.SP - 1] = Find((int)vm.Stack[vm.SP - 1]);
+            else origins[vm.SP - 1] = null;
+        }
+
+        // 内存库按字节计数。只允许完整值槽操作，避免将半个整数错误当成一个槽。
+        internal void MemoryOperation(string name, int destination, int source, int bytes)
+        {
+            if (bytes == 0) return;
+            int count = CheckBytes(0, destination, bytes, true);
+            if (name == "memset")
+            {
+                int width = bytes / count;
+                ulong pattern = 0;
+                for (int n = 0; n < width; n++) pattern = (pattern << 8) | (byte)source;
+                for (int i = 0; i < count; i++) vm.Stack[destination + i] = pattern;
+                Array.Clear(origins, destination, count);
+            }
+            else
+            {
+                if (count != CheckBytes(1, source, bytes, false))
+                    throw new BackendFault("MEMORY", "Incompatible memory element widths.");
+                if (name == "memcpy" && Math.Abs(source - destination) < count)
+                    throw new BackendFault("MEMORY", "Overlapping memcpy regions.");
+                Array.Copy(vm.Stack, source, vm.Stack, destination, count);
+                Array.Copy(origins, source, origins, destination, count);
+            }
+        }
+
+        private int CheckBytes(int argument, int address, int bytes, bool write)
+        {
+            CheckArgument(argument, 1, write);
+            var type = objects[address].Type;
+            while (type is CArrayType array) type = array.ElementType;
+            int width = type == null ? 1 : ByteSize(type);
+            if (type is CStructType || width < 1 || bytes < 0 || bytes % width != 0)
+                throw new BackendFault("MEMORY", "Expected a whole number of scalar values.");
+            int count = bytes / width;
+            CheckArgument(argument, count, write);
+            return count;
         }
 
         internal int Allocate(long bytes)

@@ -52,7 +52,7 @@ namespace Bogu.Ide.UnityUI
                     crumbs.Write(d.snapshot ? L("运行快照", "Snapshot") : L("只读", "Read only"), ix + 18, 11, Gold, Face.Small);
                 else
                 {
-                    var fn = Regex.Match(d.text, @"(?m)^[ \t]*\w+[\w *]+\s+(\w+)\s*\([^;\n]*\)\s*\{");
+                    var fn = Regex.Match(d.text, @"(?m)^[ \t]{0,80}[a-zA-Z_][\w *]{0,96}\s(\w{1,96})[ \t]*\([^;\n]*\)[ \t]*\{");
                     if (fn.Success)
                     {
                         Arrow(crumbs, ix + 13, 7, false);
@@ -74,6 +74,7 @@ namespace Bogu.Ide.UnityUI
             int max = Mathf.Max(0, d.starts.Length - count);
             d.scroll = Mathf.Clamp(d.scroll, 0, max);
             bool draftMatches = !session.SnapshotChanged || d.snapshot;
+            var changed = d.snapshot ? Array.Empty<Region>() : session.ChangedRegions(d.path).ToArray();
             var target = Button(panel, 0, 0, panel.W, panel.H, () => ClickCode(panel, tabs, d));
             target.Down = () =>
             {
@@ -135,7 +136,8 @@ namespace Bogu.Ide.UnityUI
                 }
                 if (current == tabs && d.Row == index && CanWrite(d) && focus == Focus.Source)
                     line.Box(baseX + d.Pixels(d.cursor), 1, 1, 18, White);
-                line.Box(0, 0, 51, 21, bg);
+                line.Box(0, 0, 51, 21, active ? bg : Ink(0x1b2023));
+                if (changed.Any(r => r.Start <= end && r.Start + r.Length >= start)) line.Box(53, 1, 2, 19, Gold);
                 line.Box(50, 0, 1, 21, active ? Ink(0x435655) : Ink(0x283032));
                 if (active) line.Box(1, 0, 2, 21, Ink(0x84b9ae));
                 string label = number.ToString();
@@ -223,13 +225,19 @@ namespace Bogu.Ide.UnityUI
                 if (region != null)
                 {
                     string name = new[] { "只读", "点击替换", "片段输入", "单行编辑", "代码块编辑" }[(int)region.Kind];
-                    hints.Add(L(name, region.Kind.ToString()) + "  [" + region.Start + ", " + (region.Start + region.Length) + ")");
+                    int from = region.Start - d.starts[d.LineAt(region.Start)] + 1;
+                    int to = region.Start + region.Length;
+                    string extent = d.LineAt(region.Start) == d.LineAt(to) ?
+                        L("  列 ", "  Col ") + from + " - " + Math.Max(from, from + region.Length - 1) :
+                        L("  行 ", "  Lines ") + (d.LineAt(region.Start) + 1) + " - " + (d.LineAt(to) + 1);
+                    hints.Add(L(name, region.Kind.ToString()) + extent);
                 }
             }
             var symbol = d.Word(offset);
             if (symbol.Length != 0)
             {
                 string hint = session.Hover(symbol);
+                if (d.snapshot && session.IsPaused && session.Variables.TryGetValue(symbol, out var value)) hint = symbol + " = " + value;
                 if (!string.IsNullOrEmpty(hint) && (!session.SnapshotChanged || d.snapshot || !session.Variables.ContainsKey(symbol)))
                     hints.Add(hint);
             }

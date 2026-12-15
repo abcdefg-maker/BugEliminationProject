@@ -29,6 +29,7 @@ namespace Bogu.Ide.CLanguage
         private readonly Dictionary<string, CallSite> sites = new Dictionary<string, CallSite>();
         private readonly Dictionary<string, string> signatures = new Dictionary<string, string>();
         private readonly Dictionary<string, string> declarations = new Dictionary<string, string>();
+        private readonly Dictionary<string, bool[]> permissions = new Dictionary<string, bool[]>();
         private readonly Dictionary<string, Expression> sizes = new Dictionary<string, Expression>();
         private readonly HashSet<string> symbols = new HashSet<string>();
         private readonly Report.SavedPrinter printer = new Report.SavedPrinter();
@@ -60,6 +61,14 @@ namespace Bogu.Ide.CLanguage
                 if (open < 2 || tokens[open - 1].Value as string != spec.Name ||
                     tokens.Count(t => t.Kind == ')') != 1 || tokens.Any(t => t.Kind == '{' || t.Kind == ';'))
                     throw new BackendFault("SIGNATURE", "Invalid external signature: " + spec.Name, ErrorSource.Configuration);
+                permissions.Add(spec.Name, (bool[])spec.Writable.Clone());
+                int parameter = 0;
+                for (int p = open + 1; p < tokens.Length; p++)
+                {
+                    if (tokens[p].Kind == ',') parameter++;
+                    if (tokens[p].Kind == TokenKind.CONST && parameter < spec.Writable.Length && spec.Writable[parameter])
+                        throw new BackendFault("SIGNATURE", "Const parameter cannot be writable: " + spec.Name, ErrorSource.Configuration);
+                }
                 signatures.Add(spec.Name, prototype);
                 declarations.Add(spec.Name, Declaration(tokens, open));
             }
@@ -118,6 +127,8 @@ namespace Bogu.Ide.CLanguage
                 throw new BackendFault("ENTRY", "A parameterless entry point is required: " + request.Entry);
             image.Warnings = result.Diagnostics.Select(CLanguageBackend.Copy).ToArray();
             sites.Clear();
+            sizes.Clear();
+            permissions.Clear();
             symbols.Clear();
             return image;
         }
@@ -142,7 +153,7 @@ namespace Bogu.Ide.CLanguage
                     continue;
                 parts.Add(kind < 256 ? ((char)kind).ToString() : tokens[i].Value?.ToString());
             }
-            return string.Join(" ", parts);
+            return string.Join(" ", parts).Replace("__bogu_tag_", "struct ");
         }
 
         // 仅替换调用处的词法单元，保持参数表达式、求值顺序、短路和原始位置。
@@ -257,8 +268,17 @@ namespace Bogu.Ide.CLanguage
                     {
                         if (!actual.IsPointer && !(actual is CArrayType))
                             report.Error(2064, site.Location, site.Location, "Pointer argument required by " + site.Name + ".");
+                        CType target = ((CPointerType)parameter).InnerType;
+                        CType source = actual is CArrayType vector ? vector.ElementType : (actual as CPointerType)?.InnerType;
+                        while (source is CArrayType nested) source = nested.ElementType;
+                        if (source != null && !target.IsVoid && !source.Equals(target))
+                            report.Error(2064, site.Location, site.Location, "Incompatible pointer element in " + site.Name + ".");
+                        bool[] writable = permissions[site.Name];
+                        if (source != null && i < writable.Length && writable[i] &&
+                            ((source.TypeQualifiers | actual.TypeQualifiers) & TypeQualifiers.Const) != 0)
+                            report.Error(2064, site.Location, site.Location, "Cannot write a const argument in " + site.Name + ".");
                         if (actual is CArrayType array && array.ElementType is CArrayType)
-                            parameter = array.Pointer;
+                            parameter = new CPointerType(array.ElementType);
                     }
                     else if (actual.IsPointer || actual is CArrayType)
                         report.Error(2064, site.Location, site.Location, "Unexpected pointer argument to " + site.Name + ".");

@@ -26,10 +26,30 @@ namespace Bogu.Ide.CLanguage
                     throw new BackendFault("NESTING", "Source nesting or expression limit exceeded.",
                         ErrorSource.Resource, token.Location);
             }
+            NormalizeEnums(tokens);
             var tags = new Dictionary<string, string>();
             for (int i = 0; i + 2 < tokens.Count; i++)
             {
                 var token = tokens[i];
+                // 指针只允许来自有效对象、分配函数或空指针，不接受手工填入的虚拟地址。
+                if (token.Kind == '*' && tokens[i + 1].Kind == ')' && tokens[i + 2].Kind == TokenKind.CONSTANT &&
+                    tokens[i + 2].Value?.ToString() != "0")
+                    throw new BackendFault("POINTER", "Explicit non-null integer addresses are unsupported.", ErrorSource.Program, token.Location);
+                if (token.Kind == '.' && tokens[i + 1].Kind == TokenKind.CONSTANT &&
+                    token.EndLocation.Index == tokens[i + 1].Location.Index)
+                {
+                    int start = token.Location.Index;
+                    int count = tokens[i + 1].EndLocation.Index - start;
+                    string source = token.Location.Document.Content;
+                    if (start >= 0 && count > 1 && start <= source.Length - count &&
+                        double.TryParse(source.Substring(start, count), System.Globalization.NumberStyles.Float,
+                            System.Globalization.CultureInfo.InvariantCulture, out double fraction))
+                    {
+                        tokens[i] = At(token, TokenKind.CONSTANT, fraction);
+                        tokens.RemoveAt(i + 1);
+                        continue;
+                    }
+                }
                 // 原解释器无法将指针直接转换为布尔值。只对单一标识符作等价替换。
                 if (token.Kind == '!' && tokens[i + 1].Kind == TokenKind.IDENTIFIER &&
                     IsEnd(tokens[i + 2].Kind))
@@ -38,6 +58,10 @@ namespace Bogu.Ide.CLanguage
                     tokens.InsertRange(i + 2, new[] { At(token, TokenKind.EQ_OP, "=="),
                         At(token, TokenKind.CONSTANT, 0), At(token, ')', null) });
                 }
+                else if ((token.Kind == TokenKind.IF || token.Kind == TokenKind.WHILE) &&
+                    i + 3 < tokens.Count && tokens[i + 1].Kind == '(' &&
+                    tokens[i + 2].Kind == TokenKind.IDENTIFIER && tokens[i + 3].Kind == ')')
+                    tokens.InsertRange(i + 3, new[] { At(token, TokenKind.NE_OP, "!="), At(token, TokenKind.CONSTANT, 0) });
                 else if (token.Kind == TokenKind.STRUCT && tokens[i + 1].Kind == TokenKind.IDENTIFIER)
                     NormalizeStruct(tokens, tags, ref i);
                 else if (token.Kind == TokenKind.FOR && tokens[i + 1].Kind == '(')
@@ -56,6 +80,62 @@ namespace Bogu.Ide.CLanguage
                 }
                 else if (token.Kind == TokenKind.CHAR && tokens[i + 1].Kind == TokenKind.IDENTIFIER &&
                     tokens[i + 2].Kind == '[') NormalizeString(tokens, i + 2);
+            }
+        }
+
+        // 该版本的枚举无法参与普通整数运算，保留标签和 typedef 对应的 int 类型及成员值。
+        private static void NormalizeEnums(List<Token> tokens)
+        {
+            var values = new Dictionary<string, int>();
+            var tags = new HashSet<string>();
+            for (int i = 0; i < tokens.Count; i++)
+            {
+                Token tok = tokens[i];
+                if (tok.Kind == TokenKind.IDENTIFIER && values.TryGetValue((string)tok.Value, out int value))
+                {
+                    tokens[i] = At(tok, TokenKind.CONSTANT, value);
+                    continue;
+                }
+                if (tok.Kind != TokenKind.ENUM || i + 1 >= tokens.Count) continue;
+                bool alias = i > 0 && tokens[i - 1].Kind == TokenKind.TYPEDEF;
+                int next = i + 1;
+                string tag = tokens[next].Kind == TokenKind.IDENTIFIER ? (string)tokens[next++].Value : null;
+                if (next >= tokens.Count) continue;
+                if (tokens[next].Kind == '{')
+                {
+                    if (tag != null) tags.Add(tag);
+                    int number = 0;
+                    for (next++; next < tokens.Count && tokens[next].Kind != '}'; next++)
+                    {
+                        if (tokens[next].Kind == ',') continue;
+                        if (tokens[next].Kind != TokenKind.IDENTIFIER)
+                            throw new BackendFault("ENUM", "Expected an enum member name.", ErrorSource.Program, tok.Location);
+                        string member = (string)tokens[next].Value;
+                        if (next + 1 < tokens.Count && tokens[next + 1].Kind == '=')
+                        {
+                            next += 2;
+                            bool negative = next < tokens.Count && tokens[next].Kind == '-';
+                            if (negative) next++;
+                            if (next >= tokens.Count || tokens[next].Kind != TokenKind.CONSTANT ||
+                                !int.TryParse(tokens[next].Value.ToString(), out number))
+                                throw new BackendFault("ENUM", "Expected an integer enum value.", ErrorSource.Program, tok.Location);
+                            if (negative) number = -number;
+                        }
+                        values[member] = number++;
+                    }
+                    if (next++ >= tokens.Count) throw new BackendFault("ENUM", "Unterminated enum.", ErrorSource.Program, tok.Location);
+                }
+                else if (tag == null || !tags.Contains(tag)) continue;
+                if (!alias && next < tokens.Count && tokens[next].Kind == ';')
+                {
+                    tokens.RemoveRange(i, next - i + 1);
+                    i--;
+                }
+                else
+                {
+                    tokens[i] = At(tok, TokenKind.INT, "int");
+                    tokens.RemoveRange(i + 1, next - i - 1);
+                }
             }
         }
 

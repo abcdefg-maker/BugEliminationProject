@@ -98,7 +98,7 @@ namespace Bogu.Ide.UnityUI
             internal readonly List<DocumentView> open = new List<DocumentView>();
             internal readonly Dictionary<string, DocumentView> previous = new Dictionary<string, DocumentView>();
             internal DocumentView Active;
-            internal int first;
+            internal int first, lastWidth;
 
             internal DocumentView Show(string path, bool snapshot = false)
             {
@@ -197,7 +197,7 @@ namespace Bogu.Ide.UnityUI
 
         private void CloseTab(Tabs tabs, DocumentView d)
         {
-            if (d == null || (!d.snapshot && tabs == main && !session.CloseFile(d.path))) return;
+            if (d == null || (!d.snapshot && !session.CloseFile(d.path))) return;
             tabs.Remove(d);
             if (tabs.Active == null) current = main;
             else Load(tabs.Active);
@@ -214,6 +214,7 @@ namespace Bogu.Ide.UnityUI
         private void OpenRight()
         {
             if (Active != null) Activate(other, Active.path, Active.snapshot);
+            else QuickOpen();
         }
 
         private void DrawEditors()
@@ -250,6 +251,15 @@ namespace Bogu.Ide.UnityUI
             int space = overflow ? width - 53 : width;
             int offset = 0;
             if (!overflow) tabs.first = 0;
+            else if (width != tabs.lastWidth && tabs.Active != null)
+            {
+                int index = tabs.open.IndexOf(tabs.Active);
+                int total = TabWidth(tabs.Active);
+                tabs.first = Math.Max(index, 0);
+                while (tabs.first > 0 && total + TabWidth(tabs.open[tabs.first - 1]) <= space)
+                    total += TabWidth(tabs.open[--tabs.first]);
+            }
+            tabs.lastWidth = width;
             var wheel = Button(panel, 0, 0, width, 35, null);
             wheel.Scroll = n => tabs.first = Mathf.Clamp(tabs.first + n, 0, Mathf.Max(0, tabs.open.Count - 1));
             if (tabs == main) tabAccent.gameObject.SetActive(false);
@@ -257,6 +267,7 @@ namespace Bogu.Ide.UnityUI
             {
                 var d = tabs.open[i];
                 int w = Mathf.Min(TabWidth(d), space - offset);
+                if (offset > 0 && w < 82) break;
                 bool active = tabs.Active == d;
                 if (active)
                 {
@@ -345,7 +356,8 @@ namespace Bogu.Ide.UnityUI
             if (Active == null) return;
             if (!CanWrite(Active))
             {
-                session.Notice(L("只读 · 请在主栏切换编辑", "Read only. Edit in the primary pane."));
+                session.Notice(Active.snapshot || current == other || session.ReadOnly(Active.path) ?
+                    L("此处只读", "This pane is read only.") : L("请切换编辑模式", "Switch to edit mode."));
                 return;
             }
             var d = Active;
@@ -357,7 +369,11 @@ namespace Bogu.Ide.UnityUI
         private void Replace(DocumentView d, int start, int length, string value, EditAction action)
         {
             value = value.Replace("\r\n", "\n").Replace('\r', '\n');
-            if (!session.Edit(d.path, start, length, value, action)) return;
+            if (!session.Edit(d.path, start, length, value, action))
+            {
+                session.Notice(L("无法写入，请检查可编辑范围和长度", "Check the editable range and length."));
+                return;
+            }
             Load(d);
             d.anchor = d.cursor = Mathf.Min(start + value.Length, d.text.Length);
             Reveal();

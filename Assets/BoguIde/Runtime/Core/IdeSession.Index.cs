@@ -29,16 +29,23 @@ namespace Bogu.Ide.Core
                 if(path!=null && f!=path)continue;
                 var source=Text(f);
                 var comparison=matchCase?StringComparison.Ordinal:StringComparison.OrdinalIgnoreCase;
-                int i=0,line=1,begin=0,last=0;
+                int i=0,line=1,begin=0,last=0,selectedLine=0;
+                string excerpt="";
                 while(i<=source.Length-query.Length && (i=source.IndexOf(query,i,comparison))>=0)
                 {
                     int next=i+query.Length;
                     if(!wholeWord || ((i==0 || !Word(source[i-1])) && (next==source.Length || !Word(source[next]))))
                     {
                         for(;last<i;last++)if(source[last]=='\n'){line++;begin=last+1;}
-                        int end=source.IndexOf('\n',i);
+                        // 同一行的多个命中共享一份文本，限制单行密集命中的内存成本。
+                        if(selectedLine!=line)
+                        {
+                            int end=source.IndexOf('\n',i);
+                            excerpt=source.Substring(begin,(end<0?source.Length:end)-begin);
+                            selectedLine=line;
+                        }
                         result.Add(new Hit{Path=f,Offset=i,Length=query.Length,Line=line,Column=i-begin+1,
-                            Text=source.Substring(begin,(end<0?source.Length:end)-begin)});
+                            Text=excerpt});
                         if(result.Count>=4096){Notice(L("仅列出前 4096 项","First 4096 matches shown."));return result;}
                     }
                     i=next;

@@ -19,6 +19,7 @@ namespace Bogu.Ide.UnityUI
         private bool following, stoppedAt, pendingSubmit;
         private string consoleText = "", custom = "";
         private long seenRun;
+        private bool followFirstEvent;
         private Diagnostic lastError;
         private int caseScroll;
 
@@ -38,6 +39,7 @@ namespace Bogu.Ide.UnityUI
             if (seenRun != session.RunId)
             {
                 seenRun = session.RunId;
+                followFirstEvent = !session.Editing && current == main && Active?.cursor == 0 && Active.anchor == 0;
                 lastError = null;
                 stoppedAt = false;
                 archivePage = shownMarks = 0;
@@ -47,13 +49,28 @@ namespace Bogu.Ide.UnityUI
                 if (main.Active == null) main.Show(session.DefaultFile);
             }
 
+            // 首次阅读时，起点未移动才跟随已执行的事件，不覆盖用户刚选择的内容。
+            if (followFirstEvent && !session.IsRunning && session.HasRun)
+            {
+                followFirstEvent = false;
+                if (Active != null && !session.Editing && Active.cursor == 0 && Active.anchor == 0 &&
+                    Active.path == session.ExecutionFile && session.ExecutionLine > 0 && !session.SnapshotChanged)
+                {
+                    Load(Active);
+                    int line = Mathf.Min(session.ExecutionLine - 1, Active.starts.Length - 1);
+                    string body = Active.LineText(line);
+                    Active.cursor = Active.anchor = Active.At(line, body.Length - body.TrimStart().Length);
+                    Reveal();
+                }
+            }
             if (session.MarkedCount != shownMarks)
             {
                 var marks = session.Marks;
                 if (marks.Length > 0) archivePage = stage.EventPage(marks[marks.Length - 1]);
                 shownMarks = marks.Length;
             }
-            if (session.IsPaused && session.ExecutionLine > 0 && !stoppedAt)
+            if (session.IsPaused && session.ExecutionLine > 0 && !stoppedAt && menu.Count == 0 &&
+                focus != Focus.Find && focus != Focus.Input && focus != Focus.Quick)
             {
                 if (session.Files.Contains(session.ExecutionFile))
                 {
@@ -149,7 +166,7 @@ namespace Bogu.Ide.UnityUI
             header.Box(0, 34, w, 1, Line);
             header.Sign(16, 12, "10000000/01000000/00100000/01000000/10001111", Cyan, 2);
             string[] labels = { L("图形终端", "Archive"), L("控制台", "Console"), L("测试用例", "Cases"), L("提交结果", "Results") };
-            int[] starts = { 43, 125, 192, 276 };
+            int[] starts = session.English ? new[] { 43, 125, 207, 276 } : new[] { 43, 125, 192, 276 };
             Button(terminalHeader, 0, 0, w, 34, () => { if (clicks >= 2) ToggleFull(Full.Terminal); });
             for (int i = 0; i < 4; i++)
             {
@@ -165,7 +182,16 @@ namespace Bogu.Ide.UnityUI
                     else OpenPage(next);
                 });
             }
-            if (page == Page.Graphics && w >= 680)
+            if (session.IsRunning && w >= 680)
+            {
+                // 调试中保留单步和停止入口，窄窗仍可经运行菜单访问。
+                header.Center(L("单步", "Step"), w - 285, 17, Cyan);
+                header.Center(L("停止", "Stop"), w - 221, 17, Red);
+                Button(terminalHeader, w - 315, 0, 60, 34, Step, "F10");
+                Button(terminalHeader, w - 253, 0, 60, 34, session.Stop, "Shift+F5");
+                header.Box(w - 195, 8, 1, 18, Faint);
+            }
+            else if (page == Page.Graphics && w >= 680)
             {
                 int count = !session.HasRun ? session.BatchSize : session.RunInput;
                 string summary = L("已盖章", "Marks") + " " + session.MarkedCount + " / " + count;

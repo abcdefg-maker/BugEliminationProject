@@ -88,7 +88,7 @@ namespace Bogu.Ide.CLanguage
             {
                 if (!request.Sources.Contains(file.Key) && !file.Key.EndsWith(".h", StringComparison.OrdinalIgnoreCase))
                     continue;
-                if (file.Value == null || file.Value.Length > 65536 || (total += file.Value.Length) > 262144)
+                if (file.Value == null || file.Value.Length > 262144 || (total += file.Value.Length) > 1048576)
                     throw new BackendFault("SOURCE_LIMIT", "Source size limit exceeded.", ErrorSource.Resource);
                 append(file.Key);
                 append(file.Value);

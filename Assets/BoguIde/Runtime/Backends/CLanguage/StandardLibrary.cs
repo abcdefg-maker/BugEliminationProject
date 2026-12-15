@@ -22,6 +22,7 @@ namespace Bogu.Ide.CLanguage
             { "puts", 1 }, { "fputs", 2 }, { "fgets", 3 },
             { "atoi", 1 }, { "atol", 1 }, { "atof", 1 }, { "rand", 0 }, { "srand", 1 },
             { "malloc", 1 }, { "calloc", 2 }, { "realloc", 2 }, { "free", 1 },
+            { "memset", 3 }, { "memcpy", 3 }, { "memmove", 3 },
             { "strlen", 1 }, { "strcmp", 2 }, { "strncmp", 3 }, { "strcpy", 2 }, { "strcat", 2 },
             { "abs", 1 }, { "fabs", 1 }, { "sqrt", 1 }, { "pow", 2 }, { "sin", 1 }, { "cos", 1 },
             { "tan", 1 }, { "log", 1 }, { "exp", 1 }, { "floor", 1 }, { "ceil", 1 }, { "round", 1 },
@@ -39,13 +40,20 @@ namespace Bogu.Ide.CLanguage
         private readonly Action<bool, string> output;
         private Random random = new Random(1);
         private int position;
+        private readonly Decoder utf8 = Encoding.UTF8.GetDecoder();
+        private readonly byte[] outputByte = new byte[1];
+        private readonly char[] decoded = new char[2];
 
         internal StandardLibrary(CInterpreter vm, VirtualMemory memory, RunRequest request, RunResult result)
         {
             this.vm = vm;
             this.memory = memory;
             this.result = result;
-            input = request.Input ?? "";
+            // 读取和 %c 采用 UTF-8 字节，避免把一个 UTF-16 码元截为低八位。
+            byte[] bytes = Encoding.UTF8.GetBytes(request.Input ?? "");
+            var chars = new char[bytes.Length];
+            for (int i = 0; i < bytes.Length; i++) chars[i] = (char)bytes[i];
+            input = new string(chars);
             outputLimit = Math.Min(262144, Math.Max(0, request.MaxOutput));
             output = request.OnOutput;
         }
@@ -63,12 +71,19 @@ namespace Bogu.Ide.CLanguage
             if (Floating.Contains(name)) resultType = CBasicType.Double;
             if (name == "free" || name == "srand") resultType = CType.Void;
             if (name == "strcpy" || name == "strcat" || name == "fgets") resultType = CBasicType.SignedChar.Pointer;
+            if ((name == "memset" || name == "memcpy" || name == "memmove") && arguments.Length > 0)
+                resultType = arguments[0] is CArrayType ? arguments[0].Pointer : arguments[0];
             var type = new CFunctionType(resultType, false, null);
             for (int i = 0; i < arguments.Length; i++)
             {
                 var arg = arguments[i];
                 if (arg is CArrayType) arg = arg.Pointer;
-                if (arg.NumValues != 1 || (name == "scanf" && !arg.IsPointer))
+                bool address = name == "scanf" || (name == "fprintf" && i == 1) ||
+                    ((name == "strcmp" || name == "strncmp" || name == "strcpy" || name == "strcat" ||
+                      name == "memcpy" || name == "memmove") && i < 2) ||
+                    (i == 0 && (name == "printf" || name == "puts" || name == "fputs" || name == "fgets" ||
+                     name == "strlen" || name == "atoi" || name == "atol" || name == "atof" || name == "memset"));
+                if (arg.NumValues != 1 || (address && !arg.IsPointer))
                     report.Error(2064, site.Location, site.Location, "Invalid argument for " + name + ".");
                 type.AddParameter("arg" + i, arg, null);
             }
@@ -90,7 +105,9 @@ namespace Bogu.Ide.CLanguage
                 case "fputs": return Write(memory.ReadString(0), IsErrorStream(Int(1)));
                 case "putchar":
                     byte value = (byte)Int(0);
-                    Write(((char)value).ToString(), false);
+                    outputByte[0] = value;
+                    int written = utf8.GetChars(outputByte, 0, 1, decoded, 0, false);
+                    if (written > 0) Write(new string(decoded, 0, written), false);
                     return (int)value;
                 case "getchar": return position >= input.Length ? -1 : (int)input[position++];
                 case "fgets":
@@ -98,7 +115,7 @@ namespace Bogu.Ide.CLanguage
                     int start = position;
                     while (position < input.Length && position - start < Int(1) - 1)
                         if (input[position++] == '\n') break;
-                    WriteString(0, input.Substring(start, position - start));
+                    CopyInput(0, start, position - start);
                     return Int(0);
                 case "atoi":
                 case "atol":
@@ -111,6 +128,11 @@ namespace Bogu.Ide.CLanguage
                     return floating;
                 case "rand": return random.Next(32768);
                 case "srand": random = new Random(Int(0)); return 0;
+                case "memset":
+                case "memcpy":
+                case "memmove":
+                    memory.MemoryOperation(name, Int(0), Int(1), Int(2));
+                    return Int(0);
                 case "strlen": return Encoding.UTF8.GetByteCount(memory.ReadString(0));
                 case "strcmp": return string.CompareOrdinal(memory.ReadString(0), memory.ReadString(1));
                 case "strncmp": return string.CompareOrdinal(memory.ReadString(0), 0, memory.ReadString(1), 0,
@@ -144,6 +166,14 @@ namespace Bogu.Ide.CLanguage
         {
             if (stream != 1 && stream != 2) throw new BackendFault("STREAM", "Invalid output stream.");
             return stream == 2;
+        }
+
+        private void CopyInput(int arg, int start, int length)
+        {
+            memory.CheckArgument(arg, length + 1, true);
+            int address = Int(arg);
+            for (int j = 0; j < length; j++) vm.Stack[address + j] = (byte)input[start + j];
+            vm.Stack[address + length] = 0;
         }
 
         private void WriteString(int argument, string text)

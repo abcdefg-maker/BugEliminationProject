@@ -30,6 +30,7 @@ namespace Bogu.Ide.UnityUI
         public IdePanel terminalHeader, terminal, graphics;
         public TerminalStage stage;
         public RawImage dockTools, dockSplit;
+        public RawImage hoverLight;
         [Header("浮层")]
         public IdePanel find, overlay, tooltip;
 
@@ -88,6 +89,7 @@ namespace Bogu.Ide.UnityUI
             targets.Clear();
             menu.Clear();
             drag = hover = null;
+            ReleaseComposition();
             session = null;
         }
 
@@ -112,6 +114,7 @@ namespace Bogu.Ide.UnityUI
             targets.Clear();
             hover = null;
             tooltip.Hide();
+            if (hoverLight) hoverLight.gameObject.SetActive(false);
             bool visible = !(session.IsMinimized || session.IsClosed);
             window.gameObject.SetActive(visible);
             desktop.gameObject.SetActive(!visible);
@@ -182,6 +185,7 @@ namespace Bogu.Ide.UnityUI
             internal string Tip;
             internal Func<Vector2, string> Detail;
             internal bool popup;
+            internal int actionIndex = -1;
         }
 
         private readonly List<Target> targets = new List<Target>();
@@ -282,6 +286,18 @@ namespace Bogu.Ide.UnityUI
         {
             var t = AtPointer(e);
             if (hover == t && t?.Detail == null) return;
+            if (t != null && t.actionIndex >= 0 && t.actionIndex != menuIndex)
+            {
+                menuIndex = t.actionIndex;
+                Refresh();
+                return;
+            }
+            if (hoverLight)
+            {
+                bool light = t != null && menu.Count == 0 && t.Click != null && t.rect.height <= 46 && t.rect.width < 380;
+                hoverLight.gameObject.SetActive(light);
+                if (light) IdePanel.Place(hoverLight.rectTransform, t.rect.x, t.rect.y, t.rect.width, t.rect.height);
+            }
             hover = t;
             hoverAt = Time.unscaledTime + 0.38f;
             tooltip.Hide();
@@ -289,13 +305,16 @@ namespace Bogu.Ide.UnityUI
 
         public void OnPointerExit(PointerEventData e)
         {
+            if (hoverLight) hoverLight.gameObject.SetActive(false);
             hover = null;
             tooltip.Hide();
         }
 
         private void Update()
         {
-            if (session == null || hover == null || drag != null || Time.unscaledTime < hoverAt) return;
+            if (session == null) return;
+            UpdateComposition();
+            if (hover == null || drag != null || Time.unscaledTime < hoverAt) return;
             string hint = hover.Detail?.Invoke(mouse) ?? hover.Tip;
             hover = null;
             if (string.IsNullOrEmpty(hint)) return;

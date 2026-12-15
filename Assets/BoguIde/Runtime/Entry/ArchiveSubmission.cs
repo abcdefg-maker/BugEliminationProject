@@ -12,7 +12,7 @@ using Bogu.Ide.Core;
 namespace Bogu.Ide.Entry
 {
     // 仅样例宿主了解盖章规则。常规运行与编辑器不持有此处的输入集和判定状态。
-    public sealed class ArchiveSubmission : ISubmissionGateway, IPump, IDisposable
+    public sealed class ArchiveSubmission : ISubmissionGateway, IPump, IProjectCache, IDisposable
     {
         // 独立编译服务不会借用窗口的调试现场。
         private readonly ICompilerBackend runner;
@@ -125,6 +125,14 @@ namespace Bogu.Ide.Entry
             pending=null;
             callback=null;
             receiver(last);
+        }
+
+        // 窗口正常关闭时清除编译镜像与回执。尚未完成的判定由验证器持有。
+        public void ClearCache()
+        {
+            if(pending!=null || disposed)return;
+            last=null;
+            (runner as IProjectCache)?.ClearCache();
         }
 
         // 宿主销毁时解除未完成回调。

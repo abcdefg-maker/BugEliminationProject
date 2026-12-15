@@ -16,6 +16,8 @@ namespace Bogu.Ide.Core
     {
         // 每次运行持有一份源码，编辑与提交均不能改写它。
         private Dictionary<string,string> snapshot;
+        // 快照按捕获时的语言比较，切换注释语言不构成玩家编辑。
+        private bool snapshotEnglish;
         private RunRequest request;
         private IExecution machine;
         private RunContext environment;
@@ -83,13 +85,19 @@ namespace Bogu.Ide.Core
         public List<Diagnostic> Diagnostics {get;}=new List<Diagnostic>();
         public RunResult LastResult {get;private set;}
 
-        private bool TextDiffers()=>snapshot.Any(p=>p.Value!=Text(p.Key));
+        private bool TextDiffers()=>snapshot.Any(p=>p.Value!=docs[p.Key].Text(snapshotEnglish));
         public string SnapshotText(string path)=>snapshot!=null && snapshot.TryGetValue(path,out var text)?text:"";
         private Dictionary<string,string> Capture()=>docs.ToDictionary(p=>p.Key,p=>p.Value.Text(en));
         private static string Key(string path,int line)=>path+":"+line;
         public bool HasBreakpoint(string path,int line)=>breakpoints.Contains(Key(path,line));
 
         // 只绑定项目允许的事件调用，精确停点由编译适配器验证。
+        private static string[] EventLines(string text)
+        {
+            try {return NonCode.Replace(text,m=>Regex.Replace(m.Value,@"[^\n]"," ")).Split('\n');}
+            catch(RegexMatchTimeoutException){return Array.Empty<string>();}
+        }
+
         private bool Eligible(string line)
         {
             return project.Events.Any(name=>Regex.IsMatch(line,@"\b"+Regex.Escape(name)+@"\s*\("));
@@ -100,7 +108,7 @@ namespace Bogu.Ide.Core
             string key=Key(path,line);
             if(!breakpoints.Remove(key))
             {
-                var lines=Text(path).Split('\n');
+                var lines=EventLines(Text(path));
                 if(line<=0 || line>lines.Length || !Eligible(lines[line-1]))
                 { Notice(L("该行没有关键事件","No event at this line.")); return; }
                 breakpoints.Add(key);
@@ -119,7 +127,7 @@ namespace Bogu.Ide.Core
         {
             if(request==null || !CanDebug)return;
             if(!SnapshotChanged){ToggleBreakpoint(path,line);return;}
-            var rows=SnapshotText(path).Split('\n');
+            var rows=EventLines(SnapshotText(path));
             if(line<1 || line>rows.Length || !Eligible(rows[line-1]))return;
             if(!request.Breakpoints.Remove(Key(path,line)))request.Breakpoints.Add(Key(path,line));
             Revision++;
@@ -131,6 +139,7 @@ namespace Bogu.Ide.Core
             if(breakpoints.Count==0)return;
             var before=oldText.Split('\n');
             var after=newText.Split('\n');
+            var calls=EventLines(newText);
             int tail=0;
             while(tail<Math.Min(before.Length,after.Length) && before[before.Length-1-tail]==after[after.Length-1-tail])tail++;
             var keys=breakpoints.Where(k=>k.StartsWith(path+":",StringComparison.Ordinal)).ToArray();
@@ -139,7 +148,7 @@ namespace Bogu.Ide.Core
             {
                 int n=int.Parse(k.Substring(path.Length+1));
                 if(n>before.Length-tail)n+=after.Length-before.Length;
-                if(n>0 && n<=after.Length && Eligible(after[n-1]))breakpoints.Add(Key(path,n));
+                if(n>0 && n<=calls.Length && Eligible(calls[n-1]))breakpoints.Add(Key(path,n));
                 else Notice(L("断点未绑定","Breakpoint unbound."));
             }
         }
@@ -191,6 +200,7 @@ namespace Bogu.Ide.Core
             if(!project.ValidInput(batchSize)){Notice(L("输入不在项目范围内","Input outside project range."));return;}
             bool again=RunId!=0;
             Stop();
+            bool language=en;
             var files=Capture();
             long version=SourceVersion;
             int input=batchSize;
@@ -198,6 +208,7 @@ namespace Bogu.Ide.Core
             ClearRun();
             foreach(var old in recentErrors)Append(FormatDiagnostic(old));
             recentErrors.Clear();
+            snapshotEnglish=language;
             snapshot=files;
             SnapshotId=version;
             RunInput=input;

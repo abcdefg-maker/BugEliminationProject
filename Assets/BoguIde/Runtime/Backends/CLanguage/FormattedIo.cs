@@ -59,7 +59,8 @@ namespace Bogu.Ide.CLanguage
                 switch (spec)
                 {
                     case 'd': case 'i':
-                        long number = length > 1 ? (long)vm.ReadArg(arg) : Int(arg);
+                        long number = length > 1 ? (long)vm.ReadArg(arg) :
+                            type.Parameters[arg].ParameterType is global::CLanguage.Types.CIntType ? (int)Number(arg) : Int(arg);
                         s = (sign && number >= 0 ? "+" : "") + number.ToString(CultureInfo.InvariantCulture);
                         break;
                     case 'u': case 'x': case 'X':
@@ -68,6 +69,7 @@ namespace Bogu.Ide.CLanguage
                         break;
                     case 'c': s = ((char)Int(arg)).ToString(); break;
                     case 's':
+                        if (!type.Parameters[arg].ParameterType.IsPointer) throw FormatError();
                         s = memory.ReadString(arg);
                         if (precision >= 0 && s.Length > precision) s = s.Substring(0, precision);
                         break;
@@ -89,9 +91,11 @@ namespace Bogu.Ide.CLanguage
             return Write(text.ToString(), error);
         }
 
+        private static bool IsSpace(char c) => c == ' ' || (c >= '\t' && c <= '\r');
+
         private void SkipSpace()
         {
-            while (position < input.Length && char.IsWhiteSpace(input[position])) position++;
+            while (position < input.Length && IsSpace(input[position])) position++;
         }
 
         private int Scan(CFunctionType type)
@@ -123,8 +127,8 @@ namespace Bogu.Ide.CLanguage
                 if (spec == 's')
                 {
                     int begin = position;
-                    while (position - begin < remaining && !char.IsWhiteSpace(input[position])) position++;
-                    WriteString(arg, input.Substring(begin, position - begin));
+                    while (position - begin < remaining && !IsSpace(input[position])) position++;
+                    CopyInput(arg, begin, position - begin);
                 }
                 else if (spec == 'c')
                 {

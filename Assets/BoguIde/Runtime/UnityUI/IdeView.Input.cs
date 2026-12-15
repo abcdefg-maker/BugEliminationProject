@@ -184,9 +184,44 @@ namespace Bogu.Ide.UnityUI
             if (Active != null) { Active.anchor = 0; Active.cursor = Active.text.Length; }
         }
 
+        // 只在编辑框焦点内启用输入法。对应窗口失活或释放时恢复原来的组合模式。
+        private bool ownsComposition;
+        private IMECompositionMode previousMode;
+        private Vector2 previousCursor;
+
+        private void UpdateComposition()
+        {
+            if (Application.isBatchMode) return;
+            bool want = Application.isFocused && !session.IsClosed && !session.IsMinimized && menu.Count == 0 &&
+                (focus == Focus.Find || focus == Focus.Quick || focus == Focus.Source && CanWrite(Active) && source.gameObject.activeInHierarchy);
+            if (!want) { ReleaseComposition(); return; }
+            if (!ownsComposition)
+            {
+                previousMode = Input.imeCompositionMode;
+                previousCursor = Input.compositionCursorPos;
+                Input.imeCompositionMode = IMECompositionMode.On;
+                ownsComposition = true;
+            }
+            int x = focus == Focus.Source ? source.X + 67 + Active.Pixels(Active.cursor) - Active.pan : find.X + 18;
+            int y = focus == Focus.Source ? source.Y + 24 + (Active.Row - Active.scroll) * 21 : find.Y + 34;
+            var pos = RectTransformUtility.WorldToScreenPoint(null, window.TransformPoint(new Vector3(x - 480, 270 - y, 0)));
+            Input.compositionCursorPos = new Vector2(pos.x, Screen.height - pos.y);
+        }
+
+        private void ReleaseComposition()
+        {
+            if (!ownsComposition) return;
+            ownsComposition = false;
+            Input.compositionCursorPos = previousCursor;
+            Input.imeCompositionMode = previousMode;
+        }
+
+        private void OnDisable() => ReleaseComposition();
+
         private void OnGUI()
         {
             if (session == null || !Application.isPlaying || Event.current.type != EventType.KeyDown) return;
+            if (!Application.isFocused) return;
             var system = EventSystem.current;
             if (system && system.currentSelectedGameObject && !system.currentSelectedGameObject.transform.IsChildOf(transform)) return;
             if (HandleKey(Event.current)) Event.current.Use();
@@ -259,7 +294,11 @@ namespace Bogu.Ide.UnityUI
                 {
                     if (key == KeyCode.Backspace && custom.Length > 0) custom = custom.Substring(0, custom.Length - 1);
                     else if (char.IsDigit(e.character) && custom.Length < 9) custom += e.character;
-                    else if (ctrl && key == KeyCode.V) custom = GUIUtility.systemCopyBuffer.Trim();
+                    else if (ctrl && key == KeyCode.V)
+                    {
+                        string value = GUIUtility.systemCopyBuffer.Trim();
+                        custom = value.Length < 11 ? value : "?";
+                    }
                     else return false;
                     session.BatchSize = int.TryParse(custom, out var n) ? n : int.MinValue;
                 }
@@ -300,6 +339,7 @@ namespace Bogu.Ide.UnityUI
                 return true;
             }
             if (Active == null || focus == Focus.Console) return false;
+            if (focus == Focus.Tree) focus = Focus.Source;
             var d = Active;
             int next = d.cursor;
             switch (key)
