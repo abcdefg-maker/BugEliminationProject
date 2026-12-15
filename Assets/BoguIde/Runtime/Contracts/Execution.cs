@@ -109,6 +109,12 @@ namespace Bogu.Ide.Contracts
         IExecution Start(RunRequest request);
     }
 
+    // 窗口完全关闭时，显式清理可复用后端上的项目绑定。
+    public interface IProjectCache
+    {
+        void ClearCache();
+    }
+
     // 适配器管理项目级缓存及其生存期。
     public interface ICompilerBackend : IProgramRunner, IDisposable
     {
