@@ -1,0 +1,9 @@
+Testing Bogu.Ide.Tests.Editor.DocumentTests.T02_AllPermissionsRejectInvalidEditsWithoutPollutingUndo
+Testing Bogu.Ide.Tests.Editor.DocumentTests.T02_TenThousandEditsMatchAnIndependentStringModel
+Testing Bogu.Ide.Tests.Editor.DocumentTests.T03_EachFileKeepsOneHundredChangesAcrossSaveRunAndTabClose
+Testing Bogu.Ide.Tests.Editor.DocumentTests.T03_TypingBackspacePasteAndClockBoundaries
+Testing Bogu.Ide.Tests.Editor.DocumentTests.T13_LanguageOnlyChangesTemplateProjection
+Testing Bogu.Ide.Tests.Editor.QuotaFuzz.PersistedProjectsRemainReadableDuringInterleavedEdits
+Quota replay steps=10000 reopens=100 refusals=2233 commits=1542
+
+Mono NUnit: 6 passed, 0 failed, 0 skipped

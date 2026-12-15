@@ -1,0 +1,34 @@
+IDE Mono probe started at 2026-12-15T12:05:02.2683340+08:00 pid=99826 smoke=False
+IDE stability sample seconds=0.0 cycles=1 reopens=0 maxCycleMs=42.64 peakBytes=37158912 allocatedBytes=37158912 managedBytes=4994632
+IDE stability sample seconds=60.4 cycles=117 reopens=5 maxCycleMs=42.64 peakBytes=54558720 allocatedBytes=30605312 managedBytes=7419656
+IDE stability sample seconds=120.2 cycles=232 reopens=11 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=28278784 managedBytes=8599464
+IDE stability sample seconds=180.1 cycles=347 reopens=17 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=29130752 managedBytes=9285240
+IDE stability sample seconds=240.4 cycles=463 reopens=23 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=25673728 managedBytes=11057832
+IDE stability sample seconds=300.2 cycles=578 reopens=28 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=26836992 managedBytes=12139024
+IDE stability sample seconds=360.0 cycles=693 reopens=34 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=27295744 managedBytes=12824720
+IDE stability sample seconds=420.3 cycles=809 reopens=40 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=22675456 managedBytes=14597392
+IDE stability sample seconds=480.1 cycles=924 reopens=46 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=30507008 managedBytes=15777280
+IDE stability sample seconds=540.3 cycles=1040 reopens=51 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=16793600 managedBytes=16954200
+IDE stability sample seconds=600.0 cycles=1155 reopens=57 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=27967488 managedBytes=18136960
+IDE stability sample seconds=660.3 cycles=1271 reopens=63 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=35176448 managedBytes=19906680
+IDE stability sample seconds=720.1 cycles=1386 reopens=69 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=35913728 managedBytes=20592408
+IDE stability sample seconds=780.5 cycles=1502 reopens=75 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=20070400 managedBytes=5648840
+IDE stability sample seconds=840.2 cycles=1617 reopens=80 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=20709376 managedBytes=6236912
+IDE stability sample seconds=900.5 cycles=1733 reopens=86 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=21741568 managedBytes=8009584
+IDE stability sample seconds=960.3 cycles=1848 reopens=92 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=23117824 managedBytes=9188360
+IDE stability sample seconds=1020.1 cycles=1963 reopens=98 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=24657920 managedBytes=9875160
+IDE stability sample seconds=1080.3 cycles=2079 reopens=103 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=26492928 managedBytes=11549104
+IDE stability sample seconds=1140.1 cycles=2194 reopens=109 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=27148288 managedBytes=12727912
+IDE stability sample seconds=1200.4 cycles=2310 reopens=115 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=26443776 managedBytes=14004648
+IDE stability sample seconds=1260.2 cycles=2425 reopens=121 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=28082176 managedBytes=15186520
+IDE stability sample seconds=1320.4 cycles=2541 reopens=127 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=29966336 managedBytes=16956040
+IDE stability sample seconds=1380.1 cycles=2656 reopens=132 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=30539776 managedBytes=17544120
+IDE stability sample seconds=1440.4 cycles=2772 reopens=138 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=32243712 managedBytes=19316752
+IDE stability sample seconds=1500.1 cycles=2887 reopens=144 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=30654464 managedBytes=20495528
+IDE stability sample seconds=1560.4 cycles=3003 reopens=150 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=18432000 managedBytes=5059320
+IDE stability sample seconds=1620.2 cycles=3118 reopens=155 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=18300928 managedBytes=6239824
+IDE stability sample seconds=1680.4 cycles=3234 reopens=161 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=19841024 managedBytes=7416792
+IDE stability sample seconds=1740.2 cycles=3349 reopens=167 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=21086208 managedBytes=8598840
+IDE stability sample seconds=1800.4 cycles=3465 reopens=173 maxCycleMs=73.70 peakBytes=54558720 allocatedBytes=23019520 managedBytes=10467952
+IDE stability passed seconds=1800.4 cycles=3465 reopens=173
+IDE Mono probe completed at 2026-12-15T12:35:02.7347070+08:00 cycles=3465 reopens=173
