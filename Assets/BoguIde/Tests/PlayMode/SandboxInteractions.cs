@@ -31,6 +31,7 @@ namespace Bogu.Ide.Tests.Play
         private IdeView view;
         private EventSystem events;
         private Scene scene;
+        private string preferenceKey;
         private ArchiveSubmission ownedGateway;
         private readonly List<RaycastResult> hits = new List<RaycastResult>();
         private IdeSession Session => host.Session;
@@ -43,6 +44,9 @@ namespace Bogu.Ide.Tests.Play
             scene = loaded;
             host = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<IdeHost>(true)).Single();
             events = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<EventSystem>(true)).Single();
+            // 每个测试独立使用随机键。场景 Start 与主动 Open 都必须晚于这里。
+            if (preferenceKey == null) preferenceKey = "Bogu.Ide.QA.Text." + Guid.NewGuid().ToString("N");
+            host.GetComponent<IdeView>().TextPreferenceKey = preferenceKey;
             if (Application.isBatchMode) return;
             var store = new MemoryDraftStore();
             var project = DemoProject.Create();
@@ -77,10 +81,22 @@ namespace Bogu.Ide.Tests.Play
         public IEnumerator UnloadSandbox()
         {
             SceneManager.sceneLoaded -= Loaded;
-            if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
-            ownedGateway?.Dispose();
-            ownedGateway = null;
-            hits.Clear();
+            try
+            {
+                if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
+                ownedGateway?.Dispose();
+                ownedGateway = null;
+            }
+            finally
+            {
+                if (preferenceKey != null && PlayerPrefs.HasKey(preferenceKey))
+                {
+                    PlayerPrefs.DeleteKey(preferenceKey);
+                    PlayerPrefs.Save();
+                }
+                preferenceKey = null;
+                hits.Clear();
+            }
         }
 
         private static string Visible(IdePanel panel) =>
@@ -195,12 +211,12 @@ namespace Bogu.Ide.Tests.Play
             Click(280, 53);
             Click(721, 53);
             Assert.IsTrue(Session.Editing);
-            Click(470, 234, 2);
+            ClickLoopToken(clicks: 2);
             Assert.AreEqual(1, view.SelectionLength);
             Assert.AreEqual("1", view.SelectedText);
             Type("0");
             StringAssert.Contains("int i = 0;", Session.Text(Main));
-            Click(521, 234);
+            ClickLoopToken(comparison: true);
             Assert.IsTrue(view.overlay.gameObject.activeInHierarchy);
             Key(KeyCode.DownArrow);
             Key(KeyCode.Return);
@@ -239,7 +255,7 @@ namespace Bogu.Ide.Tests.Play
             Click(readX, 234, 2);
             Type("7");
             Assert.AreEqual(original, Session.Text(Main));
-            Click(470, 234, 2);
+            ClickLoopToken(clicks: 2);
             Type("0");
             StringAssert.Contains("int i = 0", Visible(view.source));
             StringAssert.Contains("int i = 0", Visible(view.reference));
@@ -377,9 +393,9 @@ namespace Bogu.Ide.Tests.Play
         public IEnumerator T04_ResetRequiresConfirmationExceptForASingleRegion()
         {
             Click(721, 53);
-            Click(470, 234, 2);
+            ClickLoopToken(clicks: 2);
             Type("0");
-            Click(470, 234, button: PointerEventData.InputButton.Right);
+            ClickLoopToken(button: PointerEventData.InputButton.Right);
             ClickLabel(view.overlay, "重置此区域");
             Assert.IsFalse(Session.Dirty(Main));
             Key(KeyCode.Z, EventModifiers.Control);
@@ -407,7 +423,7 @@ namespace Bogu.Ide.Tests.Play
         public IEnumerator T07_CurrentDiagnosticJumpsButIdenticalHistoricalTextDoesNot()
         {
             Click(721, 53);
-            Click(470, 234, 2);
+            ClickLoopToken(clicks: 2);
             Type("+");
             Key(KeyCode.S, EventModifiers.Control);
             Assert.IsEmpty(Session.Diagnostics);
@@ -460,9 +476,9 @@ namespace Bogu.Ide.Tests.Play
         public IEnumerator T14_T18_SubmitEditedVersionAndRequestCloseWhilePending()
         {
             Click(721, 53);
-            Click(470, 234, 2);
+            ClickLoopToken(clicks: 2);
             Type("0");
-            Click(521, 234);
+            ClickLoopToken(comparison: true);
             Key(KeyCode.DownArrow);
             Key(KeyCode.Return);
             string submitted = Session.Text(Main);
@@ -471,7 +487,7 @@ namespace Bogu.Ide.Tests.Play
             Assert.IsTrue(Session.Submitting);
             Click(929, 18);
             Assert.IsFalse(Session.IsClosed);
-            Click(470, 234, 2);
+            ClickLoopToken(clicks: 2);
             Type("1");
             yield return Until(() => !Session.Submitting);
             Assert.IsTrue(Session.CanRestorePassed, Session.SubmissionText);
@@ -500,7 +516,7 @@ namespace Bogu.Ide.Tests.Play
             yield return Until(() => Session.IsPaused);
             Assert.AreEqual(8, Session.ExecutionLine);
             StringAssert.Contains("运行快照", Visible(view.mainPath));
-            Click(470, 234, 2);
+            ClickLoopToken(clicks: 2);
             Type("7");
             Assert.AreEqual(draft, Session.Text(Main));
             Assert.AreEqual(original, Session.SnapshotText(Main));

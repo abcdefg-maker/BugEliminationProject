@@ -18,12 +18,15 @@ namespace Bogu.Ide.UnityUI
         public struct Run
         {
             public int x, y, w, h;
+            public bool half;
             public string text;
             public Color32 ink;
             public Face face;
             public bool italic, bold;
         }
 
+        [SerializeField] private TextMetrics metrics;
+        public TextMetrics Metrics { get => metrics; set => metrics = value; }
         public IdeTypeface typeface;
         public IpixFallback extra;
         public RawImage figure;
@@ -47,7 +50,15 @@ namespace Bogu.Ide.UnityUI
         public int Write(string value, int x, int y, Color32 ink, Face face = Face.Normal, bool bold = false, bool italic = false)
         {
             if (string.IsNullOrEmpty(value)) return x;
-            runs.Add(new Run { x = x, y = y, ink = ink, text = value, face = face, bold = bold, italic = italic });
+            WriteAt(value, x * 2, y, ink, face, bold, italic);
+            return x + Metrics.Width(value, face);
+        }
+
+        // 分词着色不能在每个单词末尾取整，否则长行光标会逐渐偏离文字。
+        internal void WriteAt(string value, int x2, int y, Color32 ink, Face face, bool bold = false, bool italic = false)
+        {
+            if (string.IsNullOrEmpty(value)) return;
+            runs.Add(new Run { x = x2 >> 1, half = (x2 & 1) != 0, y = y, ink = ink, text = value, face = face, bold = bold, italic = italic });
             if (extra && !extra.gameObject.activeSelf)
             {
                 foreach (char c in value)
@@ -57,12 +68,11 @@ namespace Bogu.Ide.UnityUI
                         break;
                     }
             }
-            return x + IdeTypeface.Width(value, face);
         }
 
         public void Center(string value, int x, int y, Color32 ink, Face face = Face.Normal)
         {
-            Write(value, x - IdeTypeface.Width(value, face) / 2, y, ink, face);
+            Write(value, x - Metrics.Width(value, face) / 2, y, ink, face);
         }
 
         public void Sign(int x, int y, string pattern, Color32 ink, int scale = 1)
@@ -90,21 +100,23 @@ namespace Bogu.Ide.UnityUI
                     Quad(mesh, run.x, -run.y, run.w, run.h, run.ink, solid, solid, solid, solid);
                     continue;
                 }
-                int x = run.x;
+                float x = run.x + (run.half ? 0.5f : 0);
                 foreach (char c in run.text)
                 {
                     if (x >= limit) break;
                     if (x > -20 && c > ' ' && typeface.Lookup(c, run.face, out var g))
                     {
                         var uv = g.uv;
-                        const float unit = IdeTypeface.UnitsPerPixel;
+                        float unit = IdeTypeface.UnitsPerPixel * metrics.Factor;
+                        float left = Mathf.Round((x + metrics.Inset(c, run.face) + g.left * unit) * 2) * 0.5f;
+                        float top = Mathf.Round(g.top * unit * 2) * 0.5f;
                         for (int i = 0; i <= (run.bold ? 1 : 0); i++)
-                            Quad(mesh, x + (g.left + i) * unit, -run.y - g.top * unit,
+                            Quad(mesh, left + i * unit, -run.y - top,
                                 g.width * unit, g.height * unit, run.ink,
                                 new Vector2(uv.xMin, uv.yMax), uv.max, new Vector2(uv.xMax, uv.yMin), uv.min,
                                 run.italic ? 3 : 0);
                     }
-                    x += IdeTypeface.Advance(c, run.face);
+                    x += metrics.Advance2(c, run.face) * 0.5f;
                 }
             }
         }

@@ -22,6 +22,9 @@ namespace Bogu.Ide.UnityUI
         private bool followFirstEvent;
         private Diagnostic lastError;
         private int caseScroll;
+        private int[] consoleOffsets = Array.Empty<int>();
+        private int ConsoleRowHeight => Math.Max(1, Body.Scale(20));
+        private int ConsolePageRows => Math.Max(1, (terminal.H - 8) / ConsoleRowHeight);
 
         private void ResetTerminal()
         {
@@ -32,6 +35,8 @@ namespace Bogu.Ide.UnityUI
             stoppedAt = pendingSubmit = incompleteInput = false;
             custom = session.BatchSize.ToString();
             consoleText = "";
+            consoleLimit = 0;
+            consoleOffsets = Array.Empty<int>();
         }
 
         private void SyncRun()
@@ -183,9 +188,10 @@ namespace Bogu.Ide.UnityUI
             int y = full == Full.Terminal ? Top : bottom;
             int w = paneWidth, h = Bottom - y - 35;
             terminalHeader.StartPanel(left, y, w, 35);
+            terminalHeader.background.color = Ink(0x191a1b);
             var header = terminalHeader.Row();
             header.Box(0, 34, w, 1, Line);
-            header.Sign(16, 12, "10000000/01000000/00100000/01000000/10001111", Cyan, 2);
+            Icon(header, "terminal", 24, 17, Dim);
             string[] labels = { stage ? stage.PageLabel(session.English) : "", L("控制台", "Console"), L("测试用例", "Cases"), L("提交结果", "Results") };
             int[] starts = session.English ? new[] { 43, 125, 207, 276 } : new[] { 43, 125, 192, 276 };
             Button(terminalHeader, 0, 0, w, 34, () => { if (clicks >= 2) ToggleFull(Full.Terminal); });
@@ -193,10 +199,10 @@ namespace Bogu.Ide.UnityUI
             {
                 var next = (Page)i;
                 if (next == Page.Graphics && !GraphicsEnabled || next == Page.Submission && !session.CanSubmit) continue;
-                int x = starts[i], n = IdeTypeface.Width(labels[i]);
+                int x = starts[i], n = Ui.Width(labels[i]);
                 bool selected = next == page || split && next == Page.Graphics;
                 header.Write(labels[i], x, 17, selected ? White : Ink(0xa3b0ad));
-                if (selected) header.Box(i == 0 ? 14 : x - 3, 32, n + (i == 0 ? 33 : 6), 2, Gold);
+                if (selected) header.Box(i == 0 ? 14 : x - 3, 32, n + (i == 0 ? 33 : 6), 2, Accent);
                 Button(terminalHeader, x - 7, 1, n + 12, 32, () =>
                 {
                     if (clicks > 1) ToggleFull(Full.Terminal);
@@ -238,12 +244,12 @@ namespace Bogu.Ide.UnityUI
                     else BeginRun();
                 });
             }
-            IdePanel.Place(dockTools.rectTransform, w - 69, 6, 63, 22);
-            IdePanel.Place(dockSplit.rectTransform, w - 93, 6, 18, 21);
+            IdePanel.Place(dockTools.rectTransform, w - 80, 6, 63, 22);
+            IdePanel.Place(dockSplit.rectTransform, w - 103, 6, 18, 21);
             dockSplit.gameObject.SetActive(GraphicsEnabled);
-            Button(terminalHeader, w - 106, 1, 37, 33, ToggleSplit, L("终端分屏", "Split terminal"));
-            Button(terminalHeader, w - 62, 1, 30, 33, () => ToggleFull(Full.Terminal), L("终端全屏", "Maximize panel"));
-            Button(terminalHeader, w - 30, 1, 30, 33, () => { full = Full.None; showDock = false; focus = Focus.Source; }, L("收起终端", "Hide panel"));
+            if (GraphicsEnabled) Button(terminalHeader, w - 109, 1, 30, 33, ToggleSplit, L("终端分屏", "Split terminal"));
+            Button(terminalHeader, w - 74, 1, 30, 33, () => ToggleFull(Full.Terminal), L("终端全屏", "Maximize panel"));
+            Button(terminalHeader, w - 41, 1, 30, 33, () => { full = Full.None; showDock = false; focus = Focus.Source; }, L("收起终端", "Hide panel"));
             terminalHeader.Finish();
 
             int gw = split ? Mathf.Clamp(splitX - left, 190, w - 190) : page == Page.Graphics ? w : 0;
@@ -269,6 +275,7 @@ namespace Bogu.Ide.UnityUI
             else graphics.Hide();
             if (gw == w) { terminal.Hide(); return; }
             terminal.StartPanel(left + gw, y + 35, w - gw, h);
+            terminal.background.color = Ink(0x191a1b);
             if (page == Page.Console) DrawConsole();
             else if (page == Page.Cases) DrawCases();
             else DrawSubmission();
@@ -277,17 +284,19 @@ namespace Bogu.Ide.UnityUI
 
         private void DrawConsole()
         {
-            int w = terminal.W - 28, count = Math.Max(1, (terminal.H - 8) / 20);
+            int w = Math.Max(1, terminal.W - 28), count = ConsolePageRows, lineHeight = ConsoleRowHeight;
             string latestText = session.ConsoleText;
             // 清空及淘汰历史后清除失效的选区，禁止把旧范围套到另一条输出。
             if (consoleText.Length > 0 && !latestText.StartsWith(consoleText, StringComparison.Ordinal))
             {
                 consoleAnchor = 0;
                 consoleEnd = 0;
+                consoleOffsets = Array.Empty<int>();
                 if (latestText.Length == 0) following = true;
             }
             consoleText = latestText;
-            var lines = Wrap(consoleText, w);
+            var lines = BodyWrap(consoleText, w);
+            if (lines.Count == 0) lines.Add("");
             int max = consoleLimit = Math.Max(0, lines.Count - count);
             int[] offsets = new int[lines.Count];
             for (int i = 1; i < offsets.Length; i++)
@@ -295,15 +304,21 @@ namespace Bogu.Ide.UnityUI
                 int p = offsets[i - 1] + lines[i - 1].Length;
                 offsets[i] = p < consoleText.Length && consoleText[p] == '\n' ? p + 1 : p;
             }
+            // 字号、字距或分栏变化会重新换行。上滚阅读时按原文位置找回首个可见行。
+            if (!following && consoleScroll >= 0 && consoleScroll < consoleOffsets.Length)
+            {
+                int index = Array.BinarySearch(offsets, consoleOffsets[consoleScroll]);
+                consoleScroll = index >= 0 ? index : ~index - 1;
+            }
+            consoleOffsets = offsets;
             consoleScroll = following ? max : Mathf.Clamp(consoleScroll, 0, max);
             int a = Math.Min(consoleAnchor, consoleEnd), b = Math.Max(consoleAnchor, consoleEnd);
             var region = Button(terminal, 0, 0, terminal.W, terminal.H, null);
             region.Scroll = n => { consoleScroll = Mathf.Clamp(consoleScroll + n * 3, 0, max); following = consoleScroll == max; };
             Func<Vector2, int> hit = p =>
             {
-                int i = Mathf.Clamp(consoleScroll + ((int)p.y - terminal.Y - 4) / 20, 0, lines.Count - 1);
-                int j = 0, x = terminal.X + 12;
-                for (; j < lines[i].Length && x < p.x; j++) x += IdeTypeface.Advance(lines[i][j], Face.Small);
+                int i = Mathf.Clamp(consoleScroll + Mathf.FloorToInt((p.y - terminal.Y - 4) / lineHeight), 0, lines.Count - 1);
+                int j = HitBodyText(lines[i], Face.Small, p.x - terminal.X - 12);
                 return Mathf.Min(consoleText.Length, offsets[i] + j);
             };
             region.Down = () => { focus = Focus.Console; consoleAnchor = consoleEnd = hit(mouse); };
@@ -322,28 +337,32 @@ namespace Bogu.Ide.UnityUI
             };
             for (int i = consoleScroll; i < Math.Min(lines.Count, consoleScroll + count); i++)
             {
-                int y = 4 + (i - consoleScroll) * 20;
-                var row = terminal.Row(y, 20);
+                int y = 4 + (i - consoleScroll) * lineHeight;
+                var row = terminal.Row(y, lineHeight);
+                row.Metrics = Body;
                 string text = lines[i];
                 int start = offsets[i];
                 if (a < start + text.Length && b > start)
                 {
                     int l = Mathf.Max(0, a - start), r = Mathf.Min(text.Length, b - start);
-                    row.Box(12 + IdeTypeface.Width(text.Substring(0, l), Face.Small), 0, IdeTypeface.Width(text.Substring(l, r - l), Face.Small), 20, Ink(0x365477));
+                    int x1 = Body.Width(text, 0, l, Face.Small);
+                    int x2 = Body.Width(text, 0, r, Face.Small);
+                    row.Box(12 + x1, 0, x2 - x1, lineHeight, Ink(0x365477));
                 }
                 // 仅由会话返回当前有效诊断，普通程序打印的相同路径文本不触发定位。
                 var diagnostic = session.ConsoleDiagnosticAt(start);
-                row.Write(text, 12, 10, diagnostic != null ? Red : text.StartsWith("[stderr]") ? Red :
-                    text.StartsWith("[") ? Cyan : text.StartsWith("exit code") ? Green : Text, Face.Small);
+                var color = diagnostic != null || text.StartsWith("[stderr]", StringComparison.Ordinal) ? Red :
+                    text.StartsWith("[", StringComparison.Ordinal) ? Ink(0xa6a9ad) : Ink(0xe1e2e3);
+                row.Write(text, 12, lineHeight / 2, color, Face.Small);
                 if (diagnostic != null)
                 {
-                    var jump = Button(terminal, 0, y, terminal.W, 20, () => GoLine(diagnostic.File, diagnostic.Line, diagnostic.Column), session.DiagnosticText(diagnostic));
+                    var jump = Button(terminal, 0, y, terminal.W, lineHeight, () => GoLine(diagnostic.File, diagnostic.Line, diagnostic.Column), session.DiagnosticText(diagnostic));
                     jump.Down = region.Down;
                     jump.Drag = region.Drag;
                     jump.Context = region.Context;
                 }
             }
-            ScrollThumb(terminal, max, consoleScroll, n => { consoleScroll = n; following = n == max; });
+            ScrollThumb(terminal, max, consoleScroll, n => { consoleScroll = n; following = n == max; }, lineHeight);
         }
 
         private void CopyConsole()

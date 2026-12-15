@@ -16,6 +16,7 @@ namespace Bogu.Ide.UnityUI
         public RawImage background;
         public List<PixelLine> rows = new List<PixelLine>();
 
+        internal TextMetrics Metrics { get; set; }
         private int used;
         public int X { get; private set; }
         public int Y { get; private set; }
@@ -49,6 +50,7 @@ namespace Bogu.Ide.UnityUI
             row.gameObject.SetActive(true);
             Place(row.rectTransform, 0, y, W, height == 0 ? H : height);
             row.ClearLine();
+            row.Metrics = Metrics;
             return row;
         }
 

@@ -24,7 +24,7 @@ namespace Bogu.Ide.Editor
     {
         private const string Key="Bogu.Ide.Review.Pending";
         private const string Scene="Assets/BoguIde/Scenes/IdeSandbox.unity";
-        private const string Output=".harness/reports/screens/";
+        private const string Output=".harness/reports/Snake/screens/";
         private static readonly Vector2Int[] Sizes={
             new Vector2Int(1920,1080),new Vector2Int(1280,720),
             new Vector2Int(2560,1440),new Vector2Int(1920,1200)
@@ -76,6 +76,9 @@ namespace Bogu.Ide.Editor
                     host=UnityEngine.Object.FindFirstObjectByType<IdeHost>();
                     if(!host || host.Session==null){host=null;return;}
                     view=host.GetComponent<IdeView>();
+                    // 视觉回归不读取或写入玩家的文字偏好。
+                    view.TextPreferenceKey=null;
+                    view.Bind(host.Session);
                     canvas=host.GetComponent<Canvas>();
                     camera=Camera.main;
                     Debug.Log("IDE play mode active. Device: "+SystemInfo.graphicsDeviceType);
@@ -152,6 +155,31 @@ namespace Bogu.Ide.Editor
                     case 14:
                         Capture("QuickOpen");
                         Press(KeyCode.Escape);
+                        ClickLabel(view.terminalHeader,"控制台");
+                        ClickLabel(view.top,"查看");
+                        ClickLabel(view.overlay,"文字设置");
+                        break;
+                    case 15:
+                        Capture("TextOptions");
+                        ClickLabel(view.overlay,"标准");
+                        Press(KeyCode.Equals,EventModifiers.Control);
+                        Press(KeyCode.Equals,EventModifiers.Control);
+                        UseTarget(Sizes[1]);
+                        break;
+                    case 16:
+                        if(view.ZoomPercent!=120 || view.CompactText)
+                            throw new InvalidOperationException("Expected large standard text.");
+                        Capture("LargeReference");
+                        ClickLabel(view.top,"查看");
+                        ClickLabel(view.overlay,"文字设置");
+                        ClickLabel(view.overlay,"紧凑");
+                        Press(KeyCode.Alpha0,EventModifiers.Control);
+                        Press(KeyCode.Minus,EventModifiers.Control);
+                        break;
+                    case 17:
+                        if(view.ZoomPercent!=90 || !view.CompactText)
+                            throw new InvalidOperationException("Expected small compact text.");
+                        Capture("SmallReference");
                         Finish(null);
                         return;
                 }
@@ -166,6 +194,24 @@ namespace Bogu.Ide.Editor
         {
             if(!view.HandleKey(new Event{type=EventType.KeyDown,keyCode=key,modifiers=modifiers,character=character}))
                 throw new InvalidOperationException("Review key was ignored: "+key);
+        }
+        private static void ClickLabel(IdePanel panel,string text)
+        {
+            foreach(var row in panel.rows.Where(r=>r.gameObject.activeInHierarchy))
+            foreach(var item in row.runs)
+            {
+                if(item.text==null || !item.text.Contains(text))continue;
+                var offset=row.rectTransform.anchoredPosition;
+                var local=new Vector3(panel.X+offset.x+item.x+3-480,270-panel.Y+offset.y-item.y,0);
+                var point=RectTransformUtility.WorldToScreenPoint(camera,view.window.TransformPoint(local));
+                var click=new PointerEventData(EventSystem.current){
+                    position=point,pressPosition=point,clickCount=1,
+                    pointerPressRaycast=new RaycastResult{module=canvas.GetComponent<GraphicRaycaster>()}
+                };
+                view.OnPointerClick(click);
+                return;
+            }
+            throw new InvalidOperationException("Missing review command: "+text);
         }
         private static void DragReference()
         {

@@ -117,6 +117,8 @@ namespace Bogu.Ide.Tests.Editor
             {
                 var line = obj.GetComponent<PixelLine>();
                 line.typeface = font;
+                // 保留原始标准排版与原生点阵一一对应的坐标检查。
+                line.Metrics = new TextMetrics(100, false);
                 line.rectTransform.sizeDelta = new Vector2(240, 48);
                 line.Box(0, 0, 240, 1, Color.white);
                 Assert.AreEqual(36, line.Write("M档", 10, 17, Color.white, Face.Code));

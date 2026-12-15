@@ -52,18 +52,30 @@ namespace Bogu.Ide.UnityUI
 
         private void DrawSidebar()
         {
-            activity.StartPanel(9, Top, 38, Bottom - Top);
+            activity.StartPanel(0, Top, 47, Bottom - Top);
             var bar = activity.Row();
-            if (!showSide || side != Side.Files || full != Full.None) bar.Box(0, 0, 38, 45, new Color32(24, 30, 30, 110));
-            if (showSide && side != Side.Files && full == Full.None)
-                bar.Box(0, (side == Side.Debug ? 135 : 45) + 1, 2, 44, Gold);
-            Button(activity, 0, 0, 38, 45, () => SwitchSide(Side.Files), L("资源管理器", "Explorer"));
-            Button(activity, 0, 45, 38, 45, () => Search(true), L("全局搜索", "Find in project"));
-            Button(activity, 0, 90, 38, 45, () => ShowReferences(), L("查看引用", "References"));
-            Button(activity, 0, 135, 38, 45, () => SwitchSide(Side.Debug), L("调试", "Debug"));
-            Button(activity, 0, 180, 38, 45, () => OpenPage(Page.Cases), L("测试用例", "Cases"));
-            Button(activity, 0, 389, 38, 45, OpenReadme, L("项目说明", "Project README"));
-            Button(activity, 0, 434, 38, 45, () => TopMenu(3), L("视图和语言", "View and language"));
+            if (!showSide || side != Side.Files || full != Full.None)
+            {
+                // Frame04 默认选中资源管理器，切换后仅重绘发生变化的按钮。
+                bar.Box(10, 5, 34, 34, Ink(0x191a1b));
+                Icon(bar, "files", 26, 22, Ink(0x8c8c8c));
+                if (showSide && full == Full.None)
+                {
+                    bool references = side == Side.Search && !string.IsNullOrEmpty(referenceQuery);
+                    int y = side == Side.Debug ? 157 : references ? 112 : 67;
+                    var selected = Ink(0x313233);
+                    bar.Box(13, y - 17, 28, 34, selected);
+                    bar.Box(10, y - 14, 34, 28, selected);
+                    Icon(bar, side == Side.Debug ? "debug" : references ? "references" : "search", 26, y, Ink(0xe4e4e4));
+                }
+            }
+            Button(activity, 0, 0, 47, 45, () => SwitchSide(Side.Files), L("资源管理器", "Explorer"));
+            Button(activity, 0, 45, 47, 45, () => Search(true), L("全局搜索", "Find in project"));
+            Button(activity, 0, 90, 47, 45, () => ShowReferences(), L("查看引用", "References"));
+            Button(activity, 0, 135, 47, 45, () => SwitchSide(Side.Debug), L("调试", "Debug"));
+            Button(activity, 0, 180, 47, 45, () => OpenPage(Page.Cases), L("测试用例", "Cases"));
+            Button(activity, 0, 389, 47, 45, OpenReadme, L("项目说明", "Project README"));
+            Button(activity, 0, 434, 47, 45, () => TopMenu(3), L("视图和语言", "View and language"));
             activity.Finish();
             if (!showSide || full != Full.None)
             {
@@ -77,17 +89,13 @@ namespace Bogu.Ide.UnityUI
             sidebar.StartPanel(48, Top, width, 61);
             IdePanel.Place(sidebarMenu.rectTransform, width - 31, 12, 22, 11);
             var h = sidebar.Row();
-            h.Box(0, 0, width, 34, Ink(0x202628));
-            h.Box(0, 34, width, 1, Line);
-            h.Box(0, 35, width, 1, Ink(0x394241));
-            h.Box(0, 36, width, 24, Panel);
-            h.Box(0, 60, width, 1, Line);
-            h.Write(side == Side.Files ? L("资源管理器", "Explorer") : side == Side.Search ?
-                L("搜索", "Search") : L("运行和调试", "Run & debug"), 15, 17, White);
+            string title = side == Side.Files ? L("资源管理器", "Explorer") : side == Side.Search ?
+                L("搜索", "Search") : L("运行和调试", "Run & debug");
+            h.Write(Fit(title, width - 47), 15, 17, Text);
             Button(sidebar, width - 37, 0, 37, 35, ExplorerMenu);
             if (side == Side.Files)
             {
-                Arrow(h, 9, rootClosed ? 44 : 46, !rootClosed, Ivory);
+                Icon(h, rootClosed ? "next" : "down", 12, 48, Text);
                 h.Write(Fit(session.ProjectId.ToUpperInvariant(), width - 31, Face.Strong), 28, 48, White, Face.Strong);
                 Button(sidebar, 0, 36, width, 25, () => rootClosed = !rootClosed);
             }
@@ -127,42 +135,31 @@ namespace Bogu.Ide.UnityUI
             Button(tree, 0, 0, tree.W, tree.H, null).Scroll = step => treeScroll += step;
             for (int index = treeScroll; index < entries.Count && index < treeScroll + 12; index++)
             {
-                int y = (index - treeScroll) * 28 + 2;
-                var row = tree.Row(y, 27);
+                int y = (index - treeScroll) * 28 + 1;
+                var row = tree.Row(y, 28);
                 bool isFolder = entries[index].EndsWith("/");
                 string path = entries[index].TrimEnd('/');
                 int depth = path.Count(c => c == '/');
-                int x = Mathf.Min(33 + depth * 20, tree.W - 72);
+                int x = Mathf.Min(39 + depth * 19, tree.W - 72);
                 bool selected = Active?.path == path;
-                if (selected)
-                {
-                    row.Box(0, 0, tree.W, 27, Shade);
-                    row.Box(0, 0, 2, 27, Cyan);
-                }
-                else if (depth > 0) row.Box(x - 33, 0, 1, 26, Faint);
+                if (selected) row.Box(0, 0, tree.W, 28, Ink(0x2c2d2e));
+                else if (depth > 0) row.Box(x - 39, 0, 1, 28, Ink(0x38393a));
                 if (isFolder)
                 {
                     bool open = !collapsed.Contains(path);
-                    Arrow(row, x - 17, open ? 11 : 9, open);
-                    Color32 ink = path == "include" ? Ink(0x8bbbb1) : path == "data" ? Ink(0x9dacc8) : Gold;
-                    row.Box(x, 7, 7, 3, ink);
-                    row.Box(x + 1, 8, 8, 3, ink);
-                    row.Box(x, 9, 16, 9, ink);
-                    row.Box(x, 10, 16, 1, Ink(0xfae2bb));
-                    row.Box(x + 1, 13, 16, 5, ink);
-                    row.Write(Fit(NameOf(path), tree.W - x - 28, Face.Strong), x + 25, 13, Text, Face.Strong);
-                    Button(tree, 0, y, tree.W, 27, () => ToggleFolder(path), path);
+                    Icon(row, open ? "down" : "next", x - 20, 14, Text);
+                    row.Write(Fit(NameOf(path), tree.W - x, Face.Normal), x - 6, 14, Text);
+                    Button(tree, 0, y, tree.W, 28, () => ToggleFolder(path), path);
                     continue;
                 }
-                FileIcon(row, path, x, 13);
+                FileIcon(row, path, x - 8, 14);
                 int errors = session.Diagnostics.Count(a => a.File == path);
                 bool dirty = session.Dirty(path), readOnly = session.ReadOnly(path);
-                var face = selected ? Face.Strong : Face.Normal;
-                row.Write(Fit(NameOf(path), tree.W - x - 40, face), x + 23, 13, selected ? White : Text, face);
-                if (errors > 0) row.Write(errors.ToString(), tree.W - 18, 13, Red, Face.Small);
-                else if (dirty) Dot(row, tree.W - 11, 13, Gold);
+                row.Write(Fit(NameOf(path), tree.W - x - 33), x + 16, 14, selected ? White : Text);
+                if (errors > 0) row.Write(errors.ToString(), tree.W - 18, 14, Red, Face.Small);
+                else if (dirty) Dot(row, tree.W - 11, 14, Gold);
                 else if (readOnly) row.Sign(tree.W - 14, 8, "01110/10001/10001/11111/11011/11011/11111", Dim);
-                var t = Button(tree, 0, y, tree.W, 27, () =>
+                var t = Button(tree, 0, y, tree.W, 28, () =>
                 {
                     treeFile = path;
                     Activate(Control ? other : main, path);
@@ -244,9 +241,7 @@ namespace Bogu.Ide.UnityUI
                 bool selected = outlineGroup == i;
                 var title = outline.Row(y, 29);
                 title.Box(0, 0, width, 1, Line);
-                title.Box(0, 1, width, 1, Ink(0x394241));
-                if (selected) title.Box(0, 2, width, 27, Panel);
-                Arrow(title, 10, selected ? 13 : 11, selected, Ivory);
+                Icon(title, selected ? "down" : "next", 12, 15, Text);
                 title.Write(headings[i], 28, 15, selected ? White : Text);
                 if (selected) title.Write(entries.Count.ToString(), width - 28, 15, Dim, Face.Small);
                 Button(outline, 0, y, width, 29, () => { outlineGroup = index; outlineScroll = 0; });

@@ -49,7 +49,7 @@ namespace Bogu.Ide.Tests.Play
         {
             Click(721, 53);
             string original = Session.Text(Main);
-            Click(470, 234, 2);
+            ClickLoopToken(clicks: 2);
             Type("0");
             string changed = Session.Text(Main);
             Assert.AreNotEqual(original, changed);
@@ -71,14 +71,14 @@ namespace Bogu.Ide.Tests.Play
             view.HandleKey(new Event { type = EventType.KeyDown, keyCode = KeyCode.Z, modifiers = EventModifiers.Control });
             Assert.AreEqual(changed, Session.Text(Main));
             Assert.AreEqual(1, Session.UndoCount(Main));
-            Click(470, 234);
+            ClickLoopToken();
             Key(KeyCode.Z, EventModifiers.Control);
             Assert.AreEqual(original, Session.Text(Main));
             Click(view.terminal.X + 42, view.terminal.Y + 20);
             Assert.AreEqual("Console", view.FocusName);
             view.HandleKey(new Event { type = EventType.KeyDown, keyCode = KeyCode.Y, modifiers = EventModifiers.Control });
             Assert.AreEqual(original, Session.Text(Main));
-            Click(470, 234);
+            ClickLoopToken();
             Key(KeyCode.Y, EventModifiers.Control);
             Assert.AreEqual(changed, Session.Text(Main));
         }
@@ -148,7 +148,7 @@ namespace Bogu.Ide.Tests.Play
             Assert.IsNotEmpty(history);
             Assert.AreEqual(history, view.SelectedText);
             Click(721, 53);
-            Click(470, 234, 2);
+            ClickLoopToken(clicks: 2);
             Assert.AreEqual("1", view.SelectedText);
             Click(view.terminal.X + 36, view.terminal.Y + 28, button: PointerEventData.InputButton.Right);
             StringAssert.Contains("复制所选", Visible(view.overlay));

@@ -53,7 +53,9 @@ namespace Bogu.Ide.UnityUI
             foreach (var run in owner.runs)
             {
                 if (run.w != 0) continue;
-                int x = run.x;
+                var metrics = owner.Metrics;
+                float scale = metrics.Factor;
+                float x = run.x + (run.half ? 0.5f : 0);
                 foreach (char c in run.text)
                 {
                     if (x >= rectTransform.rect.width) break;
@@ -62,10 +64,11 @@ namespace Bogu.Ide.UnityUI
                         if (!font.GetCharacterInfo(c, out CharacterInfo g, 16))
                             font.GetCharacterInfo('?', out g, 16);
                         for (int i = 0; i <= (run.bold ? 1 : 0); i++)
-                            PixelLine.Quad(mesh, x + g.minX + i, -run.y - 5 + g.maxY, g.glyphWidth, g.glyphHeight,
+                            PixelLine.Quad(mesh, x + metrics.Inset(c, run.face) + (g.minX + i) * scale,
+                                -run.y + (g.maxY - 5) * scale, g.glyphWidth * scale, g.glyphHeight * scale,
                                 run.ink, g.uvTopLeft, g.uvTopRight, g.uvBottomRight, g.uvBottomLeft, run.italic ? 3 : 0);
                     }
-                    x += IdeTypeface.Advance(c, run.face);
+                    x += metrics.Advance2(c, run.face) * 0.5f;
                 }
             }
         }

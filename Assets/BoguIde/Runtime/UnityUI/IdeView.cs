@@ -76,21 +76,25 @@ namespace Bogu.Ide.UnityUI
         private int left, paneWidth, bottom;
         private bool hadClosed, recoverConfirm;
         private string L(string zh, string en) => session.English ? en : zh;
-        private const int Top = 36, Right = 949, Bottom = 515;
+        private const int Top = 36, Right = 960, Bottom = 515;
         private static Color32 Ink(int rgb) => new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);
-        private static readonly Color32 Gold = Ink(0xefc386), Ivory = Ink(0xeee9d7), Text = Ink(0xd6dcd4),
-            White = Ink(0xeff3ed), Dim = Ink(0x97a9a5), Cyan = Ink(0x79ced0), Violet = Ink(0xc3a8d6),
-            Green = Ink(0x8fd7ab), Red = Ink(0xf17f6c), Lilac = Ink(0xe9abcc), Cream = Ink(0xffdc97),
-            Shade = Ink(0x344945), Line = Ink(0x101517), Faint = Ink(0x424e4e), Panel = Ink(0x292f2f);
-        private static string Fit(string s, int width, Face face = Face.Normal)
+        private static readonly Color32 Gold = Ink(0xe0b777), Ivory = Ink(0xcdd0d2), Text = Ink(0xcdd4db),
+            White = Ink(0xecedee), Dim = Ink(0x9da3a8), Cyan = Ink(0x83c8ff), Violet = Ink(0xd5acfa),
+            Green = Ink(0x89d185), Red = Ink(0xff8580), Lilac = Ink(0xe9abcc), Cream = Ink(0xffdc97),
+            Shade = Ink(0x323538), Line = Ink(0x2a2b2c), Faint = Ink(0x454749), Panel = Ink(0x242526),
+            Accent = Ink(0x36c58a);
+        private string Fit(string s, int width, Face face = Face.Normal) => FitText(Ui, s, width, face);
+        private string BodyFit(string s, int width, Face face = Face.Normal) => FitText(Body, s, width, face);
+
+        private static string FitText(TextMetrics metrics, string s, int width, Face face)
         {
             if (string.IsNullOrEmpty(s) || width <= 0) return "";
-            int w = 0, end = 0;
+            int w = 0, end = 0, dots = metrics.Width("..", face);
             for (int i = 0; i < s.Length; i++)
             {
-                w += IdeTypeface.Advance(s[i], face);
-                if (w > width) return s.Substring(0, end) + "..";
-                if (w <= width - IdeTypeface.Width("..", face)) end = i + 1;
+                w += metrics.Advance2(s[i], face);
+                if (w > width * 2) return width < dots ? "" : s.Substring(0, end) + "..";
+                if (w <= (width - dots) * 2) end = i + 1;
             }
             return s;
         }
@@ -102,6 +106,7 @@ namespace Bogu.Ide.UnityUI
             if (value == null) throw new ArgumentNullException(nameof(value));
             Unbind();
             session = value;
+            ReadTextPreferences();
             // 捕获本次绑定身份，避免旧宿主在关闭通知中换项目时清空新工作区。
             onClosed = () =>
             {
@@ -268,7 +273,6 @@ namespace Bogu.Ide.UnityUI
         {
             int w = vertical ? 1 : length, h = vertical ? length : 1;
             line.Box(x - (vertical ? 1 : 0), y - (vertical ? 0 : 1), w, h, Line);
-            if (!vertical) line.Box(x, y, w, h, Ink(0x353b3a));
             var handle = Button(dividers, x - (vertical ? 3 : 0), y - (vertical ? 0 : 3),
                 vertical ? 6 : length, vertical ? length : 6, null, L("拖动调整 · 双击还原", "Drag to resize · double-click to reset"));
             handle.Click = () => { if (clicks >= 2) resize(reset); };
@@ -374,9 +378,19 @@ namespace Bogu.Ide.UnityUI
             Refresh();
         }
 
-        public void OnScroll(PointerEventData e)
+        public void OnScroll(PointerEventData e) => HandleScroll(e, Control);
+
+        public void HandleScroll(PointerEventData e, bool control)
         {
+            if (session == null || session.IsClosed || session.IsMinimized || e.scrollDelta.y == 0) return;
             var t = AtPointer(e, true);
+            if (control && menu.Count == 0)
+            {
+                if (mouse.x < 0 || mouse.x >= 960 || mouse.y < 0 || mouse.y >= 540) return;
+                ChangeText(ZoomPercent + 10 * Math.Sign(e.scrollDelta.y), CompactText);
+                Refresh();
+                return;
+            }
             if (t == null || menu.Count > 0 && !t.popup) return;
             t.Scroll(Math.Sign(-e.scrollDelta.y));
             Refresh();
@@ -419,7 +433,7 @@ namespace Bogu.Ide.UnityUI
             hover = null;
             if (string.IsNullOrEmpty(hint)) return;
             var lines = Wrap(hint, 415);
-            int w = lines.Max(s => IdeTypeface.Width(s, Face.Small)) + 18;
+            int w = lines.Max(s => Ui.Width(s, Face.Small)) + 18;
             int h = Mathf.Min(15, lines.Count) * 20 + 10;
             tooltip.StartPanel(Mathf.Clamp((int)mouse.x + 9, 0, 949 - w),
                 Mathf.Clamp((int)mouse.y + 16, 0, 530 - h), w, h);
@@ -428,7 +442,9 @@ namespace Bogu.Ide.UnityUI
             tooltip.Finish();
         }
 
-        private static List<string> Wrap(string value, int width)
+        private List<string> Wrap(string value, int width) => WrapText(Ui, value, width);
+        private List<string> BodyWrap(string value, int width) => WrapText(Body, value, width);
+        private static List<string> WrapText(TextMetrics metrics, string value, int width)
         {
             var result = new List<string>();
             foreach (string s in (value ?? "").Split('\n'))
@@ -436,8 +452,8 @@ namespace Bogu.Ide.UnityUI
                 int w = 0, start = 0;
                 for (int i = 0; i < s.Length; i++)
                 {
-                    int n = IdeTypeface.Advance(s[i], Face.Small);
-                    if (w + n > width && i > start)
+                    int n = metrics.Advance2(s[i], Face.Small);
+                    if (w + n > width * 2 && i > start)
                     {
                         result.Add(s.Substring(start, i - start));
                         w = 0;

@@ -114,10 +114,10 @@ namespace Bogu.Ide.UnityUI
             find.StartPanel(quick ? 390 : Right - w - 15, quick ? 32 : 73, w, 37 + visible * 26);
             Button(find, 0, 0, find.W, find.H, null);
             var row = find.Row();
-            row.Box(5, 5, quick ? w - 37 : 175, 26, Ink(0x151a1c));
+            row.Box(5, 5, quick ? w - 37 : 175, 26, Ink(0x121314));
             if (selectQuery && query.Length > 0) row.Box(9, 7, 164, 21, Shade);
             string shown = query;
-            while (IdeTypeface.Width(shown, Face.Small) > (quick ? 296 : 146)) shown = shown.Substring(1);
+            while (Ui.Width(shown, Face.Small) > (quick ? 296 : 146)) shown = shown.Substring(1);
             row.Write(query == "" ? quick ? L("打开文件...", "Open file...") : L("查找...", "Find...") : shown + "|", 12, 18, query == "" ? Dim : White, Face.Small);
             Button(find, 4, 4, quick ? w - 39 : 178, 29, () => { focus = quick ? Focus.Quick : Focus.Find; selectQuery = true; });
             if (!quick)
@@ -203,8 +203,8 @@ namespace Bogu.Ide.UnityUI
                 Input.imeCompositionMode = IMECompositionMode.On;
                 ownsComposition = true;
             }
-            int x = focus == Focus.Source ? source.X + 67 + Active.Pixels(Active.cursor) - Active.pan : find.X + 18;
-            int y = focus == Focus.Source ? source.Y + 24 + (Active.Row - Active.scroll) * 21 : find.Y + 34;
+            int x = focus == Focus.Source ? source.X + CodeLeft + Active.Pixels(Active.cursor) - Active.pan : find.X + 18;
+            int y = focus == Focus.Source ? source.Y + CodeTop + (Active.Row - Active.scroll + 1) * CodeHeight : find.Y + 34;
             var pos = RectTransformUtility.WorldToScreenPoint(null, window.TransformPoint(new Vector3(x - 480, 270 - y, 0)));
             Input.compositionCursorPos = new Vector2(pos.x, Screen.height - pos.y);
         }
@@ -237,6 +237,9 @@ namespace Bogu.Ide.UnityUI
             return used;
         }
 
+        private int PageRows(DocumentView doc) => doc.Markdown
+            ? Math.Max(1, CurrentPanel.H / CodeHeight) : CodePageRows(CurrentPanel, doc);
+
         private bool Key(Event e)
         {
             KeyCode key = e.keyCode;
@@ -251,6 +254,7 @@ namespace Bogu.Ide.UnityUI
                 else if (enter) Pick(menuIndex);
                 return true;
             }
+            if (ctrl && !e.alt && ZoomKey(key)) return true;
             if (key == KeyCode.Escape)
             {
                 if (searchOpen) CloseSearch();
@@ -344,7 +348,7 @@ namespace Bogu.Ide.UnityUI
             }
             if (ConsoleFocused)
             {
-                int rows = Math.Max(1, (terminal.H - 8) / 20);
+                int rows = ConsolePageRows;
                 switch (key)
                 {
                     case KeyCode.UpArrow: consoleScroll--; break;
@@ -366,8 +370,8 @@ namespace Bogu.Ide.UnityUI
             {
                 case KeyCode.UpArrow: next = d.At(d.Row - 1, d.Column); break;
                 case KeyCode.DownArrow: next = d.At(d.Row + 1, d.Column); break;
-                case KeyCode.PageUp: next = d.At(d.Row - Math.Max(1, CurrentPanel.H / 21), d.Column); break;
-                case KeyCode.PageDown: next = d.At(d.Row + Math.Max(1, CurrentPanel.H / 21), d.Column); break;
+                case KeyCode.PageUp: next = d.At(d.Row - PageRows(d), d.Column); break;
+                case KeyCode.PageDown: next = d.At(d.Row + PageRows(d), d.Column); break;
                 case KeyCode.Home: next = d.starts[d.Row]; break;
                 case KeyCode.End: next = d.LineEnd(d.Row); break;
                 case KeyCode.LeftArrow: next = !e.shift && d.Count > 0 ? d.Start : d.cursor - 1; break;

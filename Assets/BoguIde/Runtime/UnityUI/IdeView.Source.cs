@@ -29,7 +29,6 @@ namespace Bogu.Ide.UnityUI
             Load(d);
             path.StartPanel(x, 71, width, 24);
             var crumbs = path.Row();
-            crumbs.Box(0, 23, width, 1, Ink(0x22292a));
             panel.StartPanel(x, 95, width, bottom - 95);
             if (d == null)
             {
@@ -68,12 +67,24 @@ namespace Bogu.Ide.UnityUI
             path.Finish();
         }
 
+        private const int PanStrip = 11;
+        private static int MaxPan(IdePanel panel, DocumentView doc)
+            => Mathf.Max(0, doc.maxWidth - panel.W + CodeLeft + 18);
+
+        // 滚动条有独立区域。翻页、光标跟随及绘制只能使用完整容纳的行数。
+        private int CodePageRows(IdePanel panel, DocumentView doc)
+        {
+            int reserved = MaxPan(panel, doc) > 0 ? PanStrip : 0;
+            return Math.Max(1, (panel.H - CodeTop - reserved) / CodeHeight);
+        }
+
         private void DrawCode(IdePanel panel, Tabs tabs, DocumentView d)
         {
-            int count = Math.Max(1, (panel.H - 2) / 21);
+            int height = CodeHeight, center = height / 2;
+            int count = CodePageRows(panel, d);
             int max = Mathf.Max(0, d.starts.Length - count);
-            int usable = panel.W - (panel.X + panel.W == Right ? 48 : 0);
-            int maxPan = Mathf.Max(0, d.maxWidth - usable + 86);
+            int usable = panel.W;
+            int maxPan = MaxPan(panel, d);
             d.pan = Mathf.Clamp(d.pan, 0, maxPan);
             d.scroll = Mathf.Clamp(d.scroll, 0, max);
             bool draftMatches = !session.SnapshotChanged || d.snapshot;
@@ -107,50 +118,51 @@ namespace Bogu.Ide.UnityUI
             };
             target.Detail = pos => CodeHint(panel, tabs, d, pos);
 
-            for (int index = d.scroll; index < d.starts.Length && index <= d.scroll + count; index++)
+            for (int index = d.scroll; index < d.starts.Length && index < d.scroll + count; index++)
             {
-                int y = 3 + (index - d.scroll) * 21, start = d.starts[index], end = d.LineEnd(index);
-                var line = panel.Row(y, 21);
+                int y = CodeTop + (index - d.scroll) * height, start = d.starts[index], end = d.LineEnd(index);
+                var line = panel.Row(y, height);
+                line.Metrics = Body;
                 int number = index + 1;
                 bool executing = draftMatches && session.ExecutionFile == d.path && session.ExecutionLine == number &&
                     (session.IsPaused || session.IsWaiting);
                 bool active = executing || current == tabs && d.Row == index;
-                Color32 bg = active ? Ink(0x253636) : Ink(0x191e21);
-                int right = panel.X + panel.W == Right ? panel.W - 55 : panel.W;
-                if (active) line.Box(1, 0, right - 1, 21, bg);
-                int baseX = 67 - d.pan;
+                Color32 bg = executing ? Ink(0x403629) : active ? Ink(0x242526) : Ink(0x121314);
+                if (active) line.Box(0, 0, usable, height, bg);
+                int baseX = CodeLeft - d.pan;
                 string value = d.LineText(index);
                 if (d.Count > 0 && d.Start <= end && d.End >= start)
                 {
                     int a = d.Pixels(Mathf.Max(d.Start, start)), b = d.Pixels(Mathf.Min(d.End, end));
-                    line.Box(baseX + a, 0, Mathf.Max(3, b - a), 21, Ink(0x365477));
+                    line.Box(baseX + a, 0, Mathf.Max(3, b - a), height, Ink(0x264f78));
                 }
-                for (int k = 0; k + 3 < value.Length && baseX + k * 10 < panel.W; k += 4)
+                int indent2 = 2 * baseX;
+                for (int k = 0; k < value.Length && indent2 < panel.W * 2; k++)
                 {
-                    if (value[k] != ' ') break;
-                    if (baseX + k * 10 >= 52) line.Box(baseX + k * 10, 0, 1, 21, Ink(0x334041));
+                    if (value[k] != ' ' && value[k] != '\t') break;
+                    if (indent2 >= 104 && (value[k] == '\t' || k % 4 == 0 && k + 3 < value.Length))
+                        line.Box((indent2 + 1) / 2, 0, 1, height, Ink(0x303233));
+                    indent2 += Body.Advance2(value[k], Face.Code);
                 }
-                Highlight(line, value, baseX, 10, usable);
+                Highlight(line, value, baseX, center, usable);
                 var diagnostic = d.snapshot ? null : session.Diagnostics.FirstOrDefault(a => a.File == d.path && a.Line == number);
                 if (diagnostic != null && diagnostic.Column > 0)
                 {
                     int a = baseX + d.Pixels(d.At(index, diagnostic.Column - 1));
-                    for (int b = 0; b < 26; b += 2) line.Box(a + b, 18 + (b / 2 % 2), 2, 1, diagnostic.Warning ? Gold : Red);
+                    for (int b = 0; b < 26; b += 2) line.Box(a + b, height - 3 + (b / 2 % 2), 2, 1, diagnostic.Warning ? Gold : Red);
                 }
                 if (current == tabs && d.Row == index && CanWrite(d) && focus == Focus.Source)
-                    line.Box(baseX + d.Pixels(d.cursor), 1, 1, 18, White);
-                if (usable < panel.W) line.Box(usable, 0, panel.W - usable, 21, Ink(0x191e21));
-                line.Box(0, 0, 51, 21, active ? bg : Ink(0x1b2023));
-                if (changed.Any(r => r.Start <= end && r.Start + r.Length >= start)) line.Box(53, 1, 2, 19, Gold);
-                line.Box(50, 0, 1, 21, active ? Ink(0x435655) : Ink(0x283032));
-                if (active) line.Box(1, 0, 2, 21, Ink(0x84b9ae));
+                    line.Box(baseX + d.Pixels(d.cursor), 1, 1, height - 2, White);
+                line.Box(0, 0, 51, height, bg);
+                if (changed.Any(r => r.Start <= end && r.Start + r.Length >= start)) line.Box(53, 1, 2, height - 2, Gold);
                 string label = number.ToString();
-                line.Write(label, 35 - label.Length * 8, 10, active ? White : Ink(0x849692), Face.Small);
-                if (d.snapshot ? session.SnapshotBreakpoint(d.path, number) : session.HasBreakpoint(d.path, number)) Dot(line, 12, 10, Ink(0xe36d62));
-                if (executing) line.Sign(37, 5, "00000100000/00000110000/00000111000/11111111100/11111111110/11111111111/11111111110/11111111100/00000111000/00000110000/00000100000", Gold);
-                if (diagnostic != null) line.Write("!", 38, 10, diagnostic.Warning ? Gold : Red, Face.Strong);
+                line.Write(label, Mathf.Max(0, 36 - Body.Width(label, Face.Small)), center, active ? White : Ink(0x92979b), Face.Small);
+                if (d.snapshot ? session.SnapshotBreakpoint(d.path, number) : session.HasBreakpoint(d.path, number))
+                    Dot(line, 12, center, Ink(0xe36d62));
+                if (executing) line.Sign(37, center - 5, "00000100000/00000110000/00000111000/11111111100/11111111110/11111111111/11111111110/11111111100/00000111000/00000110000/00000100000", Gold);
+                if (diagnostic != null) line.Write("!", 38, center, diagnostic.Warning ? Gold : Red, Face.Strong);
             }
-            ScrollThumb(panel, max, d.scroll, n => d.scroll = n);
+            ScrollThumb(panel, max, d.scroll, n => d.scroll = n, height);
             DrawHorizontalScroll(panel, d, usable, maxPan);
         }
 
@@ -165,9 +177,9 @@ namespace Bogu.Ide.UnityUI
             int head = start + Mathf.RoundToInt((track - size) * (d.pan / (float)max));
             var bar = panel.Row();
             bar.Box(start, panel.H - 8, track, 4, Panel);
-            bar.Box(head, panel.H - 8, size, 4, Ink(0x657977));
+            bar.Box(head, panel.H - 8, size, 4, Ink(0x55585b));
             Action<Vector2> seek = pos => d.pan = Mathf.RoundToInt(Mathf.Clamp01((pos.x - panel.X - start - horizontalGrip) / (track - size)) * max);
-            var handle = Button(panel, start, panel.H - 11, track, 8, () => seek(mouse), L("左右滚动 · Shift + 滚轮", "Pan · Shift + wheel"));
+            var handle = Button(panel, start, panel.H - PanStrip, track, 8, () => seek(mouse), L("左右滚动 · Shift + 滚轮", "Pan · Shift + wheel"));
             handle.Down = () =>
             {
                 int offset = (int)mouse.x - panel.X - head;
@@ -177,47 +189,47 @@ namespace Bogu.Ide.UnityUI
             handle.Scroll = n => d.pan = Mathf.Clamp(d.pan + n * 30, 0, max);
         }
 
-        private void ScrollThumb(IdePanel panel, int maximum, int first, Action<int> scroll)
+        private void ScrollThumb(IdePanel panel, int maximum, int first, Action<int> scroll, int step = 21)
         {
             if (maximum <= 0) return;
-            int h = Mathf.Clamp(panel.H * panel.H / (panel.H + maximum * 21), 15, panel.H);
+            int h = Mathf.Clamp(panel.H * panel.H / (panel.H + maximum * step), 15, panel.H);
             var bar = panel.Row();
-            int edge = panel.W - ((panel == source || panel == reference) && panel.X + panel.W == Right ? 42 : 0);
-            bar.Box(edge - 5, (panel.H - h) * first / maximum, 4, h, Ink(0x52615e));
+            int edge = panel.W;
+            bar.Box(edge - 5, Mathf.RoundToInt((panel.H - h) * (first / (float)maximum)), 4, h, Ink(0x494b4e));
             Action<Vector2> seek = pos => scroll(Mathf.RoundToInt(Mathf.Clamp01((pos.y - panel.Y - h * 0.5f) / Mathf.Max(1, panel.H - h)) * maximum));
             Button(panel, edge - 7, 0, 7, panel.H, () => seek(mouse)).Drag = seek;
         }
 
         private static void Highlight(PixelLine line, string value, int x, int y, int limit)
         {
-            for (Match m = Tokens.Match(value); m.Success && x < limit; m = m.NextMatch())
+            int pen = x * 2;
+            for (Match m = Tokens.Match(value); m.Success && pen < limit * 2; m = m.NextMatch())
             {
                 string word = m.Value;
                 char c = word[0];
                 Color32 ink = Text;
                 bool comment = word.StartsWith("//", StringComparison.Ordinal) || word.StartsWith("/*", StringComparison.Ordinal);
-                if (comment) ink = Ink(0x86b29a);
-                else if (c == '"' || c == '\'') ink = Ink(0xffa574);
-                else if (c == '#' || Keywords.Contains(word)) ink = Lilac;
-                else if (Types.Contains(word)) ink = Cyan;
-                else if (char.IsDigit(c)) ink = Ink(0xbcd784);
-                else if ("(){}".IndexOf(c) >= 0) ink = value.StartsWith("        ", StringComparison.Ordinal) ? Cyan :
-                    value.Contains("for ") || value.Trim() == "}" && value[0] == ' ' ? Violet : value.Contains("const ") ? Lilac : Gold;
-                else if (m.Index + word.Length < value.Length && value[m.Index + word.Length] == '(' && char.IsLetter(c)) ink = Cream;
-                if (x + IdeTypeface.Width(word, Face.Code) > limit)
+                if (comment) ink = Ink(0x92a2ac);
+                else if (c == '"' || c == '\'') ink = Ink(0xa6d6ff);
+                else if (c == '#' || Keywords.Contains(word) || Types.Contains(word)) ink = Ink(0xff8580);
+                else if (char.IsDigit(c)) ink = Ink(0x83c8ff);
+                else if (m.Index + word.Length < value.Length && value[m.Index + word.Length] == '(' && char.IsLetter(c)) ink = Violet;
+
+                int start = pen, n = 0;
+                while (n < word.Length)
                 {
-                    int end = 0, at = x;
-                    while (end < word.Length && at + IdeTypeface.Advance(word[end], Face.Code) <= limit)
-                        at += IdeTypeface.Advance(word[end++], Face.Code);
-                    line.Write(word.Substring(0, end), x, y, ink, Face.Code);
-                    break;
+                    int next = pen + line.Metrics.Advance2(word[n], Face.Code);
+                    if (next > limit * 2) break;
+                    pen = next;
+                    n++;
                 }
-                x = line.Write(word, x, y, ink, Face.Code);
+                if (pen > 0) line.WriteAt(n == word.Length ? word : word.Substring(0, n), start, y, ink, Face.Code);
+                if (n < word.Length) break;
             }
         }
 
-        private static int HitCode(IdePanel p, DocumentView d, Vector2 cursor)
-            => d.Hit((int)cursor.x - p.X, (int)cursor.y - p.Y);
+        private int HitCode(IdePanel p, DocumentView d, Vector2 cursor)
+            => d.Hit(cursor.x - p.X, Mathf.Min(cursor.y - p.Y, CodeTop + CodePageRows(p, d) * CodeHeight - 1));
 
         private void ClickCode(IdePanel panel, Tabs tabs, DocumentView d)
         {
@@ -284,18 +296,6 @@ namespace Bogu.Ide.UnityUI
             }
             return string.Join("\n", hints);
         }
-
-        private static void FileIcon(PixelLine line, string path, int x, int y)
-        {
-            if (path.EndsWith(".c")) line.Sign(x, y - 7, "0111110/1100011/1100000/1100000/1100000/1100011/0111110", Cyan, 2);
-            else if (path.EndsWith(".h")) line.Sign(x, y - 7, "1100000/1100000/1101100/1110110/1100110/1100110/1100110", Violet, 2);
-            else if (path.EndsWith(".md")) line.Sign(x, y - 7, "0011100/0011100/1111111/0111110/0011100/0001000/1111111", Ink(0x80b9bd), 2);
-            else line.Sign(x, y - 7, "1111111/0000000/1111111/0000000/1111111/0000000/1111100", Ink(0xacb8bf), 2);
-        }
-
-        private static void Arrow(PixelLine line, int x, int y, bool down, Color32? ink = null)
-            => line.Sign(x, y, down ? "110000011/011000110/001101100/000111000/000010000" :
-                "10000/11000/01100/00110/00011/00110/01100/11000/10000", ink ?? Dim);
 
         private static void Dot(PixelLine line, int x, int y, Color32 ink)
         {

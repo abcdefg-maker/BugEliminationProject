@@ -30,7 +30,7 @@ namespace Bogu.Ide.Editor
             var camera = new GameObject("Main Camera", typeof(Camera)).GetComponent<Camera>();
             camera.tag = "MainCamera";
             camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = new Color32(19, 22, 24, 255);
+            camera.backgroundColor = new Color32(18, 19, 20, 255);
             camera.orthographic = true;
             camera.transform.position = Vector3.back * 10;
             new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
@@ -56,48 +56,49 @@ namespace Bogu.Ide.Editor
             var host = root.gameObject.AddComponent<IdeHost>();
             host.projectAsset = SandboxDefinition.GetOrCreate();
             view.figures = LoadLayers("Guide", 4);
+            view.icons = LoadIcons();
             view.window = Rect(root, "Workspace");
             Center(view.window);
             for (int i = 0; i <= 3; i++)
-                Slice(view.window, new[] { "Base", "Dividers", "Walnut", "Navigation" }[i], frame[i], 0, 0, 960, 540);
+                Slice(view.window, new[] { "Base", "Dividers", "Quick Open", "Navigation" }[i], frame[i], 0, 0, 960, 540);
             Slice(view.window, "Status Icons", frame[9], 0, 0, 960, 540);
             var top = Panel(view.window, "Menu Bar", label, 0);
             view.top = top;
             view.status = Panel(view.window, "Status", label, 0);
-            view.activity = Panel(view.window, "Activity", label, 0x1E2426);
-            Slice(view.activity.transform, "Activity Icons", frame[4], 9, 36, 38, 479, 0, 0);
-            view.sidebar = Panel(view.window, "Explorer", label, 0x23292B);
+            view.activity = Panel(view.window, "Activity", label, 0x191A1B);
+            Slice(view.activity.transform, "Activity Icons", frame[4], 0, 36, 47, 479, 0, 0);
+            view.sidebar = Panel(view.window, "Explorer", label, 0x191A1B);
             view.sidebarMenu = Slice(view.sidebar.transform, "Explorer Actions", frame[5], 200, 48, 22, 11);
-            view.tree = Panel(view.window, "Files and Results", label, 0x23292B);
-            view.outline = Panel(view.window, "Breakpoints and Outline", label, 0x23292B);
-            view.mainTabs = Panel(view.window, "Document Tabs", tab, 0x202628);
+            view.tree = Panel(view.window, "Files and Results", label, 0x191A1B);
+            view.outline = Panel(view.window, "Breakpoints and Outline", label, 0x191A1B);
+            view.mainTabs = Panel(view.window, "Document Tabs", tab, 0x191A1B);
             view.tabAccent = Slice(view.mainTabs.transform, "Active Tab", frame[6], 232, 36, 136, 34, 0, 0);
-            view.tools = Panel(view.window, "Editor Tools", label, 0x202628);
+            view.tools = Panel(view.window, "Editor Tools", label, 0x191A1B);
             Slice(view.tools.transform, "Run and Split", frame[7], 803, 44, 141, 18, 153, 8);
-            view.referenceTabs = Panel(view.window, "Reference Tabs", tab, 0x202628);
-            view.mainPath = Panel(view.window, "Breadcrumb", label, 0x1D2224);
-            view.referencePath = Panel(view.window, "Reference Path", label, 0x1D2224);
-            view.source = Panel(view.window, "Source", code, 0x191E21);
-            view.reference = Panel(view.window, "Read Only", code, 0x191E21);
-            view.terminalHeader = Panel(view.window, "Terminal Controls", label, 0x262C2D);
+            view.referenceTabs = Panel(view.window, "Reference Tabs", tab, 0x191A1B);
+            view.mainPath = Panel(view.window, "Breadcrumb", label, 0x121314);
+            view.referencePath = Panel(view.window, "Reference Path", label, 0x121314);
+            view.source = Panel(view.window, "Source", code, 0x121314);
+            view.reference = Panel(view.window, "Read Only", code, 0x121314);
+            view.terminalHeader = Panel(view.window, "Terminal Controls", label, 0x191A1B);
             view.dockTools = Slice(view.terminalHeader.transform, "Dock Tools", frame[8], 880, 359, 63, 22);
             view.dockSplit = Slice(view.terminalHeader.transform, "Split", frame[8], 793, 359, 18, 21);
-            view.terminal = Panel(view.window, "Console and Cases", label, 0x191E21);
+            view.terminal = Panel(view.window, "Console and Cases", label, 0x191A1B);
             view.graphics = Panel(view.window, "Graphics Viewport", label, 0x17243B);
             view.stage = ((GameObject)PrefabUtility.InstantiatePrefab(actor.gameObject, view.graphics.transform)).GetComponent<ArchiveStage>();
             view.dividers = Panel(view.window, "Resize Handles", label, 0);
             view.dividers.background.raycastTarget = false;
             view.hoverLight = Rect(view.window, "Button Hover").gameObject.AddComponent<RawImage>();
-            view.hoverLight.color = new Color32(171, 220, 215, 22);
+            view.hoverLight.color = new Color32(228, 228, 228, 22);
             view.hoverLight.raycastTarget = false;
             view.hoverLight.gameObject.SetActive(false);
-            Slice(view.window, "Loose Walnut", frame[10], 907, 148, 53, 197);
-            view.find = Panel(view.window, "Search", label, 0x232A2C);
-            view.overlay = Panel(view.window, "Menu and Prompt", label, 0x202729);
-            view.tooltip = Panel(view.window, "Hover", label, 0x242C2F);
+            // Frame10 是旧版装饰层的透明占位图，不参与当前窗口绘制。
+            view.find = Panel(view.window, "Search", label, 0x202122);
+            view.overlay = Panel(view.window, "Menu and Prompt", label, 0x202122);
+            view.tooltip = Panel(view.window, "Hover", label, 0x202122);
             view.desktop = Rect(root, "Sandbox Launcher");
             Center(view.desktop);
-            view.launcher = Panel(view.desktop, "Restore or Reopen", label, 0x232A2C);
+            view.launcher = Panel(view.desktop, "Restore or Reopen", label, 0x202122);
 
             // 预览与运行使用相同的数据入口，场景不保存调试会话或真实执行的替代结果。
             using (var preview = IdeHost.CreatePreviewSession())
@@ -118,7 +119,33 @@ namespace Bogu.Ide.Editor
             {
                 string image = group == "Guide" ? new[] { "工单印章", "归档柜", "文件夹", "盖章机" }[i] : group + i.ToString("00");
                 string path = Root + "Art/" + image + ".png";
-                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                layers[i] = LoadTexture(path);
+            }
+            return layers;
+        }
+
+        private static Texture2D[] LoadIcons()
+        {
+            const string folder = Root + "Art/Icons/";
+            var files = Directory.GetFiles(folder, "*.png");
+            System.Array.Sort(files, System.StringComparer.Ordinal);
+            var icons = new Texture2D[files.Length];
+            for (int i = 0; i < files.Length; i++)
+                icons[i] = LoadTexture(folder + Path.GetFileName(files[i]), true);
+            return icons;
+        }
+
+        private static Texture2D LoadTexture(string path, bool readable = false)
+        {
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            if (!importer) throw new FileNotFoundException("Workspace texture is missing.", path);
+            // 只有独立图标需要在运行时提取像素。框架和图形终端使用原有纹理切片。
+            if (importer.textureType != TextureImporterType.Default || importer.isReadable != readable ||
+                importer.textureCompression != TextureImporterCompression.Uncompressed ||
+                importer.npotScale != TextureImporterNPOTScale.None || importer.mipmapEnabled ||
+                importer.filterMode != FilterMode.Point || importer.wrapMode != TextureWrapMode.Clamp ||
+                !importer.alphaIsTransparency)
+            {
                 importer.textureType = TextureImporterType.Default;
                 importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.npotScale = TextureImporterNPOTScale.None;
@@ -126,10 +153,10 @@ namespace Bogu.Ide.Editor
                 importer.filterMode = FilterMode.Point;
                 importer.wrapMode = TextureWrapMode.Clamp;
                 importer.alphaIsTransparency = true;
+                importer.isReadable = readable;
                 importer.SaveAndReimport();
-                layers[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
             }
-            return layers;
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }
 
         private static IdeTypeface MakeTypeface()

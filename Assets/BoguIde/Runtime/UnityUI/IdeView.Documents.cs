@@ -21,6 +21,7 @@ namespace Bogu.Ide.UnityUI
             internal int cursor, anchor, scroll, pan, maxWidth;
             internal bool revealReadme;
             private bool english;
+            private TextMetrics metrics;
             internal int[] starts = { 0 };
             internal int Start => Mathf.Min(cursor, anchor);
             internal int End => Mathf.Max(cursor, anchor);
@@ -30,9 +31,14 @@ namespace Bogu.Ide.UnityUI
             internal readonly HashSet<int> folded = new HashSet<int>();
             internal bool Markdown => path.EndsWith(".md", StringComparison.OrdinalIgnoreCase);
 
-            internal void Load(string value, bool language)
+            internal void Load(string value, bool language, TextMetrics next)
             {
-                if (text == value) { english = language; return; }
+                if (text == value && metrics.Percent == next.Percent && metrics.Compact == next.Compact)
+                {
+                    english = language;
+                    return;
+                }
+                metrics = next;
                 string old = text;
                 int caretRow = Row, caretCol = Column;
                 int markRow = LineAt(anchor), markCol = anchor - starts[markRow];
@@ -45,12 +51,12 @@ namespace Bogu.Ide.UnityUI
                     if (text[i] == '\n') { list.Add(i + 1); width = 0; }
                     else
                     {
-                        width += IdeTypeface.Advance(text[i], Face.Code);
-                        maxWidth = Mathf.Max(maxWidth, width);
+                        width += metrics.Advance2(text[i], Face.Code);
+                        maxWidth = Mathf.Max(maxWidth, (width + 1) / 2);
                     }
                 }
                 starts = list.ToArray();
-                if (old != null)
+                if (old != null && old != text)
                 {
                     // 优先对齐未变化的前后缀，包括预设注释之后的可编辑片段。
                     int prefix = 0, suffix = 0, common = Math.Min(old.Length, text.Length);
@@ -85,19 +91,18 @@ namespace Bogu.Ide.UnityUI
 
             internal int Pixels(int offset)
             {
-                int w = 0;
-                for (int i = starts[LineAt(offset)]; i < offset; i++) w += IdeTypeface.Advance(text[i], Face.Code);
-                return w;
+                int start = starts[LineAt(offset)];
+                return metrics.Width(text, start, offset - start, Face.Code);
             }
 
-            internal int Hit(int x, int y)
+            internal int Hit(float x, float y)
             {
-                int row = Mathf.Clamp(scroll + Mathf.FloorToInt((y - 2) / 21f), 0, starts.Length - 1);
-                int width = 67 - pan;
+                int row = Mathf.Clamp(scroll + Mathf.FloorToInt((y - CodeTop) / metrics.Scale(22)), 0, starts.Length - 1);
+                int width = (CodeLeft - pan) * 2;
                 for (int i = starts[row]; i < LineEnd(row); i++)
                 {
-                    int step = IdeTypeface.Advance(text[i], Face.Code);
-                    if (x <= width + step / 2) return i;
+                    int step = metrics.Advance2(text[i], Face.Code);
+                    if (step != 0 && x * 2 <= width + step * 0.5f) return i;
                     width += step;
                 }
                 return LineEnd(row);
@@ -188,7 +193,7 @@ namespace Bogu.Ide.UnityUI
 
         private void Load(DocumentView d)
         {
-            if (d != null) d.Load(d.snapshot ? session.SnapshotText(d.path) : session.Text(d.path), session.English);
+            if (d != null) d.Load(d.snapshot ? session.SnapshotText(d.path) : session.Text(d.path), session.English, Body);
         }
 
         private void Activate(Tabs tabs, string path, bool snapshot = false, bool remember = true)
@@ -261,7 +266,7 @@ namespace Bogu.Ide.UnityUI
                 return;
             }
             int width = other.Active == null ? paneWidth : Mathf.Clamp(divider - left, 216, paneWidth - 195);
-            int toolsWidth = width >= 580 ? 299 : width >= 391 ? 201 : 106;
+            int toolsWidth = width >= 580 ? 310 : width >= 391 ? 201 : 106;
             DrawTabs(main, mainTabs, left, width - toolsWidth);
             DrawEditorTools(left + width - toolsWidth, toolsWidth);
             DrawEditor(main, mainPath, source, left, width);
@@ -314,8 +319,8 @@ namespace Bogu.Ide.UnityUI
                     }
                     else
                     {
-                        line.Box(offset, 0, w, 35, Ink(0x191e21));
-                        line.Box(offset, 0, w, 2, Gold);
+                        line.Box(offset, 0, w, 35, Ink(0x121314));
+                        line.Box(offset, 0, w, 2, Accent);
                     }
                 }
                 line.Box(offset + w - 1, 0, 1, 35, Line);
@@ -327,9 +332,9 @@ namespace Bogu.Ide.UnityUI
                 var face = tiny || NameOf(d.path).Length > 8 ? Face.Small : active ? Face.Strong : Face.Normal;
                 var label = (d.snapshot ? "#" + session.RunId + " " : "") + NameOf(d.path);
                 tab.Write(Fit(label, w - pad - (active || dirty ? 23 : 3), face), offset + pad, 17,
-                    active ? White : Ink(0xafbfba), face);
+                    active ? White : Ink(0xb9bcbe), face);
                 if (dirty) Dot(tab, offset + w - 16, 17, Gold);
-                else if (active && tabs != main) tab.Center("x", offset + w - 15, 17, Dim);
+                else if (active) Icon(tab, "close", offset + w - 15, 17, Dim);
                 var target = Button(panel, offset, 0, w, 35, () => Activate(tabs, d.path, d.snapshot), d.path);
                 target.Context = () => FileContext(d.path, tabs, d);
                 target.Middle = () => CloseTab(tabs, d);
@@ -380,11 +385,10 @@ namespace Bogu.Ide.UnityUI
         {
             if (Active == null) return;
             if (Active.Markdown) { Active.revealReadme = true; return; }
-            int lines = Mathf.Max(2, (CurrentPanel.H - 3) / 21);
+            int lines = CodePageRows(CurrentPanel, Active);
             if (Active.Row < Active.scroll || Active.Row >= Active.scroll + lines)
                 Active.scroll = Mathf.Max(0, Active.Row - lines / 2);
-            int inset = CurrentPanel.X + CurrentPanel.W == Right ? 48 : 0;
-            int width = Mathf.Max(48, CurrentPanel.W - 85 - inset);
+            int width = Mathf.Max(48, CurrentPanel.W - CodeLeft - 18);
             int x = Active.Pixels(Active.cursor);
             Active.pan = Mathf.Clamp(Active.pan, Mathf.Max(0, x - width), x);
         }
