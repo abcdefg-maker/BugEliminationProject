@@ -20,6 +20,9 @@ namespace Bogu.Ide.Contracts
     {
         // 虚拟路径、英文原文、稳定错误码与函数名。
         public string File = "", Message = "", Code = "", Function = "";
+        // 只在交付当前结果时赋值，不参与编译缓存。
+        public long RunId;
+        public string ProjectVersion = "";
         // 原始位置坐标。
         public int Line, Column;
         // 警告不阻止运行。
@@ -53,6 +56,9 @@ namespace Bogu.Ide.Contracts
     {
         // 签名为无分号的 C 函数声明。
         public string Header = "", Signature = "", Name = "";
+        // 可在文件树公开所属头与只读中英文说明。隐藏时仍允许虚拟包含。
+        public bool ShowHeader = true;
+        public string Description = "", EnglishDescription = "";
         // 是否参与事件断点。
         public bool IsEvent = true;
         // 调用协议。
@@ -71,6 +77,8 @@ namespace Bogu.Ide.Contracts
     {
         // 运行身份，作用域为当前执行服务。
         public long RunId;
+        // 项目模板的业务版本独立于编译环境版本。
+        public string ProjectVersion = "";
         // 虚拟文件和编译清单。
         public Dictionary<string,string> Files = new Dictionary<string,string>(StringComparer.Ordinal);
         public string[] Sources = Array.Empty<string>(), IncludePaths = Array.Empty<string>();

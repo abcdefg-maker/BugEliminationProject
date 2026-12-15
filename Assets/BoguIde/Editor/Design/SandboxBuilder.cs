@@ -55,7 +55,7 @@ namespace Bogu.Ide.Editor
             var view = root.gameObject.AddComponent<IdeView>();
             var host = root.gameObject.AddComponent<IdeHost>();
             host.projectAsset = SandboxDefinition.GetOrCreate();
-            view.figures = terminal;
+            view.figures = LoadLayers("Guide", 4);
             view.window = Rect(root, "Workspace");
             Center(view.window);
             for (int i = 0; i <= 3; i++)
@@ -116,7 +116,8 @@ namespace Bogu.Ide.Editor
             var layers = new Texture2D[length];
             for (int i = 0; i < length; i++)
             {
-                string path = Root + "Art/" + group + i.ToString("00") + ".png";
+                string image = group == "Guide" ? new[] { "工单印章", "归档柜", "文件夹", "盖章机" }[i] : group + i.ToString("00");
+                string path = Root + "Art/" + image + ".png";
                 var importer = (TextureImporter)AssetImporter.GetAtPath(path);
                 importer.textureType = TextureImporterType.Default;
                 importer.textureCompression = TextureImporterCompression.Uncompressed;

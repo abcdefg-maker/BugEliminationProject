@@ -235,7 +235,7 @@ namespace Bogu.Ide.UnityUI
                 case 5: RunItems(); break;
                 case 6:
                     Item(L("切换终端", "Toggle panel") + "  Ctrl+\u0060", ToggleDock);
-                    if (session.HasGraphics) Item(L("终端分屏", "Split terminal"), ToggleSplit);
+                    if (GraphicsEnabled) Item(L("终端分屏", "Split terminal"), ToggleSplit);
                     Item(L("终端全屏", "Maximize terminal"), () => ToggleFull(Full.Terminal));
                     Item(L("控制台", "Console"), () => OpenPage(Page.Console));
                     Item(L("测试用例", "Cases"), () => OpenPage(Page.Cases));

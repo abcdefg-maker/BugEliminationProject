@@ -75,6 +75,36 @@ namespace Bogu.Ide.Tests.Editor
         }
 
         [Test]
+        public void T06_CommentsAndStringsCannotBindAKeyEventBreakpoint()
+        {
+            Session.Editing = true;
+            Set("setup", "// stamp(1);\nchar* example=\"stamp(2)\";\n/*\n stamp(3);\n*/");
+            for (int line = 5; line <= 9; ++line) Session.ToggleBreakpoint(Main, line);
+            Assert.IsEmpty(Session.Breakpoints);
+            Session.ToggleBreakpoint(Main, 12);
+            Assert.IsTrue(Session.HasBreakpoint(Main, 12));
+        }
+
+        [Test]
+        public void T15_SubmissionCompilerCacheIsReleasedOnClose()
+        {
+            var project = Template();
+            var compiler = new CLanguageBackend();
+            using (var gateway = new ArchiveSubmission(project, compiler, Store, true))
+            {
+                OpenSession(project, gateway: gateway);
+                Session.Submit();
+                Until(() => !Session.Submitting);
+                Assert.AreEqual(1, compiler.CompilationCount);
+                Assert.IsTrue(Session.Close());
+                Session.Reopen();
+                Session.Submit();
+                Until(() => !Session.Submitting);
+                Assert.AreEqual(2, compiler.CompilationCount);
+            }
+        }
+
+        [Test]
         public void T15_ReopeningAClosedWindowCannotReuseThePreviousCompilerImage()
         {
             Session.Run();

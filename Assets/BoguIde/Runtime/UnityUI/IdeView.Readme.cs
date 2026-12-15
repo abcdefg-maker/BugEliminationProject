@@ -1,6 +1,6 @@
 /*
  * @Author: your name
- * @Description: 只读说明的白名单排版。链接限本项目，图片、流程图仅引用已配置的预制素材。
+ * @Description: 只读说明的可选文本、折叠、目录及白名单资源。所有坐标映射回原始文档。
  * @Date: 2026-12-15 12:00:00
  */
 
@@ -20,27 +20,52 @@ namespace Bogu.Ide.UnityUI
         private static readonly Regex Inline = new Regex(@"(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|\x60[^\x60]+\x60)",
             RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(60));
 
-        private sealed class Paragraph
+        private enum MarkdownStyle { Text, Heading, Code, InlineCode, Strong, Italic, Link, Table, Flow }
+
+        // 字形的横坐标与源文档偏移分开保存，链接地址和标记不会占用可见列。
+        private sealed class Segment
         {
-            public int line, level, y, h;
-            public string text;
-            public bool code, flow;
-            public Texture2D texture;
+            public int start, x, w;
+            public string value, link;
+            public MarkdownStyle style;
+            public Face Face => style == MarkdownStyle.Code ? Face.Code : style == MarkdownStyle.Heading ? Face.Strong : Face.Small;
         }
 
-        private void DrawReadme(IdePanel p, Tabs tabs, DocumentView d)
+        private sealed class Paragraph
+        {
+            public int line, y, h, level;
+            public Texture2D texture;
+            public bool rule;
+            public readonly List<Segment> parts = new List<Segment>();
+
+            internal void Add(int x, int offset, string value, MarkdownStyle style, string url = null)
+            {
+                var part = new Segment { x = x, start = offset, value = value, style = style, link = url };
+                part.w = IdeTypeface.Width(value, part.Face);
+                parts.Add(part);
+            }
+        }
+
+        private static int Heading(string text)
+        {
+            int n = 0;
+            while (n < text.Length && text[n] == '#') n++;
+            return n < text.Length && text[n] == ' ' ? n : 0;
+        }
+
+        private List<Paragraph> LayoutReadme(DocumentView d, int width, out int height)
         {
             int y = 9, hide = 0;
             bool code = false, flow = false;
             var blocks = new List<Paragraph>();
-            int width = p.W - 45;
             for (int i = 0; i < d.starts.Length; i++)
             {
                 string text = d.LineText(i);
-                int level = code || flow ? 0 : text.TakeWhile(c => c == '#').Count();
+                int start = d.starts[i];
+                int level = code || flow ? 0 : Heading(text);
                 if (hide != 0 && (level == 0 || level > hide)) continue;
                 if (level > 0) hide = d.folded.Contains(i) ? level : 0;
-                if (text.StartsWith("\u0060\u0060\u0060"))
+                if (text.StartsWith("\u0060\u0060\u0060", StringComparison.Ordinal))
                 {
                     if (code || flow) code = flow = false;
                     else if (text.Contains("flow")) flow = true;
@@ -48,22 +73,157 @@ namespace Bogu.Ide.UnityUI
                     continue;
                 }
                 if (text.Length == 0) { y += 5; continue; }
-                Texture2D texture = null;
-                if (text.StartsWith("![") && text.Contains("](") && text.EndsWith(")") && figures != null)
+                var block = new Paragraph { line = i, level = level, y = y, h = level > 0 ? 29 : flow ? 34 : 22 };
+                if (!code && text.StartsWith("![") && text.Contains("](") && text.EndsWith(")") && figures != null)
                 {
                     string id = text.Substring(text.IndexOf("](", StringComparison.Ordinal) + 2).TrimEnd(')');
-                    texture = figures.FirstOrDefault(t => t && t.name == id);
+                    block.texture = figures.FirstOrDefault(t => t && t.name == id);
                 }
-                int h = texture ? Math.Min(180, width * texture.height / Math.Max(1, texture.width)) :
-                    level > 0 ? 29 : flow ? 34 : 22;
-                var lines = code || flow || level > 0 || texture || text.Contains("|") ? new List<string> { text } : Wrap(text, width);
-                foreach (var line in lines)
+                if (block.texture) block.h = Math.Max(1, Math.Min(Math.Min(180, block.texture.height * 2), width * block.texture.height / Math.Max(1, block.texture.width)));
+                else if (level > 0)
                 {
-                    blocks.Add(new Paragraph { line = i, level = level, y = y, h = h, text = line, code = code, flow = flow, texture = texture });
-                    y += h;
+                    string name = text.Substring(level + 1);
+                    block.Add(26, start + level + 1, Fit(name, width, Face.Strong), MarkdownStyle.Heading);
+                }
+                else if (code)
+                {
+                    int offset = 0;
+                    foreach (var chunk in Wrap(text, width * 4 / 5))
+                    {
+                        if (block.parts.Count > 0)
+                        {
+                            blocks.Add(block);
+                            y += block.h;
+                            block = new Paragraph { line = i, y = y, h = 22 };
+                        }
+                        block.Add(21, start + offset, chunk, MarkdownStyle.Code);
+                        offset += chunk.Length;
+                    }
+                }
+                else if (flow)
+                {
+                    int x = 22, offset = 0;
+                    foreach (var step in text.Split(new[] { "->" }, StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        string s = Fit(step.Trim(), width - 12, Face.Small);
+                        int w = IdeTypeface.Width(s, Face.Small) + 14;
+                        if (x > 22 && x + w > width + 22)
+                        {
+                            blocks.Add(block);
+                            y += block.h;
+                            block = new Paragraph { line = i, y = y, h = 34 };
+                            x = 22;
+                        }
+                        block.Add(x + 7, start + offset + step.Length - step.TrimStart().Length, s, MarkdownStyle.Flow);
+                        offset += step.Length + 2;
+                        x += w + 24;
+                    }
+                }
+                else if (text.StartsWith("---") || text.StartsWith("***")) block.rule = true;
+                else if (text.Contains("|"))
+                {
+                    var cells = text.Trim('|').Split('|');
+                    int w = width / cells.Length, offset = text.StartsWith("|") ? 1 : 0;
+                    for (int c = 0; c < cells.Length && w > 0; c++)
+                    {
+                        if (cells[c].Contains("---")) { block.rule = true; break; }
+                        string value = Fit(cells[c].Trim(), w - 8, Face.Small);
+                        block.Add(26 + c * w, start + offset + cells[c].Length - cells[c].TrimStart().Length, value, MarkdownStyle.Table);
+                        offset += cells[c].Length + 1;
+                    }
+                }
+                else
+                {
+                    int x = 23, offset = 0;
+                    string[] pieces;
+                    try { pieces = Inline.Split(text); }
+                    catch (RegexMatchTimeoutException) { pieces = new[] { text }; }
+                    foreach (string piece in pieces)
+                    {
+                        if (piece.Length == 0) continue;
+                        bool link = piece.StartsWith("[") && piece.Contains("](") && piece.EndsWith(")");
+                        bool inline = piece.StartsWith("\u0060") && piece.EndsWith("\u0060") && piece.Length > 1;
+                        bool bold = piece.StartsWith("**") && piece.EndsWith("**") && piece.Length > 3;
+                        bool italic = !bold && piece.StartsWith("*") && piece.EndsWith("*") && piece.Length > 1;
+                        int skip = bold ? 2 : italic || inline || link ? 1 : 0;
+                        string s = link ? piece.Substring(1, piece.IndexOf(']') - 1) : piece.Substring(skip, piece.Length - skip * 2);
+                        string url = link ? piece.Substring(piece.IndexOf("](", StringComparison.Ordinal) + 2).TrimEnd(')') : null;
+                        MarkdownStyle style = link ? MarkdownStyle.Link : inline ? MarkdownStyle.InlineCode :
+                            bold ? MarkdownStyle.Strong : italic ? MarkdownStyle.Italic : MarkdownStyle.Text;
+                        int from = 0, pen = x;
+                        for (int j = 0; j < s.Length; j++)
+                        {
+                            int next = IdeTypeface.Advance(s[j], Face.Small);
+                            if (pen + next > width + 23)
+                            {
+                                if (j > from) block.Add(x, start + offset + skip + from, s.Substring(from, j - from), style, url);
+                                blocks.Add(block);
+                                y += block.h;
+                                block = new Paragraph { line = i, y = y, h = 22 };
+                                x = pen = 23;
+                                from = j;
+                            }
+                            pen += next;
+                        }
+                        if (s.Length > from) block.Add(x, start + offset + skip + from, s.Substring(from), style, url);
+                        x = pen;
+                        offset += piece.Length;
+                    }
+                }
+                blocks.Add(block);
+                y += block.h;
+            }
+            height = y + 12;
+            return blocks;
+        }
+
+        private static int ReadmePosition(IdePanel panel, DocumentView d, List<Paragraph> blocks, Vector2 mouse)
+        {
+            int x = (int)mouse.x - panel.X, y = (int)mouse.y - panel.Y + d.scroll;
+            foreach (var block in blocks)
+            {
+                if (block.y + block.h <= y) continue;
+                foreach (var part in block.parts)
+                {
+                    if (part.x + part.w < x) continue;
+                    int pen = part.x;
+                    for (int i = 0; i < part.value.Length; i++)
+                    {
+                        int step = IdeTypeface.Advance(part.value[i], part.Face);
+                        if (pen + step / 2 >= x) return Mathf.Min(d.text.Length, part.start + i);
+                        pen += step;
+                    }
+                    return Mathf.Min(d.text.Length, part.start + part.value.Length);
+                }
+                var last = block.parts.LastOrDefault();
+                return last == null ? d.starts[block.line] : Mathf.Min(d.text.Length, last.start + last.value.Length);
+            }
+            return d.text.Length;
+        }
+
+        private void DrawReadme(IdePanel p, Tabs tabs, DocumentView d)
+        {
+            int width = p.W - 45;
+            if (d.revealReadme)
+            {
+                // 只展开目标所在的祖先标题。
+                int boundary = int.MaxValue;
+                for (int n = d.Row; n >= 0; n--)
+                {
+                    int level = Heading(d.LineText(n));
+                    if (level > 0 && level < boundary) { d.folded.Remove(n); boundary = level; }
                 }
             }
-            int max = Math.Max(0, y + 12 - p.H);
+            var blocks = LayoutReadme(d, width, out int height);
+            if (d.revealReadme)
+            {
+                d.revealReadme = false;
+                var selected = blocks.FirstOrDefault(b => b.line == d.Row && b.parts.Any(t => t.start + t.value.Length >= d.cursor))
+                    ?? blocks.FirstOrDefault(b => b.line == d.Row);
+                if (selected != null && (selected.y < d.scroll || selected.y + selected.h > d.scroll + p.H))
+                    d.scroll = selected.y - p.H / 3;
+            }
+            int max = Math.Max(0, height - p.H);
             d.scroll = Mathf.Clamp(d.scroll, 0, max);
             var target = Button(p, 0, 0, p.W, p.H, () =>
             {
@@ -71,89 +231,96 @@ namespace Bogu.Ide.UnityUI
                 focus = Focus.Source;
                 if (clicks >= 2 && !session.Editing) ToggleFull(Full.Source);
             });
+            target.Down = () =>
+            {
+                current = tabs;
+                focus = Focus.Source;
+                d.cursor = ReadmePosition(p, d, blocks, mouse);
+                if (!Shift) d.anchor = d.cursor;
+            };
+            target.Drag = pos =>
+            {
+                d.cursor = ReadmePosition(p, d, blocks, pos);
+                if (pos.y < p.Y) d.scroll -= 22;
+                else if (pos.y > p.Y + p.H) d.scroll += 22;
+            };
             target.Scroll = n => d.scroll += n * 45;
             foreach (var block in blocks)
             {
                 int topY = block.y - d.scroll;
                 if (topY + block.h <= 0 || topY > p.H) continue;
                 var row = p.Row(topY, block.h);
-                string text = block.text;
                 if (block.texture && row.figure)
                 {
                     var figure = row.figure;
                     figure.gameObject.SetActive(true);
                     figure.texture = block.texture;
                     IdePanel.Place(figure.rectTransform, 22, 0, block.h * block.texture.width / (float)block.texture.height, block.h);
+                    continue;
                 }
-                else if (block.level > 0)
+                if (block.rule) { row.Box(22, 11, width, 1, Faint); continue; }
+                if (block.level > 0)
                 {
                     Arrow(row, 10, 11, !d.folded.Contains(block.line), Cyan);
-                    row.Write(text.TrimStart('#', ' '), 26, 14, block.level == 1 ? Cream : Cyan, Face.Strong);
                     row.Box(22, 27, width, 1, Faint);
-                    Button(p, 0, topY, p.W, block.h, () => { if (!d.folded.Remove(block.line)) d.folded.Add(block.line); });
+                    Button(p, 0, topY, 24, block.h, () => { if (!d.folded.Remove(block.line)) d.folded.Add(block.line); },
+                        L("展开 / 折叠", "Toggle section"));
                 }
-                else if (block.code)
+                foreach (var part in block.parts)
                 {
-                    row.Box(16, 0, width + 8, 22, Panel);
-                    Highlight(row, text, 21, 11, p.W - 12);
-                }
-                else if (block.flow)
-                {
-                    int x = 16;
-                    foreach (var step in text.Split(new[] { "->" }, StringSplitOptions.RemoveEmptyEntries))
+                    int x = part.x, center = block.h / 2;
+                    if (part.style == MarkdownStyle.Code) row.Box(16, 0, width + 8, 22, Panel);
+                    if (part.style == MarkdownStyle.InlineCode) row.Box(x, 1, part.w, 20, Panel);
+                    if (part.style == MarkdownStyle.Table) row.Box(x - 5, 0, 1, 22, Faint);
+                    if (part.style == MarkdownStyle.Flow)
                     {
-                        int w = IdeTypeface.Width(step.Trim(), Face.Small) + 14;
-                        if (x > 16) row.Write("->", x - 20, 16, Dim, Face.Small);
-                        row.Box(x, 4, w, 24, Shade);
-                        row.Write(step.Trim(), x + 7, 16, White, Face.Small);
-                        x += w + 24;
+                        if (x > 29) row.Write("->", x - 27, center, Dim, Face.Small);
+                        row.Box(x - 7, 4, part.w + 14, 24, Shade);
                     }
-                }
-                else if (text.StartsWith("---") || text.StartsWith("***")) row.Box(22, 11, width, 1, Faint);
-                else if (text.Contains("|"))
-                {
-                    var cells = text.Trim('|').Split('|');
-                    int w = width / cells.Length;
-                    for (int i = 0; i < cells.Length; i++)
+                    if (d.Count > 0 && d.Start < part.start + part.value.Length && d.End > part.start)
                     {
-                        row.Box(21 + i * w, 0, 1, 22, Faint);
-                        if (cells[i].Contains("---")) row.Box(21 + i * w, 10, w, 1, Faint);
-                        else row.Write(Fit(cells[i].Trim(), w - 8, Face.Small), 26 + i * w, 11, Text, Face.Small);
+                        int l = Math.Max(0, d.Start - part.start), r = Math.Min(part.value.Length, d.End - part.start);
+                        int a = IdeTypeface.Width(part.value.Substring(0, l), part.Face);
+                        int b = IdeTypeface.Width(part.value.Substring(l, r - l), part.Face);
+                        row.Box(x + a, center - 10, b, 20, Ink(0x365477));
                     }
-                }
-                else
-                {
-                    int x = 23;
-                    string[] pieces;
-                    try { pieces = Inline.Split(text); }
-                    catch (RegexMatchTimeoutException) { pieces = new[] { text }; }
-                    foreach (string piece in pieces)
+                    if (part.style == MarkdownStyle.Code) Highlight(row, part.value, x, center, p.W - 12);
+                    else
                     {
-                        bool link = piece.StartsWith("[") && piece.Contains("](") && piece.EndsWith(")");
-                        bool inlineCode = piece.StartsWith("\u0060");
-                        bool bold = piece.StartsWith("**"), italic = !bold && piece.StartsWith("*");
-                        var s = link ? piece.Substring(1, piece.IndexOf(']') - 1) :
-                            bold || italic || inlineCode ? piece.Trim('*', '\u0060') : piece;
-                        int x0 = x;
-                        if (inlineCode) row.Box(x, 1, IdeTypeface.Width(s, Face.Small), 20, Panel);
-                        x = row.Write(s, x, 11, link ? Cyan : inlineCode ? Gold : Text, Face.Small, bold, italic);
-                        if (!link) continue;
-                        string url = piece.Substring(piece.IndexOf("](", StringComparison.Ordinal) + 2).TrimEnd(')');
-                        row.Box(x0, 20, x - x0, 1, Cyan);
-                        Button(p, x0, topY, x - x0, 21, () =>
-                        {
-                            if (session.Files.Contains(url)) Activate(main, url);
-                            else if (url.StartsWith("#"))
-                            {
-                                var section = blocks.FirstOrDefault(t => t.level > 0 && t.text.TrimStart('#', ' ') == url.Substring(1));
-                                if (section != null) d.scroll = section.y;
-                            }
-                            else Jump(session.Definition(url));
-                        }, url);
+                        var ink = part.style == MarkdownStyle.Link ? Cyan : part.style == MarkdownStyle.InlineCode ? Gold :
+                            block.level == 1 ? Cream : block.level > 1 ? Cyan : Text;
+                        row.Write(part.value, x, center, ink, part.Face, part.style == MarkdownStyle.Strong, part.style == MarkdownStyle.Italic);
+                    }
+                    if (part.link != null)
+                    {
+                        row.Box(x, 20, part.w, 1, Cyan);
+                        var link = Button(p, x, topY, part.w, 21, () => FollowLink(d, part.link), part.link);
+                        link.Down = target.Down;
+                        link.Drag = target.Drag;
                     }
                 }
             }
             ScrollThumb(p, max, d.scroll, n => d.scroll = n);
+        }
+
+        private void FollowLink(DocumentView d, string url)
+        {
+            if (session.Files.Contains(url)) Activate(main, url);
+            else if (url.StartsWith("#"))
+            {
+                for (int i = 0; i < d.starts.Length; i++)
+                {
+                    string text = d.LineText(i);
+                    int n = Heading(text);
+                    if (n == 0) continue;
+                    string slug = text.Substring(n + 1).Trim().Replace(' ', '-');
+                    if (!string.Equals(slug, url.Substring(1).Replace(' ', '-'), StringComparison.OrdinalIgnoreCase)) continue;
+                    d.cursor = d.anchor = d.starts[i];
+                    d.revealReadme = true;
+                    return;
+                }
+            }
+            else Jump(session.Definition(url));
         }
     }
 }

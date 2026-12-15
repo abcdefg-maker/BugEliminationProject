@@ -24,7 +24,9 @@ namespace Bogu.Ide.Core
         public bool Submitting => submission!=null;
         public bool CanSubmit => gateway!=null;
         public bool CanRestorePassed => passedDraft!=null && !Submitting;
-        public string SubmissionText {get;private set;}="";
+        // 回执与预设说明分离，切换语言后即时重绘。
+        private Func<string> describeSubmission;
+        public string SubmissionText=>describeSubmission?.Invoke()??"";
         public bool SubmissionTimedOut => Submitting && submissionAge>=project.MaxWaitSeconds;
 
         // 固定版本，完成补存后才请求判定，不注入当前自定义输入。
@@ -54,7 +56,7 @@ namespace Bogu.Ide.Core
         private void DispatchSubmission()
         {
             submissionAge=0;
-            SubmissionText=L("正在判定","Validating")+" · v"+submittedVersion;
+            describeSubmission=()=>L("正在判定","Validating")+" · v"+submittedVersion;
             Revision++;
             var box=mailbox;
             var id=submission.Id;
@@ -71,7 +73,7 @@ namespace Bogu.Ide.Core
         private void SubmissionFault()
         {
             submissionAge=project.MaxWaitSeconds;
-            SubmissionText=L("判定服务异常，可重试","Validation unavailable. Retry.");
+            describeSubmission=()=>L("判定服务异常，可重试","Validation unavailable. Retry.");
             Revision++;
         }
 
@@ -84,7 +86,7 @@ namespace Bogu.Ide.Core
             {
                 if(!SubmissionTimedOut && (submissionAge+=seconds)>=project.MaxWaitSeconds)
                 {
-                    SubmissionText=L("判定超时，请用同一版本重试","Validation timed out. Retry the same request.");
+                    describeSubmission=()=>L("判定超时，请用同一版本重试","Validation timed out. Retry the same request.");
                     Revision++;
                 }
                 return;
@@ -95,12 +97,18 @@ namespace Bogu.Ide.Core
             {
                 Diagnostics.Clear();
                 Diagnostics.AddRange(report.CompileErrors);
+                ArchiveDiagnostics();
+                Append("\n"+L("提交","Submission")+" · v"+submittedVersion+"\n");
+                recentErrors.AddRange(report.CompileErrors.Take(64));
             }
             if(report.Passed)passedDraft=current?null:submittedDraft;
-            SubmissionText="v"+submittedVersion+" · "+(report.Passed?L("已通过","Passed"):
+            var acceptedSource=submission.Files;
+            bool language=submittedEnglish;
+            describeSubmission=()=>"v"+submittedVersion+" · "+(report.Passed?L("已通过","Passed"):
                 report.Category=="Unavailable"?L("验证不可用","Unavailable"):L("未通过","Not passed"))+
-                "\n"+(string.IsNullOrEmpty(report.Message)?Explain(report.Category):report.Message);
-            if(!current)SubmissionText+="\n"+L("结果属于提交时的版本，当前草稿已修改。","The draft differs from the submitted version.");
+                "\n"+(string.IsNullOrEmpty(report.Message)?Explain(report.Category):report.Message)+
+                (acceptedSource.All(f=>docs[f.Key].Text(language)==f.Value)?"":"\n"+
+                    L("结果属于提交时的版本，当前草稿已修改。","The draft differs from the submitted version."));
             submission=null;
             mailbox=null;
             submittedDraft=null;
@@ -132,7 +140,7 @@ namespace Bogu.Ide.Core
             submission=null;
             submittedDraft=passedDraft=null;
             mailbox=null;
-            SubmissionText="";
+            describeSubmission=null;
         }
     }
 }

@@ -296,6 +296,8 @@ MonoBehaviour:
   startEditing: 0
   requireRunBeforeEdit: 0
   enableBreakpoints: 1
+  enableGraphics: 1
+  showDeadlockAlert: 1
   terminalFit: 0
   events:
   - stamp

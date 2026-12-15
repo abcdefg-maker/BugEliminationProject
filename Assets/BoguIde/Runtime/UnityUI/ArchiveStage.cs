@@ -27,6 +27,8 @@ namespace Bogu.Ide.UnityUI
             => new Rect(x / 960f, 1f - (y + height) / 540f, width / 960f, height / 540f);
 
         // 每页最多五张档案。额外档案复用原纸张，替换序号，不改变判定结果。
+        public override string PageLabel(bool english) => english ? "Archive" : "图形终端";
+        public override string CountLabel(bool english) => english ? "Marks" : "已盖章";
         public override int PageCount(int count) => Mathf.Max(1, (count - 1) / 5 + 1);
         public override int EventPage(int index) => Mathf.Max(0, index / 5);
 
@@ -78,7 +80,7 @@ namespace Bogu.Ide.UnityUI
                 mark.gameObject.SetActive(hits[i] > 0);
                 int dx = i == 2 ? 19 : i == 3 ? 17 : 18;
                 int dy = i == 2 ? 30 : i == 3 ? 32 : 31;
-                int source = Mathf.Clamp(i, 1, 3);
+                int source = i == 4 ? 1 : Mathf.Clamp(i, 1, 3);
                 mark.texture = layers[10 + source];
                 mark.uvRect = UV(384 + source * 95 + dx, 393 + dy, 31, 31);
                 IdePanel.Place(mark.rectTransform, dx, dy, 31, 31);

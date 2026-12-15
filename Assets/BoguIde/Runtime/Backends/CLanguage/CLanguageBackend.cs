@@ -34,7 +34,7 @@ namespace Bogu.Ide.CLanguage
                 {
                     CompilationCount++;
                     var image = VirtualCompiler.Build(request, result);
-                    if (image == null) return new CLanguageMachine(result);
+                    if (image == null) return new CLanguageMachine(result, request.ProjectVersion);
                     cacheKey = key;
                     cached = image;
                 }
@@ -58,7 +58,7 @@ namespace Bogu.Ide.CLanguage
                     Message = "Compiler failed: " + exception.Message
                 });
             }
-            return new CLanguageMachine(result);
+            return new CLanguageMachine(result, request.ProjectVersion);
         }
 
         // 只缓存源码、编译选项与声明，不捕获绑定到某次运行的委托或输入。
@@ -96,6 +96,10 @@ namespace Bogu.Ide.CLanguage
             append(null);
             foreach (var spec in request.Functions)
             {
+                if (spec == null || spec.Lengths == null || spec.Writable == null ||
+                    (spec.Mode == CallMode.Sync && spec.Invoke == null) ||
+                    !Enum.IsDefined(typeof(CallMode), spec.Mode))
+                    throw new BackendFault("REGISTRATION", "Invalid or incomplete external binding.", ErrorSource.Configuration);
                 append(spec.Header);
                 append(spec.Name);
                 append(spec.Signature);

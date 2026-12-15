@@ -54,7 +54,7 @@ namespace Bogu.Ide.Entry
             var backend=CreateRunner();
             try
             {
-                Session=new IdeSession(project,backend,drafts,submissions){English=english,EventInterval=eventInterval};
+                Session=new IdeSession(project,backend,drafts,submissions,offerRecovery:true){English=english,EventInterval=eventInterval};
                 Session.AutoSaved+=NotifySave;
                 Session.Closed+=NotifyClose;
                 view.Bind(Session);

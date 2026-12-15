@@ -42,6 +42,32 @@ namespace Bogu.Ide.Core
         public string ConsoleText => console.ToString()+string.Concat(recentErrors.Select(d=>FormatDiagnostic(d)));
         private string FormatDiagnostic(Diagnostic d)=>d.File+":"+d.Line+"  "+d.Code+"  "+DiagnosticText(d)+"\n";
 
+        // 只给当前结构化诊断分配跳转区，历史文本与 C 程序打印的同名字符串没有跳转能力。
+        public Diagnostic ConsoleDiagnosticAt(int utf16Offset)
+        {
+            int offset=utf16Offset-console.Length;
+            if(offset<0)return null;
+            foreach(var d in recentErrors)
+            {
+                int count=FormatDiagnostic(d).Length;
+                if(offset<count)
+                {
+                    if(!Diagnostics.Contains(d) || string.IsNullOrEmpty(d.File) ||
+                        !docs.ContainsKey(d.File) || d.Line<1 || d.Line>Text(d.File).Count(c=>c=='\n')+1)return null;
+                    return d;
+                }
+                offset-=count;
+            }
+            return null;
+        }
+
+        // 展示区保留历史原文，释放其结构化跳转目标。
+        private void ArchiveDiagnostics()
+        {
+            foreach(var old in recentErrors)Append(FormatDiagnostic(old));
+            recentErrors.Clear();
+        }
+
         // 使用来源和错误码解释诊断，保留库提供的英文细节。
         public string DiagnosticText(Diagnostic d)
         {
@@ -49,6 +75,7 @@ namespace Bogu.Ide.Core
             string message;
             switch(d.Code)
             {
+                case "DEADLOCK":message="外部模块确认发生死锁，已停止。等待关系如下。";break;
                 case "DIV_ZERO":message="除数不能为零。";break;
                 case "STACK":message="调用栈已满，请检查递归终止条件。";break;
                 case "INSTRUCTIONS":message="执行步数达到上限，请检查循环条件。";break;
@@ -72,6 +99,9 @@ namespace Bogu.Ide.Core
             IsPaused?L("已暂停","Paused"):IsWaiting?L("等待中","Waiting"):
             IsRunning?L("运行中","Running"):state=="ok"?L("运行结束","Finished"):
             state=="fail"?L("运行失败","Failed"):state=="stop"?L("已停止","Stopped"):L("就绪","Ready");
+        // 当前观测值的 C 类型，按相同的监视名单过滤。
+        private readonly Dictionary<string,string> variableTypes=new Dictionary<string,string>();
+        public IReadOnlyDictionary<string,string> VariableTypes=>variableTypes;
         public bool IsRunning => machine!=null;
         public bool IsPaused => IsRunning && (manual || IsMinimized || machine.State==RunState.Breakpoint);
         public bool IsWaiting => machine?.State==RunState.Waiting;
@@ -185,6 +215,9 @@ namespace Bogu.Ide.Core
             lastEvent=ev.Sequence;
             PreviousVariables=Variables;
             Variables=new Dictionary<string,string>();
+            variableTypes.Clear();
+            foreach(var type in ev.Types)
+                if(project.Watches.Length==0 || project.Watches.Contains(type.Key))variableTypes[type.Key]=type.Value;
             foreach(var pair in ev.Variables)
                 if(project.Watches.Length==0 || project.Watches.Contains(pair.Key))Variables[pair.Key]=pair.Value;
             for(int i=0;i<ev.Arguments.Length;i++)Variables[ev.Name+"["+i+"]"]=ev.Arguments[i].ToString();
@@ -206,8 +239,7 @@ namespace Bogu.Ide.Core
             int input=batchSize;
             if(!Persist(null,again?"Rerun":"Run") || IsClosed)return;
             ClearRun();
-            foreach(var old in recentErrors)Append(FormatDiagnostic(old));
-            recentErrors.Clear();
+            ArchiveDiagnostics();
             snapshotEnglish=language;
             snapshot=files;
             SnapshotId=version;
@@ -270,6 +302,37 @@ namespace Bogu.Ide.Core
             return true;
         }
 
+        // 只接受宿主明确确认的当前等待环，不能从等待时长推断死锁。
+        public bool ReportDeadlock(long run,long requestId,string relationship)
+        {
+            if(run!=RunId || !IsWaiting || machine.Pending?.RequestId!=requestId || queued!=null ||
+                string.IsNullOrWhiteSpace(relationship))return false;
+            var ev=machine.Pending;
+            string detail=relationship.Substring(0,Math.Min(relationship.Length,1024));
+            Action conclude=()=>{
+                if(run!=RunId || machine==null || machine.Pending?.RequestId!=requestId)return;
+                var d=new Diagnostic{RunId=run,ProjectVersion=project.Version,Source=ErrorSource.External,
+                    Code="DEADLOCK",File=ev.File,Line=ev.Line,Column=ev.Column,Function=ev.Name,
+                    Message="Deadlock reported by host: "+detail};
+                var old=machine;
+                request=null;
+                state="fail";
+                try
+                {
+                    old.Stop();
+                    LastResult=old.Result;
+                    LastResult.Diagnostics.Add(d);
+                    recentErrors.Add(d);
+                    if(!SnapshotChanged)Diagnostics.Add(d);
+                    Append("\n"+StatusText(state)+"\n");
+                }
+                finally { Release(); }
+            };
+            if(IsPaused)queued=conclude;
+            else conclude();
+            return true;
+        }
+
         // 命中前读值，结束后复制结果并解除回调。
         private void Inspect()
         {
@@ -293,7 +356,7 @@ namespace Bogu.Ide.Core
         private void Fault(Exception e)
         {
             state="fail";
-            var d=new Diagnostic{Source=ErrorSource.Compiler,Code="IDE_ENGINE",Message=e.Message};
+            var d=new Diagnostic{RunId=RunId,ProjectVersion=project.Version,Source=ErrorSource.Compiler,Code="IDE_ENGINE",Message=e.Message};
             if(!SnapshotChanged)Diagnostics.Add(d);
             Append(d.Code+"  "+d.Message+"\n");
             Release();
@@ -347,6 +410,7 @@ namespace Bogu.Ide.Core
             hasOutput=false;
             Variables.Clear();
             PreviousVariables.Clear();
+            variableTypes.Clear();
         }
     }
 }

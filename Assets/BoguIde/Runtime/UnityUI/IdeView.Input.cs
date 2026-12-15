@@ -112,6 +112,7 @@ namespace Bogu.Ide.UnityUI
             int w = quick ? 380 : 355;
             int visible = quick ? Math.Min(results.Count, 12) : 0;
             find.StartPanel(quick ? 390 : Right - w - 15, quick ? 32 : 73, w, 37 + visible * 26);
+            Button(find, 0, 0, find.W, find.H, null);
             var row = find.Row();
             row.Box(5, 5, quick ? w - 37 : 175, 26, Ink(0x151a1c));
             if (selectQuery && query.Length > 0) row.Box(9, 7, 164, 21, Shade);

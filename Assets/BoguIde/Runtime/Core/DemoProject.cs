@@ -18,7 +18,7 @@ namespace Bogu.Ide.Core
             var p = new ProjectSpec {
                 Id="stamp-batch", Version="1", DefaultFile="src/main.c",
                 Sources=new[]{"src/main.c","src/stamp.c"}, IncludePaths=new[]{"include"},
-                Events=new[]{"stamp"}, Watches=new[]{"count","i"}, PublicInputs=new[]{5,1,6},
+                EnableGraphics=true, Events=new[]{"stamp"}, Watches=new[]{"count","i"}, PublicInputs=new[]{5,1,6},
                 InitialInput=5, MinInput=1, MaxInput=99
             };
             p.Documents.Add(new FileSpec("src/main.c",

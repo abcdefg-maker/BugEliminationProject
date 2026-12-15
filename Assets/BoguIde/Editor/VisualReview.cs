@@ -111,7 +111,7 @@ namespace Bogu.Ide.Editor
                     case 7:
                         if(!s.Marks.SequenceEqual(Enumerable.Range(0,5)))throw new InvalidOperationException("Unexpected corrected trace.");
                         Capture("Corrected");
-                        s.Submit();
+                        view.Submit();
                         break;
                     case 8:
                         if(s.Submitting)return;

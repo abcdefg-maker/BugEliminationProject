@@ -69,8 +69,13 @@ namespace Bogu.Ide.CLanguage
                     if (tokens[p].Kind == TokenKind.CONST && parameter < spec.Writable.Length && spec.Writable[parameter])
                         throw new BackendFault("SIGNATURE", "Const parameter cannot be writable: " + spec.Name, ErrorSource.Configuration);
                 }
-                signatures.Add(spec.Name, prototype);
                 declarations.Add(spec.Name, Declaration(tokens, open));
+                var fallback = new List<Token>(tokens);
+                int close = fallback.FindIndex(open + 1, t => t.Kind == ')');
+                if (close < 0) throw new BackendFault("SIGNATURE", "Malformed signature: " + spec.Name, ErrorSource.Configuration);
+                NormalizeArrays(fallback, open + 1, close);
+                signatures.Add(spec.Name, string.Join(" ", fallback.Select(t =>
+                    t.Kind < 256 ? ((char)t.Kind).ToString() : t.Value?.ToString())));
             }
 
             var source = new VirtualSource(request, report);

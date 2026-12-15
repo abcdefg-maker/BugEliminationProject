@@ -7,6 +7,7 @@ using System;
 using System.IO;
 using System.Linq;
 using Bogu.Ide.Core;
+using Bogu.Ide.CLanguage;
 using NUnit.Framework;
 
 namespace Bogu.Ide.Tests.Editor
@@ -58,6 +59,62 @@ namespace Bogu.Ide.Tests.Editor
             Assert.AreEqual(2, saved.Revision);
             CollectionAssert.AreEquivalent(Revision(2, "b").Values, saved.Values);
             Assert.AreEqual(0, store.Load("fixture@v2").Revision);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void A03_RecoveryValidatesTheBackupTemplateBeforeReplacingAnyFile(bool mismatch)
+        {
+            var project = DemoProject.Create();
+            var first = new Draft { Revision = 1 };
+            first.Values["src/main.c|" + (mismatch ? "removed" : "start")] = "0";
+            disk.Commit(project.Key, 0, first);
+            disk.Commit(project.Key, 1, new Draft { Revision = 2 });
+            string path = Directory.GetFiles(folder, "*.draft").Single();
+            var invalid = new byte[] { 4, 2, 8 };
+            File.WriteAllBytes(path, invalid);
+            using (var session = new IdeSession(project, new CLanguageBackend(), disk, offerRecovery: true))
+            {
+                Assert.IsTrue(session.IsClosed && session.LoadFailed && session.CanRecoverDraft);
+                session.RecoverDraft();
+                if (mismatch)
+                {
+                    Assert.IsTrue(session.IsClosed && session.LoadFailed && session.CanRecoverDraft);
+                    CollectionAssert.AreEqual(invalid, File.ReadAllBytes(path));
+                    Assert.IsTrue(File.Exists(path + ".bak"));
+                    Assert.IsEmpty(Directory.GetFiles(folder, "*.damaged.*"));
+                }
+                else
+                {
+                    Assert.IsFalse(session.IsClosed || session.LoadFailed || session.CanRecoverDraft);
+                    Assert.IsFalse(session.HasChanges);
+                    StringAssert.Contains("int i = 0;", session.Text("src/main.c"));
+                    CollectionAssert.AreEqual(invalid, File.ReadAllBytes(Directory.GetFiles(folder, "*.damaged.*").Single()));
+                }
+            }
+        }
+
+        [Test]
+        public void A03_RecoveryCannotRestoreOverANewerValidFile()
+        {
+            var project = DemoProject.Create();
+            disk.Commit(project.Key, 0, new Draft { Revision = 1 });
+            var newer = new Draft { Revision = 2 };
+            newer.Values["src/main.c|start"] = "0";
+            disk.Commit(project.Key, 1, newer);
+            string path = Directory.GetFiles(folder, "*.draft").Single();
+            byte[] valid = File.ReadAllBytes(path);
+            File.WriteAllBytes(path, new byte[] { 1, 2, 3 });
+            using (var session = new IdeSession(project, new CLanguageBackend(), disk, offerRecovery: true))
+            {
+                Assert.IsTrue(session.CanRecoverDraft);
+                File.WriteAllBytes(path, valid);
+                session.RecoverDraft();
+                Assert.IsFalse(session.IsClosed || session.LoadFailed);
+                StringAssert.Contains("int i = 0;", session.Text("src/main.c"));
+                CollectionAssert.AreEqual(valid, File.ReadAllBytes(path));
+                Assert.AreEqual(2, disk.Load(project.Key).Revision);
+            }
         }
 
         [Test]

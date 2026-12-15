@@ -40,6 +40,7 @@ namespace Bogu.Ide.CLanguage
         private readonly Action<bool, string> output;
         private Random random = new Random(1);
         private int position;
+        private readonly StringBuilder stdout = new StringBuilder(), stderr = new StringBuilder();
         private readonly Decoder utf8 = Encoding.UTF8.GetDecoder();
         private readonly byte[] outputByte = new byte[1];
         private readonly char[] decoded = new char[2];
@@ -185,14 +186,20 @@ namespace Bogu.Ide.CLanguage
             vm.Stack[address + bytes.Length] = 0;
         }
 
+        // 订阅者立即收到有序输出，运行报告只在让出控制权时生成字符串副本。
+        internal void Flush()
+        {
+            if (stdout.Length != result.Output.Length) result.Output = stdout.ToString();
+            if (stderr.Length != result.ErrorOutput.Length) result.ErrorOutput = stderr.ToString();
+        }
+
         private int Write(string text, bool error)
         {
-            int left = outputLimit - result.Output.Length - result.ErrorOutput.Length;
+            int left = outputLimit - stdout.Length - stderr.Length;
             string accepted = text.Length <= left ? text : text.Substring(0, left);
             if (accepted.Length > 0)
             {
-                if (error) result.ErrorOutput += accepted;
-                else result.Output += accepted;
+                (error ? stderr : stdout).Append(accepted);
                 try { output?.Invoke(error, accepted); }
                 catch (Exception e) { throw new BackendFault("OUTPUT", "Output callback failed: " + e.Message, ErrorSource.External); }
             }

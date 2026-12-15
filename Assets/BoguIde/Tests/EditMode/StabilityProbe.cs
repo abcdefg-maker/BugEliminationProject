@@ -1,6 +1,6 @@
 /*
  * @Author: your name
- * @Description: 在独立批处理编辑器内持续三十分钟运行真实会话并采集耗时与内存
+ * @Description: 持续运行真实会话，测量批处理编辑器或隔离 Mono 进程的耗时和内存
  * @Date: 2026-12-15 12:02:00
  */
 #if UNITY_EDITOR || BOGU_SOAK
@@ -33,16 +33,28 @@ namespace Bogu.Ide.Tests.Editor
         // 离线测试仅链接已冻结的纯运行时程序集和编译器库，不需要 Unity 进程。
         public static int Main(string[] args)
         {
-            bool smoke = quick = args.Length == 1 && args[0] == "smoke";
+            bool smoke = args.Length == 1 && args[0] == "smoke";
+            bool profile = args.Length == 1 && args[0] == "profile";
+            quick = smoke || profile;
             using (session = new IdeSession(DemoProject.Create(), new CLanguageBackend(), new MemoryDraftStore()))
             {
-                Log($"IDE Mono probe started at {DateTime.Now:O} pid={Process.GetCurrentProcess().Id} smoke={smoke}");
+                Log($"IDE Mono probe started at {DateTime.Now:O} pid={Process.GetCurrentProcess().Id} smoke={smoke} profile={profile}");
                 Elapsed.Restart();
                 while (!done)
                 {
                     Advance();
                     if (smoke && cycles == 22) break;
-                    if (!smoke) System.Threading.Thread.Sleep(100);
+                    // 预热一百轮，之后每五百轮执行一次完整回收，避免统计未回收的短命对象。
+                    if (profile && cycles >= 100 && (cycles - 100) % 500 == 0)
+                    {
+                        GC.Collect();
+                        GC.WaitForPendingFinalizers();
+                        GC.Collect();
+                        long live = GC.GetTotalMemory(true);
+                        Log($"IDE live sample cycles={cycles} reopens={reopens} managedBytes={live} residentBytes={Bytes()}");
+                        if (cycles == 5100) break;
+                    }
+                    if (!quick) System.Threading.Thread.Sleep(100);
                 }
                 Log($"IDE Mono probe completed at {DateTime.Now:O} cycles={cycles} reopens={reopens}");
             }

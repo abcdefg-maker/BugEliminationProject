@@ -94,6 +94,7 @@ namespace Bogu.Ide.Core
         public List<FileSpec> Documents = new List<FileSpec>();
         // 编辑、调试和输入策略。
         public bool StartEditing, RequireRunBeforeEdit, EnableBreakpoints = true, AllowCustom = true;
+        public bool ShowDeadlockAlert = true, EnableGraphics;
         public int[] PublicInputs = {5};
         public int InitialInput = 5, MinInput = 1, MaxInput = 99;
         public TerminalFit Fit = TerminalFit.Extend;
@@ -120,9 +121,43 @@ namespace Bogu.Ide.Core
             copy.Extensions = Extensions.ToList();
             copy.Documents = Documents.Select(d=> new FileSpec(d.Path,d.Parts.Select(p=>
                 new Piece(p.Text,p.Id,p.Kind,p.Options,p.English)).ToArray()){Id=d.Id}).ToList();
+            copy.AddHeaders();
             copy.Validate();
             return copy;
         }
+
+        // 扩展只在此处声明接口，不执行 Invoke。手工头保留原有的类型、常量及声明。
+        private void AddHeaders()
+        {
+            var preview=new RunContext{Input=InitialInput};
+            foreach(var extension in Extensions)
+            foreach(var fn in extension.Bind(preview))
+            {
+                if(fn==null || !fn.ShowHeader || string.IsNullOrWhiteSpace(fn.Header))continue;
+                string header=fn.Header;
+                // 与编译时的包含目录优先级一致，避免短头名遮蔽同一手工头。
+                var file=IncludePaths.Select(dir=>dir+"/"+header).Append(header)
+                    .Select(path=>Documents.Find(f=>f.Path==path)).FirstOrDefault(f=>f!=null);
+                if(file!=null && file.Parts.Any(p=>p.Kind!=EditKind.ReadOnly))
+                    throw new ArgumentException("Extension header must be read-only: "+header);
+                string signature=fn.Signature.Trim().TrimEnd(';').TrimEnd()+";";
+                string prior=file==null?"":string.Concat(file.Parts.Select(p=>p.Text));
+                string stripped=string.Concat(prior.Where(c=>!char.IsWhiteSpace(c)));
+                if(stripped.Contains(string.Concat(signature.Where(c=>!char.IsWhiteSpace(c)))))continue;
+                string prefix=prior.Length>0 && !prior.EndsWith("\n")?"\n":"";
+                string notes=Note(fn.Description);
+                string english=Note(fn.EnglishDescription);
+                if(notes=="" && english!="")notes=english;
+                if(english=="" && notes!="")english="// "+fn.Name+"\n";
+                var piece=new Piece(prefix+notes+signature+"\n",english:prefix+english+signature+"\n");
+                if(file==null)Documents.Add(new FileSpec(header,piece));
+                else Documents[Documents.IndexOf(file)]=new FileSpec(file.Path,file.Parts.Append(piece).ToArray()){Id=file.Id};
+            }
+        }
+
+        // 说明只能形成一行注释，不能向宏行或下一个声明追加内容。
+        private static string Note(string value)=>string.IsNullOrWhiteSpace(value)?"":"// "+
+            Piece.Normalize(value).Replace('\n',' ').Replace('\\','/')+"\n";
 
         // 配置问题在打开时显式拒绝，完全不访问宿主文件系统。
         internal void Validate()
@@ -173,7 +208,7 @@ namespace Bogu.Ide.Core
         {
             var request = new RunRequest {
                 Files = new Dictionary<string,string>(files), Sources = Sources.ToArray(), IncludePaths = IncludePaths.ToArray(),
-                EnvironmentVersion = Key, Entry = Entry, RunId = runId,
+                ProjectVersion = Version, EnvironmentVersion = Key, Entry = Entry, RunId = runId,
                 Input = context.Input.ToString(System.Globalization.CultureInfo.InvariantCulture) + "\n",
                 MaxOutput = MaxOutput, MaxInstructions = MaxInstructions, MaxHeap = MaxHeap, MaxStack = MaxStack, MaxWaitSeconds = MaxWaitSeconds
             };

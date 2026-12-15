@@ -18,7 +18,9 @@ namespace Bogu.Ide.UnityUI
         {
             internal string path, text;
             internal bool snapshot;
-            internal int cursor, anchor, scroll, pan;
+            internal int cursor, anchor, scroll, pan, maxWidth;
+            internal bool revealReadme;
+            private bool english;
             internal int[] starts = { 0 };
             internal int Start => Mathf.Min(cursor, anchor);
             internal int End => Mathf.Max(cursor, anchor);
@@ -28,15 +30,43 @@ namespace Bogu.Ide.UnityUI
             internal readonly HashSet<int> folded = new HashSet<int>();
             internal bool Markdown => path.EndsWith(".md", StringComparison.OrdinalIgnoreCase);
 
-            internal void Load(string value)
+            internal void Load(string value, bool language)
             {
-                if (text == value) return;
+                if (text == value) { english = language; return; }
+                string old = text;
+                int caretRow = Row, caretCol = Column;
+                int markRow = LineAt(anchor), markCol = anchor - starts[markRow];
                 text = value ?? "";
                 var list = new List<int> { 0 };
-                for (int i = 0; i < text.Length; i++) if (text[i] == '\n') list.Add(i + 1);
+                maxWidth = 0;
+                int width = 0;
+                for (int i = 0; i < text.Length; i++)
+                {
+                    if (text[i] == '\n') { list.Add(i + 1); width = 0; }
+                    else
+                    {
+                        width += IdeTypeface.Advance(text[i], Face.Code);
+                        maxWidth = Mathf.Max(maxWidth, width);
+                    }
+                }
                 starts = list.ToArray();
-                cursor = Mathf.Clamp(cursor, 0, text.Length);
-                anchor = Mathf.Clamp(anchor, 0, text.Length);
+                if (old != null)
+                {
+                    // 优先对齐未变化的前后缀，包括预设注释之后的可编辑片段。
+                    int prefix = 0, suffix = 0, common = Math.Min(old.Length, text.Length);
+                    while (prefix < common && old[prefix] == text[prefix]) prefix++;
+                    while (suffix < common - prefix && old[old.Length - suffix - 1] == text[text.Length - suffix - 1]) suffix++;
+                    cursor = Remap(cursor, old.Length, prefix, suffix, language != english, caretRow, caretCol);
+                    anchor = Remap(anchor, old.Length, prefix, suffix, language != english, markRow, markCol);
+                }
+                english = language;
+            }
+
+            private int Remap(int offset, int oldLength, int prefix, int suffix, bool translated, int row, int col)
+            {
+                if (offset <= prefix) return offset;
+                if (offset >= oldLength - suffix) return text.Length - (oldLength - offset);
+                return translated ? At(row, col) : Math.Min(offset, text.Length - suffix);
             }
 
             internal int LineAt(int offset)
@@ -152,7 +182,7 @@ namespace Bogu.Ide.UnityUI
 
         private void Load(DocumentView d)
         {
-            if (d != null) d.Load(d.snapshot ? session.SnapshotText(d.path) : session.Text(d.path));
+            if (d != null) d.Load(d.snapshot ? session.SnapshotText(d.path) : session.Text(d.path), session.English);
         }
 
         private void Activate(Tabs tabs, string path, bool snapshot = false, bool remember = true)
@@ -343,6 +373,7 @@ namespace Bogu.Ide.UnityUI
         private void Reveal()
         {
             if (Active == null) return;
+            if (Active.Markdown) { Active.revealReadme = true; return; }
             int lines = Mathf.Max(2, (CurrentPanel.H - 3) / 21);
             if (Active.Row < Active.scroll || Active.Row >= Active.scroll + lines)
                 Active.scroll = Mathf.Max(0, Active.Row - lines / 2);
@@ -406,7 +437,7 @@ namespace Bogu.Ide.UnityUI
         {
             if (focus == Focus.Console) { CopyConsole(); return; }
             if (Active == null || Active.Count == 0) return;
-            GUIUtility.systemCopyBuffer = Active.text.Substring(Active.Start, Active.Count);
+            GUIUtility.systemCopyBuffer = SelectedText;
             if (cut) Apply("");
         }
     }

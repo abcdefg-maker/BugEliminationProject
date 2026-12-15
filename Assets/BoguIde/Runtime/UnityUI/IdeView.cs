@@ -17,6 +17,11 @@ namespace Bogu.Ide.UnityUI
     public sealed partial class IdeView : MonoBehaviour, IPointerDownHandler, IPointerClickHandler,
         IBeginDragHandler, IDragHandler, IEndDragHandler, IScrollHandler, IPointerMoveHandler, IPointerExitHandler
     {
+        [Header("初始布局 · 960 × 540")]
+        [Range(186, 351)] public int sidebarEdge = 232;
+        [Range(195, 396)] public int terminalTop = 353;
+        [Range(0.35f, 0.7f)] public float primaryFraction = 0.5523f;
+        [Range(0.35f, 0.7f)] public float graphicFraction = 0.53f;
         [Header("窗口")]
         public RectTransform window, desktop;
         public IdePanel top, status, activity, dividers, launcher;
@@ -41,8 +46,22 @@ namespace Bogu.Ide.UnityUI
         public string FullScreen => full.ToString();
         public int SelectionStart => current?.Active?.Start ?? 0;
         public int SelectionLength => current?.Active?.Count ?? 0;
+        public string SelectedText
+        {
+            get
+            {
+                if (focus == Focus.Console)
+                {
+                    int a = Mathf.Clamp(Math.Min(consoleAnchor, consoleEnd), 0, consoleText.Length);
+                    int b = Mathf.Clamp(Math.Max(consoleAnchor, consoleEnd), a, consoleText.Length);
+                    return consoleText.Substring(a, b - a);
+                }
+                return current?.Active == null ? "" : Active.text.Substring(Active.Start, Active.Count);
+            }
+        }
 
         private IdeSession session;
+        private bool GraphicsEnabled => session.HasGraphics && stage;
         private enum Focus { Source, Tree, Console, Find, Quick, Input }
         private enum Side { Files, Search, Debug }
         private enum Page { Graphics, Console, Cases, Submission }
@@ -54,7 +73,7 @@ namespace Bogu.Ide.UnityUI
         private bool showSide, showDock, split, compact;
         private int edge, dockY, divider, splitX;
         private int left, paneWidth, bottom;
-        private bool hadClosed;
+        private bool hadClosed, recoverConfirm;
         private string L(string zh, string en) => session.English ? en : zh;
         private const int Top = 36, Right = 949, Bottom = 515;
         private static Color32 Ink(int rgb) => new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);
@@ -80,7 +99,8 @@ namespace Bogu.Ide.UnityUI
         public void Bind(IdeSession value)
         {
             session = value ?? throw new ArgumentNullException(nameof(value));
-            ResetLayout();
+            recoverConfirm = false;
+            if (!session.IsClosed) ResetLayout();
             Refresh();
         }
 
@@ -97,11 +117,14 @@ namespace Bogu.Ide.UnityUI
         {
             hadClosed = compact = split = false;
             showSide = showDock = true;
-            edge = 232; dockY = 353; divider = 628; splitX = 612;
+            edge = sidebarEdge;
+            dockY = terminalTop;
+            divider = edge + Mathf.RoundToInt((Right - edge) * primaryFraction);
+            splitX = edge + Mathf.RoundToInt((Right - edge) * graphicFraction);
             side = Side.Files;
             full = Full.None;
             focus = Focus.Source;
-            page = session.HasGraphics ? Page.Graphics : Page.Console;
+            page = GraphicsEnabled ? Page.Graphics : Page.Console;
             ResetDocuments();
             ResetTools();
             ResetTerminal();
@@ -122,6 +145,11 @@ namespace Bogu.Ide.UnityUI
             {
                 hadClosed |= session.IsClosed;
                 menu.Clear();
+                if (session.LoadFailed)
+                {
+                    DrawDraftFailure();
+                    return;
+                }
                 launcher.StartPanel(315, 239, 330, 62);
                 var launch = launcher.Row();
                 launch.Box(0, 0, 330, 2, Gold);
@@ -147,20 +175,55 @@ namespace Bogu.Ide.UnityUI
             DrawPopup();
         }
 
+        // 存档故障不加载空工程。玩家可先重试，确认后才尝试恢复最近的备份。
+        private void DrawDraftFailure()
+        {
+            bool canRecover = session.CanRecoverDraft;
+            int h = canRecover ? 176 : 136;
+            launcher.StartPanel(234, 270 - h / 2, 492, h);
+            var sheet = launcher.Row();
+            sheet.Box(0, 0, 492, 2, Gold);
+            sheet.Center(L("草稿读取失败", "Could not read the draft"), 246, 23, Red);
+            var text = Wrap(session.Message, 450);
+            for (int i = 0; i < Math.Min(2, text.Count); i++) sheet.Write(text[i], 21, 49 + i * 20, Ivory, Face.Small);
+            int y = h - 44;
+            if (canRecover)
+            {
+                sheet.Center(L("恢复操作会用上份有效备份替换当前草稿。", "Recovery replaces this draft with its previous backup."), 246, 102, Gold, Face.Small);
+                sheet.Box(254, y, 214, 29, Panel);
+                sheet.Center(recoverConfirm ? L("确认恢复", "Confirm recovery") : L("恢复上份备份", "Restore previous backup"), 361, y + 14, Gold, Face.Small);
+                Button(launcher, 254, y, 214, 29, () =>
+                {
+                    if (!recoverConfirm) { recoverConfirm = true; return; }
+                    recoverConfirm = false;
+                    session.RecoverDraft();
+                });
+            }
+            int w = canRecover ? 214 : 444;
+            sheet.Box(24, y, w, 29, Shade);
+            sheet.Center(recoverConfirm ? L("取消", "Cancel") : L("点此重试", "Retry"), 24 + w / 2, y + 14, Cyan);
+            Button(launcher, 24, y, w, 29, () =>
+            {
+                if (recoverConfirm) recoverConfirm = false;
+                else session.Reopen();
+            });
+            launcher.Finish();
+        }
+
         private void DrawHandles()
         {
             dividers.StartPanel(0, 0, 960, 540);
             var lines = dividers.Row();
             lines.Box(47, Top, 1, Bottom - Top, Line);
             if (showSide && full == Full.None)
-                Divider(lines, edge, Top, Bottom - Top, true, x => edge = Mathf.Clamp(x, 186, 351), 232);
+                Divider(lines, edge, Top, Bottom - Top, true, x => edge = Mathf.Clamp(x, 186, 351), sidebarEdge);
             if (full != Full.Terminal && other.Active != null)
                 Divider(lines, left + source.W, Top, bottom - Top, true,
-                    x => divider = Mathf.Clamp(x, left + 216, Right - 195), left + paneWidth * 55 / 100);
+                    x => divider = Mathf.Clamp(x, left + 216, Right - 195), left + Mathf.RoundToInt(paneWidth * primaryFraction));
             if (showDock && full == Full.None)
-                Divider(lines, left, bottom, paneWidth, false, y => dockY = Mathf.Clamp(y, 195, 396), 353);
+                Divider(lines, left, bottom, paneWidth, false, y => dockY = Mathf.Clamp(y, 195, 396), terminalTop);
             if (showDock && full != Full.Source && split)
-                Divider(lines, left + graphics.W, terminal.Y, terminal.H, true, x => splitX = Mathf.Clamp(x, left + 190, Right - 190), left + paneWidth / 2);
+                Divider(lines, left + graphics.W, terminal.Y, terminal.H, true, x => splitX = Mathf.Clamp(x, left + 190, Right - 190), left + Mathf.RoundToInt(paneWidth * graphicFraction));
             dividers.Finish();
         }
 
@@ -168,7 +231,7 @@ namespace Bogu.Ide.UnityUI
         {
             int w = vertical ? 1 : length, h = vertical ? length : 1;
             line.Box(x - (vertical ? 1 : 0), y - (vertical ? 0 : 1), w, h, Line);
-            line.Box(x, y, w, h, Ink(0x353b3a));
+            if (!vertical) line.Box(x, y, w, h, Ink(0x353b3a));
             var handle = Button(dividers, x - (vertical ? 3 : 0), y - (vertical ? 0 : 3),
                 vertical ? 6 : length, vertical ? length : 6, null, L("拖动调整 · 双击还原", "Drag to resize · double-click to reset"));
             handle.Click = () => { if (clicks >= 2) resize(reset); };

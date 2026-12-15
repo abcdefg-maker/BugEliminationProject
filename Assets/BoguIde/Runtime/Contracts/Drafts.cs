@@ -22,6 +22,13 @@ namespace Bogu.Ide.Core
         public Draft Copy() => new Draft { Revision=Revision, Values=new Dictionary<string,string>(Values) };
     }
 
+    // 恢复时在同一把写锁内校验备份是否仍适配当前模板。
+    public interface IBackupDraftStore
+    {
+        bool HasBackup(string key);
+        void RecoverChecked(string key,Action<Draft> validate);
+    }
+
     // 读写失败向工作区抛出异常，由工作区保留未保存标记。
     public interface IDraftStore
     {

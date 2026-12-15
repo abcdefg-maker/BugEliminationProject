@@ -18,6 +18,7 @@ namespace Bogu.Ide.CLanguage
     {
         private static long nextId;
         private readonly long instructionLimit;
+        private readonly string projectVersion;
         private readonly int frameLimit;
         private readonly double waitLimit;
         private readonly HashSet<string> breakpoints;
@@ -43,9 +44,21 @@ namespace Bogu.Ide.CLanguage
         public RunResult Result { get; }
         public ExecutionEvent Pending { get; private set; }
 
-        internal CLanguageMachine(RunResult failed)
+        // 只给本次执行持有的诊断写入身份。缓存警告始终保留无身份的副本。
+        private void IdentifyDiagnostics()
+        {
+            foreach (var diagnostic in Result.Diagnostics)
+            {
+                diagnostic.RunId = Result.RunId;
+                diagnostic.ProjectVersion = projectVersion;
+            }
+        }
+
+        internal CLanguageMachine(RunResult failed, string version)
         {
             Result = failed;
+            projectVersion = version ?? "";
+            IdentifyDiagnostics();
             State = RunState.Failed;
         }
 
@@ -53,6 +66,8 @@ namespace Bogu.Ide.CLanguage
             Action<CLanguageMachine> onRelease)
         {
             Result = result;
+            projectVersion = request.ProjectVersion ?? "";
+            IdentifyDiagnostics();
             release = onRelease;
             image = program;
             instructionLimit = Math.Min(2000000, Math.Max(1, request.MaxInstructions));
@@ -135,7 +150,7 @@ namespace Bogu.Ide.CLanguage
             catch (OverflowException) { Fail(new BackendFault("OVERFLOW", "Arithmetic overflow.")); }
             catch (ExecutionException e) { Fail(new BackendFault("EXECUTION", e.Message)); }
             catch (Exception e) { Fail(new BackendFault("MACHINE", "Execution environment failed: " + e.Message, ErrorSource.Compiler)); }
-            finally { advancing = false; }
+            finally { library?.Flush(); advancing = false; }
         }
 
         private bool Prepare(BaseFunction function)
@@ -274,6 +289,8 @@ namespace Bogu.Ide.CLanguage
             if (Result.HeapBytes > 0)
                 Result.Diagnostics.Add(new Diagnostic { Code = "LEAK", Warning = true,
                     Message = Result.HeapBytes + " heap bytes were not freed.", Source = ErrorSource.Program });
+            IdentifyDiagnostics();
+            library.Flush();
             Pending = null;
             publish = null;
             binding = null;

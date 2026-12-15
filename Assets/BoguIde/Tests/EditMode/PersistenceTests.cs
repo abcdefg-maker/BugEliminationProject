@@ -198,6 +198,26 @@ namespace Bogu.Ide.Tests.Editor
             Assert.AreEqual("old", Store.Load(replacement.Key).Values[Extra + "|body"]);
         }
 
+        [Test]
+        public void A03_ProjectReplacementRejectsReentrantEditsAndNestedSaves()
+        {
+            var storage = new InterceptingStore();
+            OpenSession(store: storage);
+            Session.Editing = true;
+            Set("body", "old", Extra);
+            Assert.IsTrue(Session.Save());
+            bool edited = true, nested = true;
+            storage.BeforeCommit = () =>
+            {
+                edited = Session.Edit(Extra, 1, 3, "new");
+                nested = Session.Save();
+            };
+            Assert.IsTrue(Session.ResetProject());
+            Assert.IsFalse(edited);
+            Assert.IsFalse(nested);
+            Assert.AreEqual("[]", Session.Text(Extra));
+        }
+
         [TestCase("../escape.c")]
         [TestCase("/root.c")]
         [TestCase("src//bad.c")]

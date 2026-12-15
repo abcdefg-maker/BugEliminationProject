@@ -208,7 +208,7 @@ namespace Bogu.Ide.UnityUI
                 Button(tree, 0, y, tree.W, 25, () =>
                 {
                     if (group && !expanded.Remove(key)) expanded.Add(key);
-                }, key + suffix);
+                }, (session.VariableTypes.TryGetValue(key, out var type) ? type + " " : "") + key + suffix);
             }
             ScrollThumb(tree, max, treeScroll, n => treeScroll = n);
         }

@@ -29,6 +29,7 @@ namespace Bogu.Ide.CLanguage
         };
 
         private readonly Dictionary<string,string> files = new Dictionary<string,string>();
+        private readonly Dictionary<string, Dictionary<string,string>> injected = new Dictionary<string,Dictionary<string,string>>();
         private readonly Dictionary<string, Token[]> defines = new Dictionary<string,Token[]>();
         private readonly Dictionary<string, string[]> parameters = new Dictionary<string, string[]>();
         private readonly HashSet<string> once = new HashSet<string>();
@@ -52,8 +53,19 @@ namespace Bogu.Ide.CLanguage
                 string header = Normalize(spec.Header);
                 if (Headers.ContainsKey(header))
                     throw new BackendFault("HEADER", "Cannot overwrite a standard header.", ErrorSource.Configuration);
-                files.TryGetValue(header, out var previous);
-                files[header] = previous + "\n" + spec.Signature.TrimEnd(';') + ";\n";
+                if (!files.ContainsKey(header))
+                {
+                    foreach (string prefix in includes)
+                    {
+                        if (string.IsNullOrEmpty(prefix)) continue;
+                        string candidate = Normalize(prefix.TrimEnd('/') + "/" + header);
+                        if (files.ContainsKey(candidate)) { header = candidate; break; }
+                    }
+                }
+                if (!files.ContainsKey(header)) files.Add(header, "");
+                if (!injected.TryGetValue(header, out var declarations))
+                    injected[header] = declarations = new Dictionary<string,string>();
+                declarations.Add(spec.Name, spec.Signature.Trim().TrimEnd(';') + ";");
             }
         }
 
@@ -199,6 +211,32 @@ namespace Bogu.Ide.CLanguage
             }
             if (conditions.Count != 0)
                 throw new BackendFault("IF", "Unterminated conditional in " + path + ".");
+            AddMissingDeclarations(path, destination);
+        }
+
+        // 可见头由项目层生成，隐藏头也可以只在编译环境中存在。先展开条件编译，
+        // 再检查当前编译单元真实可见的声明，保留手写参数名和位置，冲突由绑定阶段拒绝。
+        private void AddMissingDeclarations(string path, List<Token> destination)
+        {
+            if (!injected.TryGetValue(path, out var declarations)) return;
+            var present = new HashSet<string>();
+            int braces = 0;
+            for (int i = 0; i + 1 < destination.Count; i++)
+            {
+                Token token = destination[i];
+                if (token.Kind == '{') braces++;
+                if (token.Kind == '}') braces--;
+                if (braces == 0 && token.Kind == TokenKind.IDENTIFIER && destination[i + 1].Kind == '(')
+                    present.Add((string)token.Value);
+            }
+            foreach (var pair in declarations)
+            {
+                if (present.Contains(pair.Key)) continue;
+                var prototype = new LexedDocument(new Document(path, pair.Value), report).Tokens;
+                if ((remaining -= prototype.Length) < 0)
+                    throw new BackendFault("TOKEN_LIMIT", "Declaration limit exceeded.", ErrorSource.Resource);
+                destination.AddRange(prototype.Where(t => t.Kind != TokenKind.EOL));
+            }
         }
 
         // 词法器会忽略到文件末尾仍未闭合的块注释。显式报错，避免误执行截断的程序。

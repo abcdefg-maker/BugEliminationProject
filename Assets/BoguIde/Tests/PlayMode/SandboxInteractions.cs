@@ -7,6 +7,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Bogu.Ide.Contracts;
 using Bogu.Ide.Core;
 using Bogu.Ide.Entry;
 using Bogu.Ide.UnityUI;
@@ -196,6 +197,7 @@ namespace Bogu.Ide.Tests.Play
             Assert.IsTrue(Session.Editing);
             Click(470, 234, 2);
             Assert.AreEqual(1, view.SelectionLength);
+            Assert.AreEqual("1", view.SelectedText);
             Type("0");
             StringAssert.Contains("int i = 0;", Session.Text(Main));
             Click(521, 234);
@@ -209,7 +211,11 @@ namespace Bogu.Ide.Tests.Play
             AssertMarks(0, 1, 2, 3, 4);
             Assert.IsFalse(Session.HasChanges);
             Click(380, 370);
+            yield return null;
             StringAssert.Contains("exit code 0", Visible(view.terminal));
+            ClickLabel(view.terminal, "exit code 0");
+            Key(KeyCode.A, EventModifiers.Control);
+            Assert.AreEqual(Session.ConsoleText, view.SelectedText);
             Click(810, 370);
             Assert.IsEmpty(Session.ConsoleText);
         }
@@ -225,6 +231,8 @@ namespace Bogu.Ide.Tests.Play
             Assert.AreEqual(original, Session.Text(Main));
             Assert.AreEqual(0, Session.UndoCount(Main));
             Click(793, 18);
+            // 新激活的 Graphic 在下一帧才有可射线命中的绘制深度。
+            yield return null;
             Assert.IsTrue(view.reference.gameObject.activeInHierarchy);
             StringAssert.Contains("main.c", Visible(view.referencePath));
             int readX = view.reference.X + 238;
@@ -271,12 +279,14 @@ namespace Bogu.Ide.Tests.Play
             Assert.IsTrue(view.launcher.gameObject.activeInHierarchy);
             yield return null;
             Click(480, 270);
+            yield return null;
             Assert.IsTrue(Session.IsPaused);
             AssertMarks(1);
             Click(929, 18);
             Key(KeyCode.DownArrow);
             Key(KeyCode.Return);
             Assert.IsTrue(Session.IsClosed);
+            yield return null;
             Click(480, 270);
             Assert.IsFalse(Session.IsClosed);
             Assert.IsEmpty(Session.Breakpoints);
@@ -459,6 +469,182 @@ namespace Bogu.Ide.Tests.Play
             Assert.IsTrue(Session.IsClosed);
         }
 
+        [UnityTest]
+        public IEnumerator T06_AReadOnlySnapshotTracksTheOldLineUntilRerun()
+        {
+            Click(244, 255);
+            Click(775, 53);
+            string original = Session.SnapshotText(Main);
+            Click(721, 53);
+            Click(303, 191);
+            Key(KeyCode.Return);
+            Key(KeyCode.Return);
+            string draft = Session.Text(Main);
+            Assert.AreEqual(original.Length + 2, draft.Length);
+            Assert.IsTrue(Session.SnapshotChanged);
+            yield return Until(() => Session.IsPaused);
+            Assert.AreEqual(8, Session.ExecutionLine);
+            StringAssert.Contains("运行快照", Visible(view.mainPath));
+            Click(470, 234, 2);
+            Type("7");
+            Assert.AreEqual(draft, Session.Text(Main));
+            Assert.AreEqual(original, Session.SnapshotText(Main));
+            Click(810, 370);
+            yield return Until(() => Session.IsPaused);
+            Assert.AreEqual(10, Session.ExecutionLine);
+            Assert.IsFalse(Session.SnapshotChanged);
+            Assert.AreEqual(draft, Session.SnapshotText(Main));
+            StringAssert.DoesNotContain("运行快照", Visible(view.mainPath));
+        }
+
+        [UnityTest]
+        public IEnumerator CustomInputCannotStartOutOfRangeAndCanRecover()
+        {
+            Click(454, 370);
+            yield return null;
+            Click(338, 455);
+            Type("0");
+            Key(KeyCode.Return);
+            Assert.IsFalse(Session.IsRunning);
+            Assert.IsNotEmpty(Session.Message);
+            Assert.AreEqual(0, Session.RunId);
+            Click(454, 370);
+            yield return null;
+            Click(338, 455);
+            Type("4");
+            Key(KeyCode.Return);
+            yield return Until(() => !Session.IsRunning);
+            Assert.AreEqual(4, Session.RunInput);
+            AssertMarks(1, 2);
+        }
+
+        // 交替项目注册同名函数，只有当前项目的宿主能接收记录。
+        private sealed class RecordExtension : IProjectExtension
+        {
+            public int Offset, Calls;
+            public IEnumerable<FunctionSpec> Bind(RunContext context)
+            {
+                yield return new FunctionSpec
+                {
+                    Name = "record", Header = "events.h", Signature = "void record(int value)",
+                    Invoke = ev => { ++Calls; context.Marks.Add(Offset + ev.Arguments[0]); return 0; }
+                };
+            }
+        }
+
+        private static ProjectSpec RecordingProject(string id, IProjectExtension extension)
+        {
+            var project = new ProjectSpec
+            {
+                Id = id, Sources = new[] { Main }, DefaultFile = Main, EnableGraphics = true, Events = new[] { "record" }
+            };
+            project.Documents.Add(new FileSpec(Main,
+                new Piece("#include \"events.h\"\nint main(void){record(0);return 0;}")));
+            project.Extensions.Add(extension);
+            return project;
+        }
+
+        [UnityTest]
+        public IEnumerator A02_A05_AlternateProjectsAndReplaceTheGraphicsSubscriber()
+        {
+            var store = new MemoryDraftStore();
+            Assert.IsTrue(host.RequestClose());
+            var plain = new ProjectSpec { Id = "plain", DefaultFile = Main, Sources = new[] { Main } };
+            plain.Documents.Add(new FileSpec(Main, new Piece("#include <stdio.h>\nint main(void){printf(\"plain\");return 0;}")));
+            host.Open(plain, store);
+            yield return null;
+            Assert.IsFalse(Session.CanSubmit);
+            Assert.IsFalse(view.graphics.gameObject.activeInHierarchy);
+            StringAssert.DoesNotContain("提交结果", Visible(view.terminalHeader));
+            Click(775, 53);
+            yield return Until(() => !Session.IsRunning);
+            StringAssert.Contains("plain", Visible(view.terminal));
+            Assert.IsTrue(host.RequestClose());
+
+            view.stage.gameObject.SetActive(false);
+            var counterRoot = new GameObject("Counter", typeof(RectTransform));
+            counterRoot.transform.SetParent(view.graphics.transform, false);
+            var counter = counterRoot.AddComponent<CounterStage>();
+            view.stage = counter;
+            var left = new RecordExtension { Offset = 1 };
+            var right = new RecordExtension { Offset = 3 };
+            var projects = new[] { RecordingProject("left", left), RecordingProject("right", right) };
+            for (int i = 0; i < 12; ++i)
+            {
+                int index = i % 2;
+                host.Open(projects[index], store);
+                Session.EventInterval = 0;
+                yield return null;
+                Assert.IsEmpty(counter.Latest);
+                Assert.IsEmpty(Session.Variables);
+                Assert.IsEmpty(Session.ConsoleText);
+                Click(775, 53);
+                Click(846, 18);
+                yield return null;
+                Assert.IsTrue(Session.IsMinimized);
+                Assert.IsEmpty(counter.Latest);
+                Click(480, 270);
+                yield return Until(() => !Session.IsRunning);
+                CollectionAssert.AreEqual(new[] { index == 0 ? 1 : 3 }, counter.Latest);
+                Assert.AreEqual((i + 2) / 2, left.Calls);
+                Assert.AreEqual((i + 1) / 2, right.Calls);
+                Assert.IsTrue(host.RequestClose());
+            }
+        }
+
+        private sealed class WaitingExtension : IProjectExtension
+        {
+            public ExecutionEvent Last;
+            public int CancelCount;
+            public IEnumerable<FunctionSpec> Bind(RunContext context)
+            {
+                yield return new FunctionSpec
+                {
+                    Name = "await_index", Header = "index.h", Signature = "int await_index(int value)",
+                    Mode = CallMode.Async, Invoke = e => { Last = e; return 0; }, Cancel = _ => ++CancelCount
+                };
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator T11_TwoLateRepliesCannotStampTheNewRun()
+        {
+            var waiting = new WaitingExtension();
+            var project = RecordingProject("late-replies", new RecordExtension());
+            project.Events = new[] { "record", "await_index" };
+            project.Extensions.Add(waiting);
+            project.Documents[0] = new FileSpec(Main, new Piece(
+                "#include \"events.h\"\n#include \"index.h\"\nint main(void){\n" +
+                "int index=await_index(0);\nrecord(index);\nreturn index;}"));
+            Assert.IsTrue(host.RequestClose());
+            host.Open(project, new MemoryDraftStore());
+            yield return null;
+            Click(775, 53);
+            yield return Until(() => Session.IsWaiting);
+            var old = waiting.Last;
+            Key(KeyCode.F5, EventModifiers.Shift);
+            Assert.AreEqual(1, waiting.CancelCount);
+            Click(775, 53);
+            yield return Until(() => Session.IsWaiting);
+            var current = waiting.Last;
+            Assert.AreNotEqual(old.RunId, current.RunId);
+            int line = Session.ExecutionLine;
+            string history = Session.ConsoleText;
+            var variables = Session.Variables.ToArray();
+            Assert.IsFalse(Session.Complete(old.RunId, old.RequestId, 1));
+            Assert.IsFalse(Session.Complete(old.RunId, old.RequestId, 2));
+            yield return null;
+            Assert.IsTrue(Session.IsWaiting);
+            Assert.AreEqual(line, Session.ExecutionLine);
+            Assert.AreEqual(history, Session.ConsoleText);
+            CollectionAssert.AreEquivalent(variables, Session.Variables.ToArray());
+            AssertMarks();
+            Assert.IsTrue(Session.Complete(current.RunId, current.RequestId, 3));
+            yield return Until(() => !Session.IsRunning);
+            AssertMarks(3);
+            Assert.AreEqual(3, Session.LastResult.ExitCode);
+        }
+
         [UnityTest, Category("Stress"), Timeout(90000)]
         public IEnumerator A05_SwitchOneThousandTabsAndReopenOneHundredTimes()
         {
@@ -477,6 +663,7 @@ namespace Bogu.Ide.Tests.Play
                 }
                 Click(929, 18);
                 Assert.IsTrue(Session.IsClosed);
+                yield return null;
                 Click(480, 270);
                 Assert.IsFalse(Session.IsClosed);
                 Assert.AreEqual(round + 1, closed);

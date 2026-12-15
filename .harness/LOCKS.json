@@ -23,5 +23,5 @@
     "Tests except asmdef",
     ".harness/agents/qa*"
   ],
-  "unity": "空闲，允许写入个人区域"
+  "unity": "root A01、T16、Win64"
 }

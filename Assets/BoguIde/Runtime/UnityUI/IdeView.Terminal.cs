@@ -66,7 +66,7 @@ namespace Bogu.Ide.UnityUI
             if (session.MarkedCount != shownMarks)
             {
                 var marks = session.Marks;
-                if (marks.Length > 0) archivePage = stage.EventPage(marks[marks.Length - 1]);
+                if (stage && marks.Length > 0) archivePage = stage.EventPage(marks[marks.Length - 1]);
                 shownMarks = marks.Length;
             }
             if (session.IsPaused && session.ExecutionLine > 0 && !stoppedAt && menu.Count == 0 &&
@@ -85,12 +85,15 @@ namespace Bogu.Ide.UnityUI
             }
             if (!session.IsPaused) stoppedAt = false;
             var error = session.Diagnostics.FirstOrDefault(d => !d.Warning);
+            if (error == null && session.LastResult != null)
+                error = session.LastResult.Diagnostics.FirstOrDefault(d => d.RunId == session.RunId && d.Code == "DEADLOCK");
             if (error != null && error != lastError)
             {
                 lastError = error;
-                if (!pendingSubmit) OpenPage(Page.Console);
+                if (!pendingSubmit || error.Code == "DEADLOCK") OpenPage(Page.Console);
                 bool critical = error.Source == ErrorSource.Resource || error.Source == ErrorSource.Compiler ||
                     error.Source == ErrorSource.External || (error.Source == ErrorSource.Program && !RegexCompilerCode(error.Code));
+                if (error.Code == "DEADLOCK") critical = session.ShowDeadlockAlert;
                 if (critical) Alert(error.Code + "  " + session.DiagnosticText(error));
             }
         }
@@ -102,7 +105,7 @@ namespace Bogu.Ide.UnityUI
             full = Full.None;
             showDock = true;
             pendingSubmit = false;
-            if (!split) page = session.HasGraphics ? Page.Graphics : Page.Console;
+            if (!split) page = GraphicsEnabled ? Page.Graphics : Page.Console;
             session.Run();
         }
 
@@ -119,7 +122,8 @@ namespace Bogu.Ide.UnityUI
             session.Step();
         }
 
-        private void Submit()
+        // 主机菜单及工作区共用同一提交路径。
+        public void Submit()
         {
             if (!session.CanSubmit) return;
             pendingSubmit = true;
@@ -129,7 +133,7 @@ namespace Bogu.Ide.UnityUI
 
         private void OpenPage(Page next)
         {
-            if (next == Page.Graphics && !session.HasGraphics || next == Page.Submission && !session.CanSubmit) return;
+            if (next == Page.Graphics && !GraphicsEnabled || next == Page.Submission && !session.CanSubmit) return;
             showDock = true;
             if (full == Full.Source) full = Full.None;
             if (next == Page.Graphics) split = false;
@@ -144,7 +148,7 @@ namespace Bogu.Ide.UnityUI
 
         private void ToggleSplit()
         {
-            if (!session.HasGraphics) return;
+            if (!GraphicsEnabled) return;
             split = !split;
             showDock = true;
             if (page == Page.Graphics) page = Page.Console;
@@ -152,6 +156,7 @@ namespace Bogu.Ide.UnityUI
 
         private void DrawDock()
         {
+            if (!GraphicsEnabled) { split = false; if (page == Page.Graphics) page = Page.Console; }
             if (!showDock || full == Full.Source)
             {
                 terminalHeader.Hide();
@@ -165,13 +170,13 @@ namespace Bogu.Ide.UnityUI
             var header = terminalHeader.Row();
             header.Box(0, 34, w, 1, Line);
             header.Sign(16, 12, "10000000/01000000/00100000/01000000/10001111", Cyan, 2);
-            string[] labels = { L("图形终端", "Archive"), L("控制台", "Console"), L("测试用例", "Cases"), L("提交结果", "Results") };
+            string[] labels = { stage ? stage.PageLabel(session.English) : "", L("控制台", "Console"), L("测试用例", "Cases"), L("提交结果", "Results") };
             int[] starts = session.English ? new[] { 43, 125, 207, 276 } : new[] { 43, 125, 192, 276 };
             Button(terminalHeader, 0, 0, w, 34, () => { if (clicks >= 2) ToggleFull(Full.Terminal); });
             for (int i = 0; i < 4; i++)
             {
                 var next = (Page)i;
-                if (next == Page.Graphics && !session.HasGraphics || next == Page.Submission && !session.CanSubmit) continue;
+                if (next == Page.Graphics && !GraphicsEnabled || next == Page.Submission && !session.CanSubmit) continue;
                 int x = starts[i], n = IdeTypeface.Width(labels[i]);
                 bool selected = next == page || split && next == Page.Graphics;
                 header.Write(labels[i], x, 17, selected ? White : Ink(0xa3b0ad));
@@ -194,7 +199,7 @@ namespace Bogu.Ide.UnityUI
             else if (page == Page.Graphics && w >= 680)
             {
                 int count = !session.HasRun ? session.BatchSize : session.RunInput;
-                string summary = L("已盖章", "Marks") + " " + session.MarkedCount + " / " + count;
+                string summary = stage.CountLabel(session.English) + " " + session.MarkedCount + " / " + count;
                 header.Write(Fit(summary, 126, Face.Strong), w - 318, 17, Gold, Face.Strong);
                 header.Box(w - 195, 8, 1, 18, Faint);
             }
@@ -215,7 +220,7 @@ namespace Bogu.Ide.UnityUI
             }
             IdePanel.Place(dockTools.rectTransform, w - 69, 6, 63, 22);
             IdePanel.Place(dockSplit.rectTransform, w - 93, 6, 18, 21);
-            dockSplit.gameObject.SetActive(session.HasGraphics);
+            dockSplit.gameObject.SetActive(GraphicsEnabled);
             Button(terminalHeader, w - 106, 1, 37, 33, ToggleSplit, L("终端分屏", "Split terminal"));
             Button(terminalHeader, w - 62, 1, 30, 33, () => ToggleFull(Full.Terminal), L("终端全屏", "Maximize panel"));
             Button(terminalHeader, w - 30, 1, 30, 33, () => { full = Full.None; showDock = false; }, L("收起终端", "Hide panel"));
@@ -253,7 +258,15 @@ namespace Bogu.Ide.UnityUI
         private void DrawConsole()
         {
             int w = terminal.W - 28, count = Math.Max(1, (terminal.H - 8) / 20);
-            consoleText = session.ConsoleText;
+            string latestText = session.ConsoleText;
+            // 清空及淘汰历史后清除失效的选区，禁止把旧范围套到另一条输出。
+            if (consoleText.Length > 0 && !latestText.StartsWith(consoleText, StringComparison.Ordinal))
+            {
+                consoleAnchor = 0;
+                consoleEnd = 0;
+                if (latestText.Length == 0) following = true;
+            }
+            consoleText = latestText;
             var lines = Wrap(consoleText, w);
             int max = Math.Max(0, lines.Count - count);
             int[] offsets = new int[lines.Count];
@@ -274,14 +287,18 @@ namespace Bogu.Ide.UnityUI
                 return Mathf.Min(consoleText.Length, offsets[i] + j);
             };
             region.Down = () => { focus = Focus.Console; consoleAnchor = consoleEnd = hit(mouse); };
-            region.Drag = p => { consoleEnd = hit(p); };
+            region.Drag = p =>
+            {
+                consoleEnd = hit(p);
+                if (p.y < terminal.Y) { consoleScroll = Math.Max(0, consoleScroll - 1); following = false; }
+                if (p.y > terminal.Y + terminal.H) { consoleScroll = Math.Min(max, consoleScroll + 1); following = consoleScroll == max; }
+            };
             region.Context = () =>
             {
                 BeginMenu();
                 Item(L("复制所选", "Copy selection"), CopyConsole);
                 Item(L("清空控制台", "Clear console"), session.ClearConsole);
             };
-            int latest = consoleText.LastIndexOf("#" + session.RunId + "  v", StringComparison.Ordinal);
             for (int i = consoleScroll; i < Math.Min(lines.Count, consoleScroll + count); i++)
             {
                 int y = 4 + (i - consoleScroll) * 20;
@@ -293,8 +310,8 @@ namespace Bogu.Ide.UnityUI
                     int l = Mathf.Max(0, a - start), r = Mathf.Min(text.Length, b - start);
                     row.Box(12 + IdeTypeface.Width(text.Substring(0, l), Face.Small), 0, IdeTypeface.Width(text.Substring(l, r - l), Face.Small), 20, Ink(0x365477));
                 }
-                var diagnostic = start > latest && latest >= 0 ? session.Diagnostics.FirstOrDefault(d =>
-                    d.Line > 0 && !string.IsNullOrEmpty(d.File) && text.Contains(d.File + ":" + d.Line + " ")) : null;
+                // 仅由会话返回当前有效诊断，普通程序打印的相同路径文本不触发定位。
+                var diagnostic = session.ConsoleDiagnosticAt(start);
                 row.Write(text, 12, 10, diagnostic != null ? Red : text.StartsWith("[stderr]") ? Red :
                     text.StartsWith("[") ? Cyan : text.StartsWith("exit code") ? Green : Text, Face.Small);
                 if (diagnostic != null)
@@ -302,6 +319,7 @@ namespace Bogu.Ide.UnityUI
                     var jump = Button(terminal, 0, y, terminal.W, 20, () => GoLine(diagnostic.File, diagnostic.Line, diagnostic.Column), session.DiagnosticText(diagnostic));
                     jump.Down = region.Down;
                     jump.Drag = region.Drag;
+                    jump.Context = region.Context;
                 }
             }
             ScrollThumb(terminal, max, consoleScroll, n => { consoleScroll = n; following = n == max; });
@@ -309,9 +327,12 @@ namespace Bogu.Ide.UnityUI
 
         private void CopyConsole()
         {
-            int a = Mathf.Clamp(Math.Min(consoleAnchor, consoleEnd), 0, consoleText.Length);
-            int b = Mathf.Clamp(Math.Max(consoleAnchor, consoleEnd), a, consoleText.Length);
-            if (b > a) GUIUtility.systemCopyBuffer = consoleText.Substring(a, b - a);
+            string value = SelectedText;
+            if (value.Length != 0)
+            {
+                GUIUtility.systemCopyBuffer = value;
+                session.Notice(L("已复制控制台选区", "Console selection copied."));
+            }
         }
 
         private void DrawCases()
@@ -360,7 +381,9 @@ namespace Bogu.Ide.UnityUI
                 var choice = terminal.Row(30, 25);
                 choice.Write(L("恢复通过版本", "Restore"), 12, 12, Gold, Face.Small);
                 choice.Write(L("保留修改", "Keep"), 119, 12, Cyan, Face.Small);
-                Button(terminal, 8, 30, 105, 25, session.RestorePassed);
+                Button(terminal, 8, 30, 105, 25, () => Confirm(
+                    L("用已通过版本覆盖当前草稿？现有修改及撤销历史将清空。", "Replace the current draft with the passed version? Current edits and undo history will be cleared."),
+                    session.RestorePassed));
                 Button(terminal, 116, 30, 74, 25, session.KeepChanges);
             }
             int y = session.CanRestorePassed ? 57 : 29;

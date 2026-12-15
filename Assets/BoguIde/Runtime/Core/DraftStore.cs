@@ -36,7 +36,7 @@ namespace Bogu.Ide.Core
     }
 
     // 独立文件目录由宿主指定。路径只采用哈希值，草稿不参与游戏场景状态。
-    public sealed class FileDraftStore : IDraftStore
+    public sealed class FileDraftStore : IDraftStore, IBackupDraftStore
     {
         private readonly string root;
         // 校验文件上限，限制畸形存档占用。
@@ -61,12 +61,29 @@ namespace Bogu.Ide.Core
         }
 
         // 显式恢复经校验的备份，保留损坏副本以便排查。
-        public void Recover(string key)
+        public bool HasBackup(string key)=>File.Exists(FileName(key)+".bak");
+        public void Recover(string key)=>RecoverChecked(key,null);
+        public void RecoverChecked(string key,Action<Draft> validate)
         {
             var name=FileName(key);
             using(new FileStream(name+".lock",FileMode.OpenOrCreate,FileAccess.Write,FileShare.None))
             {
-                Read(name+".bak",key);
+                var backup=Read(name+".bak",key);
+                if(validate!=null)
+                {
+                    validate(backup);
+                    if(File.Exists(name))
+                    {
+                        // 另一个窗口可能已经完成抢救，绝不覆盖新的有效主档。
+                        bool valid=true;
+                        try { validate(Read(name,key)); }
+                        catch(InvalidDataException) { valid=false; }
+                        catch(EndOfStreamException) { valid=false; }
+                        catch(ArgumentException) { valid=false; }
+                        catch(InvalidOperationException) { valid=false; }
+                        if(valid)return;
+                    }
+                }
                 if (File.Exists(name)) File.Replace(name+".bak",name,name+".damaged."+Guid.NewGuid().ToString("N"));
                 else File.Move(name+".bak",name);
             }

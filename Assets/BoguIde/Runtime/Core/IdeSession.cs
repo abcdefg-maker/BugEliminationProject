@@ -20,7 +20,7 @@ namespace Bogu.Ide.Core
         private readonly ISubmissionGateway gateway;
         private readonly Func<double> now;
         // 当前窗口的数据和成功保存基准。
-        private Dictionary<string,Document> docs;
+        private Dictionary<string,Document> docs=new Dictionary<string,Document>();
         private Draft baseline;
         private bool en, editing, disposed, ran, closing, saving, replacing;
         private int batchSize;
@@ -29,6 +29,8 @@ namespace Bogu.Ide.Core
         public long SourceVersion {get;private set;}
         public string Message {get;private set;} = "";
         public bool IsClosed {get;private set;}
+        public bool LoadFailed {get;private set;}
+        public bool CanRecoverDraft=>LoadFailed && store is IBackupDraftStore backup && backup.HasBackup(project.Key);
         public bool IsMinimized {get;private set;}
         public bool NeedsCloseConfirmation => IsRunning || Submitting;
         // 自动补存一次操作一条事件。宿主自行决定彩蛋。
@@ -43,7 +45,8 @@ namespace Bogu.Ide.Core
         public int[] PublicInputs => (int[])project.PublicInputs.Clone();
         public bool AllowCustom => project.AllowCustom;
         public bool CanDebug => project.EnableBreakpoints;
-        public bool HasGraphics => project.Events.Length!=0;
+        public bool HasGraphics => project.EnableGraphics && project.Events.Length!=0;
+        public bool ShowDeadlockAlert => project.ShowDeadlockAlert;
         public TerminalFit Fit => project.Fit;
         public bool HasChanges => docs.Values.Any(d=>d.Dirty);
         public int BatchSize { get=>batchSize; set { if(batchSize!=value){batchSize=value; Revision++;} } }
@@ -74,7 +77,7 @@ namespace Bogu.Ide.Core
         }
 
         // 可注入单调时钟，供归并边界和确定性测试使用。
-        public IdeSession(ProjectSpec project,ICompilerBackend backend,IDraftStore store,ISubmissionGateway gateway=null,Func<double> clock=null)
+        public IdeSession(ProjectSpec project,ICompilerBackend backend,IDraftStore store,ISubmissionGateway gateway=null,Func<double> clock=null,bool offerRecovery=false)
         {
             this.project=(project??throw new ArgumentNullException(nameof(project))).Freeze();
             this.backend=backend??throw new ArgumentNullException(nameof(backend));
@@ -83,7 +86,8 @@ namespace Bogu.Ide.Core
             var timer=System.Diagnostics.Stopwatch.StartNew();
             now=clock??(()=>timer.Elapsed.TotalSeconds);
             IsClosed=true;
-            Open();
+            if(offerRecovery)Reopen();
+            else Open();
         }
 
         // 重建时先整体校验，损坏或迁移失败不覆盖既有草稿。
@@ -107,14 +111,27 @@ namespace Bogu.Ide.Core
             ran=false;
             batchSize=project.InitialInput;
             RunInput=batchSize;
-            IsClosed=IsMinimized=false;
+            IsClosed=IsMinimized=LoadFailed=false;
             Message="";
             Revision++;
         }
         public void Reopen()
         {
             if(!IsClosed || disposed)return;
-            try { Open(); } catch(Exception e) { Notice(L("草稿读取失败","Draft load failed")+" · "+e.Message); }
+            try { Open(); }
+            catch(Exception e) { LoadFailed=true; Notice(L("草稿读取失败","Draft load failed")+" · "+e.Message); }
+        }
+
+        // 仅从损坏提示中的显式操作进入。未通过校验的原件不删除。
+        public void RecoverDraft()
+        {
+            if(!IsClosed || disposed || !CanRecoverDraft)return;
+            try
+            {
+                ((IBackupDraftStore)store).RecoverChecked(project.Key,d=>Build(d));
+                Reopen();
+            }
+            catch(Exception e){Notice(L("备份恢复失败","Draft recovery failed")+" · "+e.Message);}
         }
         public void Notice(string message) { Message=message??""; Revision++; }
         private string L(string zh,string english)=>en?english:zh;

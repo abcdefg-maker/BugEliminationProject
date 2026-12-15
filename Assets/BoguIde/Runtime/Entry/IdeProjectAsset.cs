@@ -45,6 +45,7 @@ namespace Bogu.Ide.Entry
         public int initialInput=5, minimum=1, maximum=99;
         public int[] publicInputs={5};
         public bool allowCustom=true, startEditing, requireRunBeforeEdit, enableBreakpoints=true;
+        public bool enableGraphics, showDeadlockAlert=true;
         public TerminalFit terminalFit;
         public string[] events=Array.Empty<string>(), watches=Array.Empty<string>();
         [Header("项目预算，受全局硬上限约束")]
@@ -60,6 +61,7 @@ namespace Bogu.Ide.Entry
                 Sources=sources.ToArray(),IncludePaths=includePaths.ToArray(),
                 InitialInput=initialInput,MinInput=minimum,MaxInput=maximum,PublicInputs=publicInputs.ToArray(),
                 StartEditing=startEditing,RequireRunBeforeEdit=requireRunBeforeEdit,EnableBreakpoints=enableBreakpoints,
+                EnableGraphics=enableGraphics,ShowDeadlockAlert=showDeadlockAlert,
                 AllowCustom=allowCustom,Fit=terminalFit,Events=events.ToArray(),Watches=watches.ToArray(),
                 MaxInstructions=instructions,MaxOutput=outputChars,MaxStack=stackDepth,MaxHeap=heapBytes,
                 MaxFileChars=fileChars,MaxProjectChars=projectChars,MaxWaitSeconds=waitSeconds
@@ -81,6 +83,7 @@ namespace Bogu.Ide.Entry
             sources=p.Sources.ToArray(); includePaths=p.IncludePaths.ToArray();
             publicInputs=p.PublicInputs.ToArray(); initialInput=p.InitialInput; minimum=p.MinInput; maximum=p.MaxInput;
             startEditing=p.StartEditing; requireRunBeforeEdit=p.RequireRunBeforeEdit; enableBreakpoints=p.EnableBreakpoints;
+            enableGraphics=p.EnableGraphics; showDeadlockAlert=p.ShowDeadlockAlert;
             allowCustom=p.AllowCustom; terminalFit=p.Fit;
             events=p.Events.ToArray(); watches=p.Watches.ToArray();
             instructions=p.MaxInstructions; outputChars=p.MaxOutput; stackDepth=p.MaxStack; heapBytes=p.MaxHeap;

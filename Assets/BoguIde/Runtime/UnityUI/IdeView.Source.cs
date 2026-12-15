@@ -72,6 +72,8 @@ namespace Bogu.Ide.UnityUI
         {
             int count = Math.Max(1, (panel.H - 2) / 21);
             int max = Mathf.Max(0, d.starts.Length - count);
+            int maxPan = Mathf.Max(0, d.maxWidth - panel.W + 86);
+            d.pan = Mathf.Clamp(d.pan, 0, maxPan);
             d.scroll = Mathf.Clamp(d.scroll, 0, max);
             bool draftMatches = !session.SnapshotChanged || d.snapshot;
             var changed = d.snapshot ? Array.Empty<Region>() : session.ChangedRegions(d.path).ToArray();
@@ -93,7 +95,7 @@ namespace Bogu.Ide.UnityUI
             };
             target.Scroll = step =>
             {
-                if (Shift) d.pan = Mathf.Clamp(d.pan + 30 * step, 0, d.text.Length * 16);
+                if (Shift) d.pan = Mathf.Clamp(d.pan + 30 * step, 0, maxPan);
                 else d.scroll = Mathf.Clamp(d.scroll + 3 * step, 0, max);
             };
             target.Context = () =>
@@ -237,7 +239,11 @@ namespace Bogu.Ide.UnityUI
             if (symbol.Length != 0)
             {
                 string hint = session.Hover(symbol);
-                if (d.snapshot && session.IsPaused && session.Variables.TryGetValue(symbol, out var value)) hint = symbol + " = " + value;
+                if (session.IsPaused && (!session.SnapshotChanged || d.snapshot) && session.Variables.TryGetValue(symbol, out var value))
+                {
+                    string prefix = session.VariableTypes.TryGetValue(symbol, out var type) ? type + " " : "";
+                    hint = prefix + symbol + " = " + value;
+                }
                 if (!string.IsNullOrEmpty(hint) && (!session.SnapshotChanged || d.snapshot || !session.Variables.ContainsKey(symbol)))
                     hints.Add(hint);
             }
