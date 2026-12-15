@@ -1,0 +1,311 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 562a884c7a6964ea5a1caeb829ae0f0e, type: 3}
+  m_Name: StampBatch
+  m_EditorClassIdentifier: 
+  projectId: stamp-batch
+  contentVersion: 1
+  defaultFile: src/main.c
+  entryPoint: main
+  sources:
+  - src/main.c
+  - src/stamp.c
+  includePaths:
+  - include
+  files:
+  - fileId: src/main.c
+    path: src/main.c
+    fragments:
+    - id: 
+      access: 0
+      text: "#include \"stamp.h\"\n\nint main(void) {\n    "
+      localize: 0
+      english: 
+      options: []
+    - id: count
+      access: 3
+      text: const int count = load_batch();
+      localize: 0
+      english: 
+      options: []
+    - id: 
+      access: 0
+      text: '
+
+'
+      localize: 0
+      english: 
+      options: []
+    - id: setup
+      access: 4
+      text: 
+      localize: 0
+      english: 
+      options: []
+    - id: 
+      access: 0
+      text: "\n    "
+      localize: 0
+      english: 
+      options: []
+    - id: 
+      access: 0
+      text: "// \u4F9D\u6B21\u4E3A\u6BCF\u4EFD\u6863\u6848\u76D6\u7AE0"
+      localize: 1
+      english: // Stamp each record once.
+      options: []
+    - id: 
+      access: 0
+      text: "\n    for (int i = "
+      localize: 0
+      english: 
+      options: []
+    - id: start
+      access: 2
+      text: 1
+      localize: 0
+      english: 
+      options: []
+    - id: 
+      access: 0
+      text: '; i '
+      localize: 0
+      english: 
+      options: []
+    - id: comparison
+      access: 1
+      text: <
+      localize: 0
+      english: 
+      options:
+      - <
+      - <=
+      - '>'
+      - '>='
+      - ==
+      - '!='
+    - id: 
+      access: 0
+      text: ' '
+      localize: 0
+      english: 
+      options: []
+    - id: end
+      access: 2
+      text: count - 1
+      localize: 0
+      english: 
+      options: []
+    - id: 
+      access: 0
+      text: '; '
+      localize: 0
+      english: 
+      options: []
+    - id: step
+      access: 2
+      text: ++i
+      localize: 0
+      english: 
+      options: []
+    - id: 
+      access: 0
+      text: ") {\n        stamp("
+      localize: 0
+      english: 
+      options: []
+    - id: index
+      access: 2
+      text: i
+      localize: 0
+      english: 
+      options: []
+    - id: 
+      access: 0
+      text: ");\n    }\n    return "
+      localize: 0
+      english: 
+      options: []
+    - id: exit
+      access: 2
+      text: 0
+      localize: 0
+      english: 
+      options: []
+    - id: 
+      access: 0
+      text: ';
+
+        }
+
+'
+      localize: 0
+      english: 
+      options: []
+  - fileId: src/stamp.c
+    path: src/stamp.c
+    fragments:
+    - id: 
+      access: 0
+      text: "#include \"archive.h\"\n\nint load_batch(void) {\n    return "
+      localize: 0
+      english: 
+      options: []
+    - id: source
+      access: 2
+      text: archive_count()
+      localize: 0
+      english: 
+      options: []
+    - id: 
+      access: 0
+      text: ';
+
+        }
+
+'
+      localize: 0
+      english: 
+      options: []
+  - fileId: include/stamp.h
+    path: include/stamp.h
+    fragments:
+    - id: 
+      access: 0
+      text: '#ifndef STAMP_H
+
+        #define STAMP_H
+
+
+'
+      localize: 0
+      english: 
+      options: []
+    - id: 
+      access: 0
+      text: "// \u8BFB\u53D6\u6863\u6848\u6570\u91CF"
+      localize: 1
+      english: // Get the number of records.
+      options: []
+    - id: 
+      access: 0
+      text: '
+
+        int load_batch(void);
+
+
+'
+      localize: 0
+      english: 
+      options: []
+    - id: 
+      access: 0
+      text: "// \u4E3A\u6307\u5B9A\u4F4D\u7F6E\u7684\u6863\u6848\u76D6\u7AE0"
+      localize: 1
+      english: // Stamp a record at this index.
+      options: []
+    - id: 
+      access: 0
+      text: '
+
+        void stamp(int index);
+
+
+        #endif
+
+'
+      localize: 0
+      english: 
+      options: []
+  - fileId: include/archive.h
+    path: include/archive.h
+    fragments:
+    - id: 
+      access: 0
+      text: 'int archive_count(void);
+
+'
+      localize: 0
+      english: 
+      options: []
+  - fileId: data/batch.txt
+    path: data/batch.txt
+    fragments:
+    - id: 
+      access: 0
+      text: '5
+
+'
+      localize: 0
+      english: 
+      options: []
+  - fileId: README.md
+    path: README.md
+    fragments:
+    - id: 
+      access: 0
+      text: "# \u9996\u5C3E\u6F0F\u5370\n\n## \u4EFB\u52A1\u76EE\u6807\n\u6BCF\u4EFD\u6863\u6848\u90FD\u8981\u76D6\u7AE0\uFF0C\u4E14\u53EA\u80FD\u76D6\u4E00\u6B21\u3002\n\n1.
+        \u8FD0\u884C\u7A0B\u5E8F\uFF0C\u89C2\u5BDF\u54EA\u4E9B\u6863\u6848\u6CA1\u6709\u76D6\u7AE0\u3002\n2.
+        \u5BF9\u7167\u5FAA\u73AF\u7684\u8D77\u70B9\u3001\u7EC8\u70B9\u4E0E\u6863\u6848\u7F16\u53F7\u3002\n3.
+        \u4FEE\u6539\u5FAA\u73AF\u8FB9\u754C\uFF0C\u518D\u6B21\u8FD0\u884C\u5E76\u68C0\u67E5\u7ED3\u679C\u3002\n\n##
+        \u63A5\u53E3\n`stamp(i)` \u7684\u4E0B\u6807\u4ECE 0 \u5F00\u59CB\uFF0C\u6863\u6848\u4E0A\u663E\u793A\u7684\u7F16\u53F7\u4ECE
+        1 \u5F00\u59CB\u3002\n\n[main.c](src/main.c)   [stamp.h](include/stamp.h)\n"
+      localize: 1
+      english: '# Missing stamps
+
+
+        ## Objective
+
+        Stamp each record
+        exactly once.
+
+
+        1. Run the program and inspect the records.
+
+        2.
+        Compare loop bounds with record numbers.
+
+        3. Edit and run again.
+
+
+        ##
+        API
+
+        `stamp(i)` uses a zero-based index. Paper labels start at 1.
+
+
+        [main.c](src/main.c)  
+        [stamp.h](include/stamp.h)
+
+'
+      options: []
+  initialInput: 5
+  minimum: 1
+  maximum: 99
+  publicInputs: 050000000100000006000000
+  allowCustom: 1
+  startEditing: 0
+  requireRunBeforeEdit: 0
+  enableBreakpoints: 1
+  terminalFit: 0
+  events:
+  - stamp
+  watches:
+  - count
+  - i
+  instructions: 250000
+  outputChars: 32768
+  stackDepth: 64
+  heapBytes: 8192
+  fileChars: 65536
+  projectChars: 262144
+  waitSeconds: 30

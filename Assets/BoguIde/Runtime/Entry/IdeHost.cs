@@ -18,6 +18,7 @@ namespace Bogu.Ide.Entry
     public sealed class IdeHost : MonoBehaviour
     {
         [Header("独立样例")]
+        public IdeProjectAsset projectAsset;
         [SerializeField] private bool english;
         [SerializeField] private bool enableSubmission=true, enableHiddenCases=true;
         [SerializeField] private bool persistDraft=true;
@@ -71,13 +72,15 @@ namespace Bogu.Ide.Entry
         private void Start()
         {
             if(Session!=null)return;
-            var sample=DemoProject.Create();
+            var sample=projectAsset?projectAsset.Create():DemoProject.Create();
+            bool archive=sample.Events!=null && Array.IndexOf(sample.Events,"stamp")>=0;
+            if(archive && projectAsset)sample.Extensions.AddRange(DemoProject.Create().Extensions);
             var root=Application.isEditor?
                 Path.Combine(Path.GetDirectoryName(Application.dataPath),"Library","BoguIdeLocal"):
                 Path.Combine(Application.persistentDataPath,"BoguIde","Standalone");
             IDraftStore store=persistDraft && !Application.isBatchMode?
                 (IDraftStore)new FileDraftStore(root):new MemoryDraftStore();
-            if(enableSubmission)ownedGateway=new ArchiveSubmission(sample,CreateRunner(),store,enableHiddenCases);
+            if(enableSubmission && archive)ownedGateway=new ArchiveSubmission(sample,CreateRunner(),store,enableHiddenCases);
             Bind(sample,store,ownedGateway);
         }
 

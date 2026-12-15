@@ -62,11 +62,11 @@ namespace Bogu.Ide.Core
                     if(reply!=null && reply.Id==id)box.Enqueue(reply);
                 });
             }
-            catch(Exception e){ SubmissionFault(e); }
+            catch(Exception){ SubmissionFault(); }
         }
 
         // 通信异常不等于测试不通过，保留同一提交身份。
-        private void SubmissionFault(Exception e)
+        private void SubmissionFault()
         {
             submissionAge=project.MaxWaitSeconds;
             SubmissionText=L("判定服务异常，可重试","Validation unavailable. Retry.");
@@ -77,7 +77,7 @@ namespace Bogu.Ide.Core
         {
             if(!Submitting)return;
             try { (gateway as IPump)?.Tick(seconds); }
-            catch(Exception e){SubmissionFault(e);return;}
+            catch(Exception){SubmissionFault();return;}
             if(!mailbox.TryDequeue(out var report))
             {
                 if(!SubmissionTimedOut && (submissionAge+=seconds)>=project.MaxWaitSeconds)
@@ -97,12 +97,26 @@ namespace Bogu.Ide.Core
             if(report.Passed)passedDraft=current?null:submittedDraft;
             SubmissionText="v"+submittedVersion+" · "+(report.Passed?L("已通过","Passed"):
                 report.Category=="Unavailable"?L("验证不可用","Unavailable"):L("未通过","Not passed"))+
-                "\n"+(report.Message??"");
+                "\n"+(string.IsNullOrEmpty(report.Message)?Explain(report.Category):report.Message);
             if(!current)SubmissionText+="\n"+L("结果属于提交时的版本，当前草稿已修改。","The draft differs from the submitted version.");
             submission=null;
             mailbox=null;
             submittedDraft=null;
             Revision++;
+        }
+
+        // 只解释验证器返回的公开分类。
+        private string Explain(string category)
+        {
+            switch(category)
+            {
+                case "Coverage": return L("请核对处理范围和每份档案的盖章次数。","Review coverage and the number of stamps per record.");
+                case "Pass": return L("所有必测用例通过。","All required cases passed.");
+                case "Execution": return L("执行未正常结束，请先调试公开用例。","Execution interrupted. Debug a public case.");
+                case "Unavailable": return L("判定服务不可用。","Validation unavailable.");
+                case "Compile": return L("请先修复编译错误。","Resolve compiler errors first.");
+                default: return "";
+            }
         }
 
         // 恢复或保留均不修改外部的首次通过记录。

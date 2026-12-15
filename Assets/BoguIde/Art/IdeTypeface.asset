@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b79fab41bc74944d68e1198f55ed61f8, type: 3}
+  m_Name: IdeTypeface
+  m_EditorClassIdentifier: 
+  glyphs: {fileID: 4900000, guid: 13906b3ddac8b4da8bc701842908d8ee, type: 3}
+  fallback: {fileID: 12800000, guid: dda04739fabfc4390b1e9bce56f37f5d, type: 3}

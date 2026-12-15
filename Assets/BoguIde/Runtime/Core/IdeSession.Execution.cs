@@ -73,10 +73,11 @@ namespace Bogu.Ide.Core
         public bool IsRunning => machine!=null;
         public bool IsPaused => IsRunning && (manual || IsMinimized || machine.State==RunState.Breakpoint);
         public bool IsWaiting => machine?.State==RunState.Waiting;
-        public bool SnapshotChanged => snapshot!=null && (SnapshotId!=SourceVersion || TextDiffers());
+        public bool SnapshotChanged => snapshot!=null && TextDiffers();
         public IEnumerable<string> Breakpoints => breakpoints.ToArray();
         public int[] Marks => environment?.Marks.ToArray()??Array.Empty<int>();
         public int MarkedCount => environment?.Marks.Count??0;
+        public bool HasRun => snapshot!=null;
         public Dictionary<string,string> Variables {get;private set;}=new Dictionary<string,string>();
         public Dictionary<string,string> PreviousVariables {get;private set;}=new Dictionary<string,string>();
         public List<Diagnostic> Diagnostics {get;}=new List<Diagnostic>();

@@ -1,0 +1,350 @@
+/*
+ * @Author: your name
+ * @Description: 将各次真实运行映射到图形视图、控制台、输入与独立提交结果。
+ * @Date: 2026-12-15 12:00:00
+ */
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Bogu.Ide.Core;
+using Bogu.Ide.Contracts;
+using UnityEngine;
+
+namespace Bogu.Ide.UnityUI
+{
+    public sealed partial class IdeView
+    {
+        private int archivePage, shownMarks, consoleScroll, consoleAnchor, consoleEnd;
+        private bool following, stoppedAt, pendingSubmit;
+        private string consoleText = "", custom = "";
+        private long seenRun;
+        private Diagnostic lastError;
+        private int caseScroll;
+
+        private void ResetTerminal()
+        {
+            archivePage = shownMarks = consoleScroll = consoleAnchor = consoleEnd = caseScroll = 0;
+            seenRun = 0;
+            lastError = null;
+            following = true;
+            stoppedAt = pendingSubmit = false;
+            custom = session.BatchSize.ToString();
+            consoleText = "";
+        }
+
+        private void SyncRun()
+        {
+            if (seenRun != session.RunId)
+            {
+                seenRun = session.RunId;
+                lastError = null;
+                stoppedAt = false;
+                archivePage = shownMarks = 0;
+                main.ClearSnapshots();
+                other.ClearSnapshots();
+                if (current.Active == null) current = main;
+                if (main.Active == null) main.Show(session.DefaultFile);
+            }
+
+            if (session.MarkedCount != shownMarks)
+            {
+                var marks = session.Marks;
+                if (marks.Length > 0) archivePage = stage.EventPage(marks[marks.Length - 1]);
+                shownMarks = marks.Length;
+            }
+            if (session.IsPaused && session.ExecutionLine > 0 && !stoppedAt)
+            {
+                if (session.Files.Contains(session.ExecutionFile))
+                {
+                    Activate(main, session.ExecutionFile, session.SnapshotChanged);
+                    Active.anchor = Active.cursor = Active.At(session.ExecutionLine - 1, 0);
+                    Reveal();
+                    side = Side.Debug;
+                    showSide = true;
+                    treeScroll = 0;
+                }
+                stoppedAt = true;
+            }
+            if (!session.IsPaused) stoppedAt = false;
+            var error = session.Diagnostics.FirstOrDefault(d => !d.Warning);
+            if (error != null && error != lastError)
+            {
+                lastError = error;
+                if (!pendingSubmit) OpenPage(Page.Console);
+                bool critical = error.Source == ErrorSource.Resource || error.Source == ErrorSource.Compiler ||
+                    error.Source == ErrorSource.External || (error.Source == ErrorSource.Program && !RegexCompilerCode(error.Code));
+                if (critical) Alert(error.Code + "  " + session.DiagnosticText(error));
+            }
+        }
+
+        private static bool RegexCompilerCode(string code) => code != null && code.Length > 1 && code[0] == 'C' && char.IsDigit(code[1]);
+
+        private void BeginRun()
+        {
+            full = Full.None;
+            showDock = true;
+            pendingSubmit = false;
+            if (!split) page = session.HasGraphics ? Page.Graphics : Page.Console;
+            session.Run();
+        }
+
+        private void RunButton()
+        {
+            if (session.IsPaused) { stoppedAt = false; session.Continue(); }
+            else if (session.IsRunning) session.Pause();
+            else BeginRun();
+        }
+
+        private void Step()
+        {
+            stoppedAt = false;
+            session.Step();
+        }
+
+        private void Submit()
+        {
+            if (!session.CanSubmit) return;
+            pendingSubmit = true;
+            OpenPage(Page.Submission);
+            session.Submit();
+        }
+
+        private void OpenPage(Page next)
+        {
+            if (next == Page.Graphics && !session.HasGraphics || next == Page.Submission && !session.CanSubmit) return;
+            showDock = true;
+            if (full == Full.Source) full = Full.None;
+            if (next == Page.Graphics) split = false;
+            page = next;
+        }
+
+        private void ToggleFull(Full value)
+        {
+            full = full == value ? Full.None : value;
+            if (value == Full.Terminal) showDock = true;
+        }
+
+        private void ToggleSplit()
+        {
+            if (!session.HasGraphics) return;
+            split = !split;
+            showDock = true;
+            if (page == Page.Graphics) page = Page.Console;
+        }
+
+        private void DrawDock()
+        {
+            if (!showDock || full == Full.Source)
+            {
+                terminalHeader.Hide();
+                graphics.Hide();
+                terminal.Hide();
+                return;
+            }
+            int y = full == Full.Terminal ? Top : bottom;
+            int w = paneWidth, h = Bottom - y - 35;
+            terminalHeader.StartPanel(left, y, w, 35);
+            var header = terminalHeader.Row();
+            header.Box(0, 34, w, 1, Line);
+            header.Sign(16, 12, "10000000/01000000/00100000/01000000/10001111", Cyan, 2);
+            string[] labels = { L("图形终端", "Archive"), L("控制台", "Console"), L("测试用例", "Cases"), L("提交结果", "Results") };
+            int[] starts = { 43, 125, 192, 276 };
+            Button(terminalHeader, 0, 0, w, 34, () => { if (clicks >= 2) ToggleFull(Full.Terminal); });
+            for (int i = 0; i < 4; i++)
+            {
+                var next = (Page)i;
+                if (next == Page.Graphics && !session.HasGraphics || next == Page.Submission && !session.CanSubmit) continue;
+                int x = starts[i], n = IdeTypeface.Width(labels[i]);
+                bool selected = next == page || split && next == Page.Graphics;
+                header.Write(labels[i], x, 17, selected ? White : Ink(0xa3b0ad));
+                if (selected) header.Box(i == 0 ? 14 : x - 3, 32, n + (i == 0 ? 33 : 6), 2, Gold);
+                Button(terminalHeader, x - 7, 1, n + 12, 32, () =>
+                {
+                    if (clicks > 1) ToggleFull(Full.Terminal);
+                    else OpenPage(next);
+                });
+            }
+            if (page == Page.Graphics && w >= 680)
+            {
+                int count = !session.HasRun ? session.BatchSize : session.RunInput;
+                string summary = L("已盖章", "Marks") + " " + session.MarkedCount + " / " + count;
+                header.Write(Fit(summary, 126, Face.Strong), w - 318, 17, Gold, Face.Strong);
+                header.Box(w - 195, 8, 1, 18, Faint);
+            }
+            int action = w - 180;
+            string command = page == Page.Console ? L("清空", "Clear") : page == Page.Submission ? L("提交", "Submit") : L("重跑", "Rerun");
+            if (w > 560)
+            {
+                if (page == Page.Graphics && !session.English)
+                    header.Sign(action + 1, 10, "00001111110000/00011111111000/10110000001100/11100000000110/11110000000110/11111000000011/00000000000011/00000000000011/11000000000011/01100000000110/01100000000110/00110000001100/00011111111000/00001111110000", Text);
+                header.Center(command, action + 40, 17, Text);
+                header.Box(w - 111, 8, 1, 18, Faint);
+                Button(terminalHeader, action, 0, 68, 34, () =>
+                {
+                    if (page == Page.Console) { session.ClearConsole(); following = true; consoleEnd = consoleAnchor = 0; }
+                    else if (page == Page.Submission) Submit();
+                    else BeginRun();
+                });
+            }
+            IdePanel.Place(dockTools.rectTransform, w - 69, 6, 63, 22);
+            IdePanel.Place(dockSplit.rectTransform, w - 93, 6, 18, 21);
+            dockSplit.gameObject.SetActive(session.HasGraphics);
+            Button(terminalHeader, w - 106, 1, 37, 33, ToggleSplit, L("终端分屏", "Split terminal"));
+            Button(terminalHeader, w - 62, 1, 30, 33, () => ToggleFull(Full.Terminal), L("终端全屏", "Maximize panel"));
+            Button(terminalHeader, w - 30, 1, 30, 33, () => { full = Full.None; showDock = false; }, L("收起终端", "Hide panel"));
+            terminalHeader.Finish();
+
+            int gw = split ? Mathf.Clamp(splitX - left, 190, w - 190) : page == Page.Graphics ? w : 0;
+            if (gw > 0)
+            {
+                graphics.StartPanel(left, y + 35, gw, h);
+                int count = Mathf.Max(1, !session.HasRun ? session.BatchSize : session.RunInput);
+                int last = stage.PageCount(count) - 1;
+                archivePage = Mathf.Clamp(archivePage, 0, last);
+                IdePanel.Place((RectTransform)stage.transform, 0, 0, gw, h);
+                stage.Show(gw, h, count, session.Marks, archivePage, session.Fit);
+                if (last > 0)
+                {
+                    var nav = graphics.Row(1, 21);
+                    nav.Box(gw - 112, 0, 110, 21, Panel);
+                    nav.Center("<  " + (archivePage + 1) + "/" + (last + 1) + "  >", gw - 57, 10, White, Face.Small);
+                    Button(graphics, gw - 112, 0, 55, 23, () => archivePage--);
+                    Button(graphics, gw - 57, 0, 55, 23, () => archivePage++);
+                    Button(graphics, 0, 24, gw, h - 24, null).Scroll = n => archivePage += n;
+                }
+                graphics.Finish();
+            }
+            else graphics.Hide();
+            if (gw == w) { terminal.Hide(); return; }
+            terminal.StartPanel(left + gw, y + 35, w - gw, h);
+            if (page == Page.Console) DrawConsole();
+            else if (page == Page.Cases) DrawCases();
+            else DrawSubmission();
+            terminal.Finish();
+        }
+
+        private void DrawConsole()
+        {
+            int w = terminal.W - 28, count = Math.Max(1, (terminal.H - 8) / 20);
+            consoleText = session.ConsoleText;
+            var lines = Wrap(consoleText, w);
+            int max = Math.Max(0, lines.Count - count);
+            int[] offsets = new int[lines.Count];
+            for (int i = 1; i < offsets.Length; i++)
+            {
+                int p = offsets[i - 1] + lines[i - 1].Length;
+                offsets[i] = p < consoleText.Length && consoleText[p] == '\n' ? p + 1 : p;
+            }
+            consoleScroll = following ? max : Mathf.Clamp(consoleScroll, 0, max);
+            int a = Math.Min(consoleAnchor, consoleEnd), b = Math.Max(consoleAnchor, consoleEnd);
+            var region = Button(terminal, 0, 0, terminal.W, terminal.H, null);
+            region.Scroll = n => { consoleScroll = Mathf.Clamp(consoleScroll + n * 3, 0, max); following = consoleScroll == max; };
+            Func<Vector2, int> hit = p =>
+            {
+                int i = Mathf.Clamp(consoleScroll + ((int)p.y - terminal.Y - 4) / 20, 0, lines.Count - 1);
+                int j = 0, x = terminal.X + 12;
+                for (; j < lines[i].Length && x < p.x; j++) x += IdeTypeface.Advance(lines[i][j], Face.Small);
+                return Mathf.Min(consoleText.Length, offsets[i] + j);
+            };
+            region.Down = () => { focus = Focus.Console; consoleAnchor = consoleEnd = hit(mouse); };
+            region.Drag = p => { consoleEnd = hit(p); };
+            region.Context = () =>
+            {
+                BeginMenu();
+                Item(L("复制所选", "Copy selection"), CopyConsole);
+                Item(L("清空控制台", "Clear console"), session.ClearConsole);
+            };
+            int latest = consoleText.LastIndexOf("#" + session.RunId + "  v", StringComparison.Ordinal);
+            for (int i = consoleScroll; i < Math.Min(lines.Count, consoleScroll + count); i++)
+            {
+                int y = 4 + (i - consoleScroll) * 20;
+                var row = terminal.Row(y, 20);
+                string text = lines[i];
+                int start = offsets[i];
+                if (a < start + text.Length && b > start)
+                {
+                    int l = Mathf.Max(0, a - start), r = Mathf.Min(text.Length, b - start);
+                    row.Box(12 + IdeTypeface.Width(text.Substring(0, l), Face.Small), 0, IdeTypeface.Width(text.Substring(l, r - l), Face.Small), 20, Ink(0x365477));
+                }
+                var diagnostic = start > latest && latest >= 0 ? session.Diagnostics.FirstOrDefault(d =>
+                    d.Line > 0 && !string.IsNullOrEmpty(d.File) && text.Contains(d.File + ":" + d.Line + " ")) : null;
+                row.Write(text, 12, 10, diagnostic != null ? Red : text.StartsWith("[stderr]") ? Red :
+                    text.StartsWith("[") ? Cyan : text.StartsWith("exit code") ? Green : Text, Face.Small);
+                if (diagnostic != null)
+                {
+                    var jump = Button(terminal, 0, y, terminal.W, 20, () => GoLine(diagnostic.File, diagnostic.Line, diagnostic.Column), session.DiagnosticText(diagnostic));
+                    jump.Down = region.Down;
+                    jump.Drag = region.Drag;
+                }
+            }
+            ScrollThumb(terminal, max, consoleScroll, n => { consoleScroll = n; following = n == max; });
+        }
+
+        private void CopyConsole()
+        {
+            int a = Mathf.Clamp(Math.Min(consoleAnchor, consoleEnd), 0, consoleText.Length);
+            int b = Mathf.Clamp(Math.Max(consoleAnchor, consoleEnd), a, consoleText.Length);
+            if (b > a) GUIUtility.systemCopyBuffer = consoleText.Substring(a, b - a);
+        }
+
+        private void DrawCases()
+        {
+            int width = terminal.W;
+            int ncols = Math.Max(1, (width - 20) / 64);
+            int[] samples = session.PublicInputs;
+            var title = terminal.Row(0, 26);
+            title.Write(L("公开用例", "Public inputs"), 12, 14, Dim, Face.Small);
+            int max = Math.Max(0, (samples.Length - 1) / ncols);
+            caseScroll = Mathf.Clamp(caseScroll, 0, max);
+            Button(terminal, 0, 0, width, terminal.H, null).Scroll = n => caseScroll += n;
+            var cases = terminal.Row(26, 25);
+            for (int i = ncols * caseScroll; i < samples.Length && i < ncols * (caseScroll + 1); i++)
+            {
+                int value = samples[i], x = 12 + i % ncols * 64;
+                cases.Box(x, 0, 58, 23, session.BatchSize == value ? Shade : Panel);
+                cases.Center(value.ToString(), x + 29, 12, White, Face.Small);
+                Button(terminal, x, 26, 58, 24, () => { custom = value.ToString(); session.BatchSize = value; focus = Focus.Source; });
+            }
+            if (session.AllowCustom)
+            {
+                var edit = terminal.Row(54, 25);
+                edit.Write(L("自定义", "Custom"), 12, 12, Dim, Face.Small);
+                edit.Box(78, 0, 80, 24, focus == Focus.Input ? Shade : Panel);
+                edit.Write(custom + (focus == Focus.Input ? "|" : ""), 83, 12, White, Face.Small);
+                Button(terminal, 78, 54, 80, 24, () => { focus = Focus.Input; custom = ""; });
+            }
+            bool ok = session.BatchSize >= session.MinInput && session.BatchSize <= session.MaxInput;
+            var foot = terminal.Row(81, 32);
+            foot.Write(session.MinInput + " - " + session.MaxInput, 12, 13, ok ? Dim : Red, Face.Small);
+            foot.Write(L("运行", "Run"), 109, 13, ok ? Green : Red);
+            Button(terminal, 100, 81, 68, 31, BeginRun);
+        }
+
+        private void DrawSubmission()
+        {
+            int width = terminal.W;
+            var action = terminal.Row(3, 25);
+            string title = session.SubmissionTimedOut ? L("重试判定", "Retry") :
+                session.Submitting ? L("正在判定", "Validating") : L("提交", "Submit");
+            action.Write(title, 12, 13, Green, Face.Small);
+            Button(terminal, 4, 3, 89, 25, () => { if (session.SubmissionTimedOut) session.RetrySubmission(); else Submit(); });
+            if (session.CanRestorePassed)
+            {
+                var choice = terminal.Row(30, 25);
+                choice.Write(L("恢复通过版本", "Restore"), 12, 12, Gold, Face.Small);
+                choice.Write(L("保留修改", "Keep"), 119, 12, Cyan, Face.Small);
+                Button(terminal, 8, 30, 105, 25, session.RestorePassed);
+                Button(terminal, 116, 30, 74, 25, session.KeepChanges);
+            }
+            int y = session.CanRestorePassed ? 57 : 29;
+            foreach (var s in Wrap(string.IsNullOrEmpty(session.SubmissionText) ? L("暂无提交记录", "No submissions yet") :
+                session.SubmissionText, width - 22))
+            {
+                if (y >= terminal.H) break;
+                terminal.Row(y, 20).Write(s, 12, 10, Text, Face.Small);
+                y += 20;
+            }
+        }
+    }
+}
