@@ -1,36 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="22" result="Passed" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 06:41:23Z" end-time="2026-12-15 06:41:30Z" duration="6.795596">
-  <test-suite type="TestSuite" id="1000" name="波咕清除计划" fullname="波咕清除计划" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-15 06:41:23Z" end-time="2026-12-15 06:41:30Z" duration="6.795596" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="28" result="Passed" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 07:40:05Z" end-time="2026-12-15 07:40:12Z" duration="7.0633765">
+  <test-suite type="TestSuite" id="1000" name="波咕清除计划" fullname="波咕清除计划" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-15 07:40:05Z" end-time="2026-12-15 07:40:12Z" duration="7.063377" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="PlayMode" />
     </properties>
-    <test-suite type="Assembly" id="1024" name="Bogu.Ide.PlayMode.dll" fullname="./Library/ScriptAssemblies/Bogu.Ide.PlayMode.dll" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-15 06:41:23Z" end-time="2026-12-15 06:41:30Z" duration="6.793202" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1030" name="Bogu.Ide.PlayMode.dll" fullname="./Library/ScriptAssemblies/Bogu.Ide.PlayMode.dll" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-15 07:40:05Z" end-time="2026-12-15 07:40:12Z" duration="7.060565" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="36180" />
+        <property name="_PID" value="51323" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="PlayMode" />
       </properties>
-      <test-suite type="TestSuite" id="1025" name="Bogu" fullname="Bogu" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-15 06:41:23Z" end-time="2026-12-15 06:41:30Z" duration="6.792764" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1031" name="Bogu" fullname="Bogu" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-15 07:40:05Z" end-time="2026-12-15 07:40:12Z" duration="7.060142" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties>
           <property name="platform" value="PlayMode" />
         </properties>
-        <test-suite type="TestSuite" id="1026" name="Ide" fullname="Bogu.Ide" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-15 06:41:23Z" end-time="2026-12-15 06:41:30Z" duration="6.792482" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1032" name="Ide" fullname="Bogu.Ide" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-15 07:40:05Z" end-time="2026-12-15 07:40:12Z" duration="7.059833" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties>
             <property name="platform" value="PlayMode" />
           </properties>
-          <test-suite type="TestSuite" id="1027" name="Tests" fullname="Bogu.Ide.Tests" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-15 06:41:23Z" end-time="2026-12-15 06:41:30Z" duration="6.792234" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestSuite" id="1033" name="Tests" fullname="Bogu.Ide.Tests" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-15 07:40:05Z" end-time="2026-12-15 07:40:12Z" duration="7.059592" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties>
               <property name="platform" value="PlayMode" />
             </properties>
-            <test-suite type="TestSuite" id="1028" name="Play" fullname="Bogu.Ide.Tests.Play" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-15 06:41:23Z" end-time="2026-12-15 06:41:30Z" duration="6.791986" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestSuite" id="1034" name="Play" fullname="Bogu.Ide.Tests.Play" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-15 07:40:05Z" end-time="2026-12-15 07:40:12Z" duration="7.059329" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties>
                 <property name="platform" value="PlayMode" />
               </properties>
-              <test-suite type="TestFixture" id="1001" name="SandboxInteractions" fullname="Bogu.Ide.Tests.Play.SandboxInteractions" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-15 06:41:23Z" end-time="2026-12-15 06:41:30Z" duration="6.791269" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1001" name="SandboxInteractions" fullname="Bogu.Ide.Tests.Play.SandboxInteractions" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-15 07:40:05Z" end-time="2026-12-15 07:40:12Z" duration="7.058640" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties>
                   <property name="platform" value="PlayMode" />
                 </properties>
-                <test-case id="1021" name="A02_A05_AlternateProjectsAndReplaceTheGraphicsSubscriber" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.A02_A05_AlternateProjectsAndReplaceTheGraphicsSubscriber" methodname="A02_A05_AlternateProjectsAndReplaceTheGraphicsSubscriber" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="518416402" result="Passed" start-time="2026-12-15 06:41:23Z" end-time="2026-12-15 06:41:23Z" duration="0.201664" asserts="0">
+                <test-case id="1021" name="A02_A05_AlternateProjectsAndReplaceTheGraphicsSubscriber" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.A02_A05_AlternateProjectsAndReplaceTheGraphicsSubscriber" methodname="A02_A05_AlternateProjectsAndReplaceTheGraphicsSubscriber" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="464531019" result="Passed" start-time="2026-12-15 07:40:05Z" end-time="2026-12-15 07:40:05Z" duration="0.410423" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -38,7 +38,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1009" name="A03_CorruptDraftRecoveryRequiresAnExplicitSecondClick" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.A03_CorruptDraftRecoveryRequiresAnExplicitSecondClick" methodname="A03_CorruptDraftRecoveryRequiresAnExplicitSecondClick" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="765196037" result="Passed" start-time="2026-12-15 06:41:23Z" end-time="2026-12-15 06:41:23Z" duration="0.017900" asserts="0">
+                <test-case id="1009" name="A03_CorruptDraftRecoveryRequiresAnExplicitSecondClick" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.A03_CorruptDraftRecoveryRequiresAnExplicitSecondClick" methodname="A03_CorruptDraftRecoveryRequiresAnExplicitSecondClick" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="253030099" result="Passed" start-time="2026-12-15 07:40:05Z" end-time="2026-12-15 07:40:05Z" duration="0.022586" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -46,7 +46,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1023" name="A05_SwitchOneThousandTabsAndReopenOneHundredTimes" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.A05_SwitchOneThousandTabsAndReopenOneHundredTimes" methodname="A05_SwitchOneThousandTabsAndReopenOneHundredTimes" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1178556646" result="Passed" start-time="2026-12-15 06:41:23Z" end-time="2026-12-15 06:41:25Z" duration="1.384849" asserts="0">
+                <test-case id="1023" name="A05_SwitchOneThousandTabsAndReopenOneHundredTimes" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.A05_SwitchOneThousandTabsAndReopenOneHundredTimes" methodname="A05_SwitchOneThousandTabsAndReopenOneHundredTimes" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="78329613" result="Passed" start-time="2026-12-15 07:40:05Z" end-time="2026-12-15 07:40:07Z" duration="1.325746" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="Category" value="Stress" />
@@ -55,10 +55,10 @@
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
-                  <output><![CDATA[1000 tab switches and 100 reopens in 1.38 s. Pooled rows 43, allocated bytes 492426373 to 492350656.
+                  <output><![CDATA[1000 tab switches and 100 reopens in 1.32 s. Pooled rows 43, allocated bytes 492178243 to 492109710.
 ]]></output>
                 </test-case>
-                <test-case id="1020" name="CustomInputCannotStartOutOfRangeAndCanRecover" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.CustomInputCannotStartOutOfRangeAndCanRecover" methodname="CustomInputCannotStartOutOfRangeAndCanRecover" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="501658682" result="Passed" start-time="2026-12-15 06:41:25Z" end-time="2026-12-15 06:41:25Z" duration="0.587359" asserts="0">
+                <test-case id="1029" name="CodeRowsAndPagedCaretStayAboveTheHorizontalScrollbar" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.CodeRowsAndPagedCaretStayAboveTheHorizontalScrollbar" methodname="CodeRowsAndPagedCaretStayAboveTheHorizontalScrollbar" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="440416853" result="Passed" start-time="2026-12-15 07:40:07Z" end-time="2026-12-15 07:40:07Z" duration="0.033358" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -66,7 +66,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1004" name="CustomIntegerInputHonorsBothSignedProjectLimits" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.CustomIntegerInputHonorsBothSignedProjectLimits" methodname="CustomIntegerInputHonorsBothSignedProjectLimits" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="532797706" result="Passed" start-time="2026-12-15 06:41:25Z" end-time="2026-12-15 06:41:25Z" duration="0.016245" asserts="0">
+                <test-case id="1026" name="ControlWheelResizesBothPanesAndPreservesReadmeFolds" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.ControlWheelResizesBothPanesAndPreservesReadmeFolds" methodname="ControlWheelResizesBothPanesAndPreservesReadmeFolds" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1995858412" result="Passed" start-time="2026-12-15 07:40:07Z" end-time="2026-12-15 07:40:07Z" duration="0.018319" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -74,7 +74,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1005" name="EmptyCustomInputCannotSilentlyReuseThePreviousPublicBatch" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.EmptyCustomInputCannotSilentlyReuseThePreviousPublicBatch" methodname="EmptyCustomInputCannotSilentlyReuseThePreviousPublicBatch" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="538368719" result="Passed" start-time="2026-12-15 06:41:25Z" end-time="2026-12-15 06:41:26Z" duration="0.578968" asserts="0">
+                <test-case id="1020" name="CustomInputCannotStartOutOfRangeAndCanRecover" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.CustomInputCannotStartOutOfRangeAndCanRecover" methodname="CustomInputCannotStartOutOfRangeAndCanRecover" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="942795820" result="Passed" start-time="2026-12-15 07:40:07Z" end-time="2026-12-15 07:40:07Z" duration="0.579803" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -82,7 +82,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1014" name="QuickOpenFindHistoryAndTogglePanelsUseTheFocusedEditor" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.QuickOpenFindHistoryAndTogglePanelsUseTheFocusedEditor" methodname="QuickOpenFindHistoryAndTogglePanelsUseTheFocusedEditor" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="2075936118" result="Passed" start-time="2026-12-15 06:41:26Z" end-time="2026-12-15 06:41:26Z" duration="0.016925" asserts="0">
+                <test-case id="1004" name="CustomIntegerInputHonorsBothSignedProjectLimits" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.CustomIntegerInputHonorsBothSignedProjectLimits" methodname="CustomIntegerInputHonorsBothSignedProjectLimits" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1402235519" result="Passed" start-time="2026-12-15 07:40:07Z" end-time="2026-12-15 07:40:07Z" duration="0.015255" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -90,7 +90,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1008" name="ReadmeRendersRichContentAndNavigatesWithoutEditing" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.ReadmeRendersRichContentAndNavigatesWithoutEditing" methodname="ReadmeRendersRichContentAndNavigatesWithoutEditing" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="567332951" result="Passed" start-time="2026-12-15 06:41:26Z" end-time="2026-12-15 06:41:26Z" duration="0.015196" asserts="0">
+                <test-case id="1005" name="EmptyCustomInputCannotSilentlyReuseThePreviousPublicBatch" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.EmptyCustomInputCannotSilentlyReuseThePreviousPublicBatch" methodname="EmptyCustomInputCannotSilentlyReuseThePreviousPublicBatch" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1318061311" result="Passed" start-time="2026-12-15 07:40:07Z" end-time="2026-12-15 07:40:08Z" duration="0.583558" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -98,7 +98,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1010" name="T01_RunFromReadmeThenRepairBothLoopBoundsAndRerun" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T01_RunFromReadmeThenRepairBothLoopBoundsAndRerun" methodname="T01_RunFromReadmeThenRepairBothLoopBoundsAndRerun" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="550793716" result="Passed" start-time="2026-12-15 06:41:26Z" end-time="2026-12-15 06:41:28Z" duration="2.286794" asserts="0">
+                <test-case id="1014" name="QuickOpenFindHistoryAndTogglePanelsUseTheFocusedEditor" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.QuickOpenFindHistoryAndTogglePanelsUseTheFocusedEditor" methodname="QuickOpenFindHistoryAndTogglePanelsUseTheFocusedEditor" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="2085556564" result="Passed" start-time="2026-12-15 07:40:08Z" end-time="2026-12-15 07:40:08Z" duration="0.015652" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -106,7 +106,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1011" name="T02_T13_CrossBoundarySelectionAndSecondaryPaneStayReadOnly" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T02_T13_CrossBoundarySelectionAndSecondaryPaneStayReadOnly" methodname="T02_T13_CrossBoundarySelectionAndSecondaryPaneStayReadOnly" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="100158249" result="Passed" start-time="2026-12-15 06:41:28Z" end-time="2026-12-15 06:41:28Z" duration="0.023752" asserts="0">
+                <test-case id="1008" name="ReadmeRendersRichContentAndNavigatesWithoutEditing" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.ReadmeRendersRichContentAndNavigatesWithoutEditing" methodname="ReadmeRendersRichContentAndNavigatesWithoutEditing" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="174673990" result="Passed" start-time="2026-12-15 07:40:08Z" end-time="2026-12-15 07:40:08Z" duration="0.014319" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -114,7 +114,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1015" name="T04_ResetRequiresConfirmationExceptForASingleRegion" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T04_ResetRequiresConfirmationExceptForASingleRegion" methodname="T04_ResetRequiresConfirmationExceptForASingleRegion" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1543026773" result="Passed" start-time="2026-12-15 06:41:28Z" end-time="2026-12-15 06:41:28Z" duration="0.026050" asserts="0">
+                <test-case id="1027" name="SplitConsoleReflowsWithoutLosingOutputOrSelection" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.SplitConsoleReflowsWithoutLosingOutputOrSelection" methodname="SplitConsoleReflowsWithoutLosingOutputOrSelection" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="303362520" result="Passed" start-time="2026-12-15 07:40:08Z" end-time="2026-12-15 07:40:08Z" duration="0.017951" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -122,7 +122,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1019" name="T06_AReadOnlySnapshotTracksTheOldLineUntilRerun" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T06_AReadOnlySnapshotTracksTheOldLineUntilRerun" methodname="T06_AReadOnlySnapshotTracksTheOldLineUntilRerun" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1005084495" result="Passed" start-time="2026-12-15 06:41:28Z" end-time="2026-12-15 06:41:28Z" duration="0.020021" asserts="0">
+                <test-case id="1010" name="T01_RunFromReadmeThenRepairBothLoopBoundsAndRerun" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T01_RunFromReadmeThenRepairBothLoopBoundsAndRerun" methodname="T01_RunFromReadmeThenRepairBothLoopBoundsAndRerun" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1450074151" result="Passed" start-time="2026-12-15 07:40:08Z" end-time="2026-12-15 07:40:10Z" duration="2.267284" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -130,7 +130,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1012" name="T06_T12_T18_BreakpointSingleStepCloseCancelMinimizeAndReopen" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T06_T12_T18_BreakpointSingleStepCloseCancelMinimizeAndReopen" methodname="T06_T12_T18_BreakpointSingleStepCloseCancelMinimizeAndReopen" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="2093949993" result="Passed" start-time="2026-12-15 06:41:28Z" end-time="2026-12-15 06:41:28Z" duration="0.305635" asserts="0">
+                <test-case id="1011" name="T02_T13_CrossBoundarySelectionAndSecondaryPaneStayReadOnly" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T02_T13_CrossBoundarySelectionAndSecondaryPaneStayReadOnly" methodname="T02_T13_CrossBoundarySelectionAndSecondaryPaneStayReadOnly" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="633657871" result="Passed" start-time="2026-12-15 07:40:10Z" end-time="2026-12-15 07:40:10Z" duration="0.022955" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -138,7 +138,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1016" name="T07_CurrentDiagnosticJumpsButIdenticalHistoricalTextDoesNot" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T07_CurrentDiagnosticJumpsButIdenticalHistoricalTextDoesNot" methodname="T07_CurrentDiagnosticJumpsButIdenticalHistoricalTextDoesNot" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1183443355" result="Passed" start-time="2026-12-15 06:41:28Z" end-time="2026-12-15 06:41:28Z" duration="0.018771" asserts="0">
+                <test-case id="1015" name="T04_ResetRequiresConfirmationExceptForASingleRegion" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T04_ResetRequiresConfirmationExceptForASingleRegion" methodname="T04_ResetRequiresConfirmationExceptForASingleRegion" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="626411406" result="Passed" start-time="2026-12-15 07:40:10Z" end-time="2026-12-15 07:40:10Z" duration="0.022746" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -146,7 +146,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1006" name="T09_ContextMenuUsesConsoleSelectionEvenIfSourceHadFocus" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T09_ContextMenuUsesConsoleSelectionEvenIfSourceHadFocus" methodname="T09_ContextMenuUsesConsoleSelectionEvenIfSourceHadFocus" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1533239295" result="Passed" start-time="2026-12-15 06:41:28Z" end-time="2026-12-15 06:41:28Z" duration="0.018223" asserts="0">
+                <test-case id="1019" name="T06_AReadOnlySnapshotTracksTheOldLineUntilRerun" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T06_AReadOnlySnapshotTracksTheOldLineUntilRerun" methodname="T06_AReadOnlySnapshotTracksTheOldLineUntilRerun" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="72407511" result="Passed" start-time="2026-12-15 07:40:10Z" end-time="2026-12-15 07:40:10Z" duration="0.019445" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -154,7 +154,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1017" name="T09_ScrolledConsoleDoesNotFollowNewRunsUntilCleared" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T09_ScrolledConsoleDoesNotFollowNewRunsUntilCleared" methodname="T09_ScrolledConsoleDoesNotFollowNewRunsUntilCleared" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="71264876" result="Passed" start-time="2026-12-15 06:41:28Z" end-time="2026-12-15 06:41:29Z" duration="0.030660" asserts="0">
+                <test-case id="1012" name="T06_T12_T18_BreakpointSingleStepCloseCancelMinimizeAndReopen" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T06_T12_T18_BreakpointSingleStepCloseCancelMinimizeAndReopen" methodname="T06_T12_T18_BreakpointSingleStepCloseCancelMinimizeAndReopen" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="2012963458" result="Passed" start-time="2026-12-15 07:40:10Z" end-time="2026-12-15 07:40:11Z" duration="0.305772" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -162,7 +162,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1022" name="T11_TwoLateRepliesCannotStampTheNewRun" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T11_TwoLateRepliesCannotStampTheNewRun" methodname="T11_TwoLateRepliesCannotStampTheNewRun" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1778080359" result="Passed" start-time="2026-12-15 06:41:29Z" end-time="2026-12-15 06:41:29Z" duration="0.297020" asserts="0">
+                <test-case id="1016" name="T07_CurrentDiagnosticJumpsButIdenticalHistoricalTextDoesNot" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T07_CurrentDiagnosticJumpsButIdenticalHistoricalTextDoesNot" methodname="T07_CurrentDiagnosticJumpsButIdenticalHistoricalTextDoesNot" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="888207025" result="Passed" start-time="2026-12-15 07:40:11Z" end-time="2026-12-15 07:40:11Z" duration="0.017378" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -170,7 +170,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1002" name="T12_MinimizeCannotResumeAManuallyPausedRun" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T12_MinimizeCannotResumeAManuallyPausedRun" methodname="T12_MinimizeCannotResumeAManuallyPausedRun" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="341503874" result="Passed" start-time="2026-12-15 06:41:29Z" end-time="2026-12-15 06:41:30Z" duration="0.854125" asserts="0">
+                <test-case id="1006" name="T09_ContextMenuUsesConsoleSelectionEvenIfSourceHadFocus" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T09_ContextMenuUsesConsoleSelectionEvenIfSourceHadFocus" methodname="T09_ContextMenuUsesConsoleSelectionEvenIfSourceHadFocus" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1289001712" result="Passed" start-time="2026-12-15 07:40:11Z" end-time="2026-12-15 07:40:11Z" duration="0.017550" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -178,7 +178,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1018" name="T14_T18_SubmitEditedVersionAndRequestCloseWhilePending" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T14_T18_SubmitEditedVersionAndRequestCloseWhilePending" methodname="T14_T18_SubmitEditedVersionAndRequestCloseWhilePending" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="786719470" result="Passed" start-time="2026-12-15 06:41:30Z" end-time="2026-12-15 06:41:30Z" duration="0.025467" asserts="0">
+                <test-case id="1017" name="T09_ScrolledConsoleDoesNotFollowNewRunsUntilCleared" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T09_ScrolledConsoleDoesNotFollowNewRunsUntilCleared" methodname="T09_ScrolledConsoleDoesNotFollowNewRunsUntilCleared" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="896559603" result="Passed" start-time="2026-12-15 07:40:11Z" end-time="2026-12-15 07:40:11Z" duration="0.027909" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -186,7 +186,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1013" name="T17_DragAllDividersSplitTabsAndRestoreFullscreen" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T17_DragAllDividersSplitTabsAndRestoreFullscreen" methodname="T17_DragAllDividersSplitTabsAndRestoreFullscreen" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="252355073" result="Passed" start-time="2026-12-15 06:41:30Z" end-time="2026-12-15 06:41:30Z" duration="0.024952" asserts="0">
+                <test-case id="1022" name="T11_TwoLateRepliesCannotStampTheNewRun" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T11_TwoLateRepliesCannotStampTheNewRun" methodname="T11_TwoLateRepliesCannotStampTheNewRun" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1559708375" result="Passed" start-time="2026-12-15 07:40:11Z" end-time="2026-12-15 07:40:11Z" duration="0.296088" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -194,7 +194,7 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1003" name="T17_HiddenEditorAndConsoleFocusKeepSourceHistoryIntact" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T17_HiddenEditorAndConsoleFocusKeepSourceHistoryIntact" methodname="T17_HiddenEditorAndConsoleFocusKeepSourceHistoryIntact" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="377285867" result="Passed" start-time="2026-12-15 06:41:30Z" end-time="2026-12-15 06:41:30Z" duration="0.019439" asserts="0">
+                <test-case id="1002" name="T12_MinimizeCannotResumeAManuallyPausedRun" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T12_MinimizeCannotResumeAManuallyPausedRun" methodname="T12_MinimizeCannotResumeAManuallyPausedRun" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="325994570" result="Passed" start-time="2026-12-15 07:40:11Z" end-time="2026-12-15 07:40:12Z" duration="0.853931" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />
@@ -202,7 +202,55 @@
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1007" name="T17_ReorderTabsAndOpenTreeSelectionOnTheRight" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T17_ReorderTabsAndOpenTreeSelectionOnTheRight" methodname="T17_ReorderTabsAndOpenTreeSelectionOnTheRight" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="318284478" result="Passed" start-time="2026-12-15 06:41:30Z" end-time="2026-12-15 06:41:30Z" duration="0.013390" asserts="0">
+                <test-case id="1018" name="T14_T18_SubmitEditedVersionAndRequestCloseWhilePending" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T14_T18_SubmitEditedVersionAndRequestCloseWhilePending" methodname="T14_T18_SubmitEditedVersionAndRequestCloseWhilePending" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="669792789" result="Passed" start-time="2026-12-15 07:40:12Z" end-time="2026-12-15 07:40:12Z" duration="0.023669" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="platform" value="PlayMode" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1013" name="T17_DragAllDividersSplitTabsAndRestoreFullscreen" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T17_DragAllDividersSplitTabsAndRestoreFullscreen" methodname="T17_DragAllDividersSplitTabsAndRestoreFullscreen" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1312198423" result="Passed" start-time="2026-12-15 07:40:12Z" end-time="2026-12-15 07:40:12Z" duration="0.023210" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="platform" value="PlayMode" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1003" name="T17_HiddenEditorAndConsoleFocusKeepSourceHistoryIntact" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T17_HiddenEditorAndConsoleFocusKeepSourceHistoryIntact" methodname="T17_HiddenEditorAndConsoleFocusKeepSourceHistoryIntact" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="917558651" result="Passed" start-time="2026-12-15 07:40:12Z" end-time="2026-12-15 07:40:12Z" duration="0.017637" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="platform" value="PlayMode" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1007" name="T17_ReorderTabsAndOpenTreeSelectionOnTheRight" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.T17_ReorderTabsAndOpenTreeSelectionOnTheRight" methodname="T17_ReorderTabsAndOpenTreeSelectionOnTheRight" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="659139047" result="Passed" start-time="2026-12-15 07:40:12Z" end-time="2026-12-15 07:40:12Z" duration="0.013231" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="platform" value="PlayMode" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1028" name="TextPreferenceSurvivesANewSceneAndResetOnlyChangesZoom" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.TextPreferenceSurvivesANewSceneAndResetOnlyChangesZoom" methodname="TextPreferenceSurvivesANewSceneAndResetOnlyChangesZoom" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1359047232" result="Passed" start-time="2026-12-15 07:40:12Z" end-time="2026-12-15 07:40:12Z" duration="0.019504" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="platform" value="PlayMode" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1024" name="TextShortcutsReachBothLimitsWithoutChangingTheDocument" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.TextShortcutsReachBothLimitsWithoutChangingTheDocument" methodname="TextShortcutsReachBothLimitsWithoutChangingTheDocument" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1904756648" result="Passed" start-time="2026-12-15 07:40:12Z" end-time="2026-12-15 07:40:12Z" duration="0.010650" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="platform" value="PlayMode" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1025" name="ViewMenuChangesSpacingButKeepsTheSelectedRangeAndCaret" fullname="Bogu.Ide.Tests.Play.SandboxInteractions.ViewMenuChangesSpacingButKeepsTheSelectedRangeAndCaret" methodname="ViewMenuChangesSpacingButKeepsTheSelectedRangeAndCaret" classname="Bogu.Ide.Tests.Play.SandboxInteractions" runstate="Runnable" seed="1633191172" result="Passed" start-time="2026-12-15 07:40:12Z" end-time="2026-12-15 07:40:12Z" duration="0.053048" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="platform" value="PlayMode" />

@@ -1,0 +1,17 @@
+IDE play mode active. Device: Metal
+IDE captured Ready_1920x1080.png logical=(x:-480.00, y:-270.00, width:960.00, height:540.00) scale=2 calls=0
+IDE captured Initial_1920x1080.png logical=(x:-480.00, y:-270.00, width:960.00, height:540.00) scale=2 calls=3
+IDE captured Initial_1280x720.png logical=(x:-480.00, y:-270.00, width:960.00, height:540.00) scale=1.333333 calls=3
+IDE captured Initial_2560x1440.png logical=(x:-480.00, y:-270.00, width:960.00, height:540.00) scale=2.666667 calls=3
+IDE captured Initial_1920x1200.png logical=(x:-480.00, y:-300.00, width:960.00, height:600.00) scale=2 calls=3
+IDE captured Breakpoint_1920x1080.png logical=(x:-480.00, y:-270.00, width:960.00, height:540.00) scale=2 calls=0
+IDE captured Corrected_1920x1080.png logical=(x:-480.00, y:-270.00, width:960.00, height:540.00) scale=2 calls=5
+IDE captured Submitted_1920x1080.png logical=(x:-480.00, y:-270.00, width:960.00, height:540.00) scale=2 calls=5
+IDE captured English_1920x1080.png logical=(x:-480.00, y:-270.00, width:960.00, height:540.00) scale=2 calls=5
+IDE captured Diagnostic_1920x1080.png logical=(x:-480.00, y:-270.00, width:960.00, height:540.00) scale=2 calls=0
+IDE captured Reference_1920x1080.png logical=(x:-480.00, y:-270.00, width:960.00, height:540.00) scale=2 calls=3
+IDE captured QuickOpen_1920x1080.png logical=(x:-480.00, y:-270.00, width:960.00, height:540.00) scale=2 calls=3
+IDE captured TextOptions_1920x1080.png logical=(x:-480.00, y:-270.00, width:960.00, height:540.00) scale=2 calls=3
+IDE captured LargeReference_1280x720.png logical=(x:-480.00, y:-270.00, width:960.00, height:540.00) scale=1.333333 calls=3
+IDE captured SmallReference_1280x720.png logical=(x:-480.00, y:-270.00, width:960.00, height:540.00) scale=1.333333 calls=3
+IDE review passed.

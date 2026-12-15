@@ -125,3 +125,19 @@
 | TypeVisual3.log | b99ebd2f738b7039d61ce00b5887e13c50ebc03e2bcd744df224d35029e9aa14 |
 | EditMode.xml | cc400f73af7c61fca41cfbae7649a0a97dc2822850da62ae7fdfb4dd0e4428c1 |
 | PlayMode.xml | 9bedabb3bcc167b3dc70c0f49f06101148b2c588f0fd53d58a4d1b96712ade7c |
+
+### 2026-12-15 15:41 V01 蛇瞳绿版与文字设置独立验收
+
+- 对照 04_电脑界面/VSCode_蛇瞳绿版，Unity_Frame 中 11 张 PNG 与工作树对应文件逐字节一致，独立图标 36 张同样一致。复查 IdeWindow.prefab，10 张有效分层和全部 36 张图标均有直接引用。Frame10 的 Alpha 通道全为 0，保留该文件但不参与绘制。
+- 主负责人在 Unity 2023.2.20f1 运行，独立解析 .harness/tmp/snake 下最终两份 XML。FinalEditMode 为 131/131，耗时 0.530 秒。FinalPlayMode 为 28/28，耗时 7.063 秒。均 0 失败、0 跳过、0 未决。1,000 次标签切换和 100 次关闭重开耗时 1.32 秒，复用 43 个文本行组件。
+- 新增 10 项 EditMode 验证标准、紧凑字距与 90%、100%、110%、120% 四档缩放，行高依次为 20、22、24、26，核对中英文混排、半像素累计位置和实际字形网格。新增 6 项 PlayMode，覆盖 Ctrl 加减与归零、Ctrl 加滚轮、普通滚轮、查看菜单、代码光标和选区、README 双栏折叠、控制台分屏与输出、偏好重载、翻页及水平条。原标准字形断言保留并显式选择标准字距。原点击循环表达式的测试依据实际渲染位置发射射线。
+- 偏好用例按场景加载时机赋予独立 GUID 测试键，卸载后重载同一场景核对 120% 标准字距，Ctrl+0 只重置字号，退出后单独删除测试键。截图工具切断偏好键后重新绑定，不保存截图时的缩放。键盘与组合滚轮验证通过生产事件处理入口，未测试操作系统键盘设备或不同平台的物理滚轮。
+- 首轮 120% 标准双栏在 720p 时第 10 行与水平滚动条重叠，100% 单栏另有半行行号。修正后绘制、光标跟随、点击与翻页使用完整行数，有横条时预留 11 个逻辑像素。新增 CodeRowsAndPagedCaretStayAboveTheHorizontalScrollbar，实测两种布局的完整行边界、水平条位置、PageDown 和 PageUp 后光标所在行，最终通过。
+- FinalReview.log 记录 Metal 下 IDE review passed，.harness/reports/Snake/screens 的 15 张 PNG 均可解码且符合标称尺寸。复看 720p 初始单栏 11 行，120% 标准双栏 9 行，90% 紧凑双栏 12 行，行号与正文均在横条上方。另检查 1080p 的文字设置、README 副栏和控制台，菜单勾选与预期一致。以 1080p 初始画面对照无字框架，顶栏导航、窗口工具组、活动栏、绿顶线、左下绿块、搜索框上边及运行工具图标区域逐像素一致。左上蛇瞳标志按 #191A1B 底色合成透明层后也逐像素一致。动态标题和文字不纳入该像素比对。
+- 本轮未发现阻塞交付的问题。上述画面证据来自 macOS Metal，未单独验证 Windows 实机。
+
+| 最终证据 | SHA-256 |
+| --- | --- |
+| FinalEditMode.xml | adaedc3f7f63cd7e7230bf1ddf49f249d0b190cd604c6d629a5a0bcc5b34c461 |
+| FinalPlayMode.xml | 36fcb7c9b4bede2f6e768fc7e8bc23718371641c874e22a2ef469ee45bf4de65 |
+| FinalReview.log | ba7661a01359fc32f696b4224cb6857c3313a099f5f2fcde4526e72539d3437a |

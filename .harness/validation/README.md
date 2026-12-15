@@ -31,3 +31,9 @@
 从工作树根目录运行 `python3 .harness/validation/font_charset.py` 输出字符清单。用支持 C++17 的编译器和 FreeType 编译 font_bake.cpp。将三个 BDF、NotoSansSC-Medium.otf 和 JetBrainsMono-Medium.ttf 放在构建时的当前目录。生成器从标准输入读入字符清单、向标准输出写出二进制，先保存为临时文件并检查退出码，再用于替换 Fonts/WorkspacePixels.bytes。字体文件、FreeType 版本及界面字符串的变化可能影响字表。
 
 原始测试 XML 位于 .harness/tmp/type/original-xml。新版测试归档时只把检出目录转换成相对路径。复测前对比页可在 reports/FontComparison.html 打开。播放器复现时，Windows 打包脚本默认输出到 .harness/builds/HD。
+
+## 蛇瞳绿版复测
+
+新截图在 `.harness/reports/Snake/screens`。VisualReview 临时绑定空偏好键，仅改变当前播放实例的字号与字距。除原有画面外核对文字设置、120% 标准双栏和 90% 紧凑双栏。测试使用独立随机键。原始日志及 XML 在 `.harness/tmp/snake/Final*`。
+
+沿用上文的隔离构建步骤，当前两个临时目录为 `.harness/tmp/snake/Windows/BoguIde` 与 `.harness/tmp/snake/Mac/BoguIde`，均无 Probe。用 `python3 .harness/validation/package_windows.py --snake` 打包到 builds/Snake，已有同名文件时会停止。可在工作树根目录运行 `shasum -a 256 -c .harness/reports/Snake/Art.sha256` 和 `shasum -a 256 -c .harness/reports/Snake/Packages.sha256` 分别核对素材及三个交付包。

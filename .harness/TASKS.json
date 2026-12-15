@@ -31,7 +31,9 @@
     "owner": "ui",
     "scope": "实际场景与模块化预制体",
     "deps": [],
-    "status": "验收通过"
+    "status": "验收通过",
+    "patch": "e157e5b",
+    "verification": "蛇瞳绿版与文字设置复验通过，见 reports/Snake 和 agents/qa.md"
   },
   {
     "id": "D03",
@@ -102,6 +104,8 @@
     "owner": "qa",
     "scope": "独立测试与回归",
     "deps": [],
-    "status": "验收通过"
+    "status": "验收通过",
+    "patch": "e157e5b",
+    "verification": "蛇瞳绿版与文字设置复验通过，见 reports/Snake 和 agents/qa.md"
   }
 ]
