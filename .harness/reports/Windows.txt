@@ -1,0 +1,15 @@
+Windows x64 Mono
+BoguIde.exe PE32+ AMD64 0x8664
+One IDE scene and runtime assemblies present
+Bogu.Ide.CLanguage.dll
+Bogu.Ide.Contracts.dll
+Bogu.Ide.Core.dll
+Bogu.Ide.Entry.dll
+Bogu.Ide.UnityUI.dll
+CLanguage.dll
+No game Assembly-CSharp or test assemblies
+ZIP entries: 142
+ZIP CRC: passed
+ZIP bytes: 30431743
+SHA-256: 4322ad0d135fb7d0ce80d3733901101357c8d0e43a361055edfb4f29410433ec
+Cross-build checked on macOS. Not launched on Windows.

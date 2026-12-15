@@ -1,0 +1,12 @@
+Unity 2023.2.20f1 · macOS Standalone · isolated fixture
+Initializing Metal device caps: Apple M5
+T09: Player EOF, scrolling, clear and output budget passed.
+A01: Boot, public run, three records, close and reopen passed.
+T16: Run 1 Completed exit=19 steps=14 codes=
+T16: Run 2 Failed exit=0 steps=16 codes=MEMORY,LEAK
+T16: Run 3 Failed exit=0 steps=18 codes=FREE
+T16: Run 4 Failed exit=0 steps=44 codes=STACK
+T16: Run 5 Failed exit=0 steps=256 codes=INSTRUCTIONS
+T16: Run 6 Completed exit=13 steps=3 codes=
+T16: Isolated player checks passed.
+Exit code 0

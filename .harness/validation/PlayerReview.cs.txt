@@ -1,0 +1,142 @@
+/*
+ * @Description: 仅在 Worktree 内的临时移植副本中执行，绝不装入交付场景
+ */
+using System;
+using System.Linq;
+using UnityEngine;
+using Bogu.Ide.UnityUI;
+using UnityEngine.EventSystems;
+using Bogu.Ide.Core;
+using Bogu.Ide.Entry;
+using Bogu.Ide.Contracts;
+
+namespace Bogu.Ide.Probe
+{
+    // 独立播放器从交付场景启动，先验证用户流程，再逐次破坏并恢复 C 运行环境。
+    public sealed class PlayerReview : MonoBehaviour
+    {
+        private int frame;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void Launch()
+        {
+            if(Application.isBatchMode)new GameObject("Worktree probe").AddComponent<PlayerReview>();
+        }
+
+        private void Update()
+        {
+            if(++frame<4)return;
+            enabled=false;
+            try
+            {
+                var host=FindFirstObjectByType<IdeHost>();
+                var session=host.Session;
+                session.EventInterval=0;
+                session.Run();
+                for(int i=0;i<300 && session.IsRunning;i++)session.Advance();
+                Check(session.Marks.SequenceEqual(new[]{1,2,3}),"Baseline");
+                Check(session.LastResult.ExitCode==0 && !session.LastResult.Diagnostics.Any(d=>!d.Warning),"Baseline exit");
+                TestConsole(host);
+                Check(host.RequestClose(),"Close");
+                session.Reopen();
+                Check(!session.IsClosed && !session.HasRun,"Reopen");
+                Check(host.RequestClose(),"Release");
+                Debug.Log("A01: Boot, public run, three records, close and reopen passed.");
+                using(var backend=IdeHost.CreateRunner())
+                {
+                    Verify(backend,"int main(void){int *p=malloc(1024);if(!p)return 19;free(p);return 2;}",19);
+                    Verify(backend,"int main(void){int *p=malloc(sizeof(int));p[1]=9;return 7;}",-1);
+                    Verify(backend,"int main(void){int *p=malloc(sizeof(int));free(p);free(p);return 7;}",-1);
+                    Verify(backend,"int f(int n){return f(n+1)+1;}int main(void){return f(1);}",-1);
+                    Verify(backend,"int main(void){for(;;){}return 0;}",-1);
+                    Verify(backend,"int main(void){return 13;}",13);
+                }
+                Debug.Log("T16: Isolated player checks passed.");
+                Application.Quit(0);
+            }
+            catch(Exception ex){Debug.LogException(ex);Application.Quit(1);}
+        }
+
+        // 在播放器的场景实例里滚动、清空和再次输出，另验证 EOF 和超额停止。
+        private static void TestConsole(IdeHost host)
+        {
+            var view=host.GetComponent<IdeView>();
+            var session=host.Session;
+            PointerEventData Point(int x,int y)=>new PointerEventData(EventSystem.current){
+                clickCount=1,position=RectTransformUtility.WorldToScreenPoint(null,
+                    view.window.TransformPoint(new Vector3(x-480,270-y,0)))};
+            string Visible()=>string.Join("\n",view.terminal.rows.Where(r=>r.gameObject.activeInHierarchy)
+                .Select(r=>string.Concat(r.runs.Select(g=>g.text))));
+            void Run()
+            {
+                session.Run();
+                for(int i=0;i<100 && session.IsRunning;i++)session.Advance();
+                view.Refresh();
+            }
+            view.Refresh();
+            view.OnPointerClick(Point(864,370));
+            for(int i=0;i<4;i++)Run();
+            var scroll=Point(view.terminal.X+38,view.terminal.Y+66);
+            scroll.scrollDelta=Vector2.up;
+            string bottom=Visible();
+            view.OnScroll(scroll);
+            string earlier=Visible();
+            Check(earlier!=bottom && bottom.Contains("exit code 0"),"Scroll");
+            Run();
+            Check(Visible()==earlier,"Scroll lock");
+            view.OnPointerClick(Point(810,370));
+            Check(session.ConsoleText=="","Clear");
+            Run();
+            Check(Visible().Contains("exit code 0"),"Follow");
+            using(var backend=IdeHost.CreateRunner())
+            {
+                var req=new RunRequest{Sources=new[]{"main.c"},MaxOutput=32};
+                req.Files["main.c"]="#include <stdio.h>\nint main(void){return getchar()==EOF?42:0;}";
+                using(var vm=backend.Start(req))
+                {
+                    vm.Advance(1024);
+                    Check(vm.State==RunState.Completed && vm.Result.ExitCode==42,"EOF");
+                }
+                req.Files["main.c"]="#include <stdio.h>\nint main(void){for(int i=0;i<128;i++)putchar('x');return 0;}";
+                string text="";
+                req.OnOutput=(_,part)=>text+=part;
+                using(var vm=backend.Start(req))
+                {
+                    for(int i=0;i<512 && text=="" && vm.State==RunState.Running;i++)vm.Advance(1);
+                    Check(text.Length==1,"First character");
+                    text="";
+                    for(int i=0;i<100 && vm.State==RunState.Running;i++)vm.Advance(128);
+                    Check(vm.State==RunState.Failed && vm.Result.Output.Length==32 && text.Length==31 &&
+                        vm.Result.Diagnostics.Any(d=>d.Source==ErrorSource.Resource),"Output limit");
+                }
+            }
+            Debug.Log("T09: Player EOF, scrolling, clear and output budget passed.");
+        }
+
+        private static long run;
+        private static void Verify(ICompilerBackend backend,string source,int expected)
+        {
+            var input=new RunRequest{RunId=++run,Sources=new[]{"main.c"},MaxInstructions=256,MaxHeap=64,MaxStack=8};
+            input.Files["main.c"]="#include <stdlib.h>\n"+source;
+            using(var vm=backend.Start(input))
+            {
+                for(int i=0;i<20 && vm.State==RunState.Running;i++)vm.Advance(128);
+                var result=vm.Result;
+                Debug.Log("T16: Run "+run+" "+vm.State+" exit="+result.ExitCode+" steps="+result.Instructions+
+                    " codes="+string.Join(",",result.Diagnostics.Select(d=>d.Code)));
+                if(expected<0)
+                {
+                    string code=new[]{"","","MEMORY","FREE","STACK","INSTRUCTIONS"}[run];
+                    Check(result.Diagnostics.Any(d=>!d.Warning && d.Code==code),"Expected "+code);
+                    Check(vm.State==RunState.Failed && result.Instructions>0 && result.Diagnostics.Any(d=>!d.Warning &&
+                        (d.Source==ErrorSource.Resource || d.Source==ErrorSource.Program)),"Expected runtime fault");
+                }
+                else Check(vm.State==RunState.Completed && result.ExitCode==expected,"Return code");
+            }
+        }
+
+        private static void Check(bool valid,string name)
+        {
+            if(!valid)throw new InvalidOperationException(name+" failed.");
+        }
+    }
+}

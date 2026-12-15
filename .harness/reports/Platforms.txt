@@ -1,0 +1,4 @@
+Unity 2023.2.20f1
+Active: StandaloneOSX
+StandaloneWindows64: True
+StandaloneOSX: True

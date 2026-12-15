@@ -1,0 +1,14 @@
+IDE Mono probe started at 2026-12-15T12:25:37.5338850+08:00 pid=14670 smoke=False profile=True
+IDE stability sample seconds=0.0 cycles=1 reopens=0 maxCycleMs=45.93 peakBytes=37634048 allocatedBytes=37634048 managedBytes=4964064
+IDE live sample cycles=100 reopens=4 managedBytes=4472536 residentBytes=39895040
+IDE live sample cycles=600 reopens=29 managedBytes=4472568 residentBytes=39895040
+IDE live sample cycles=1100 reopens=54 managedBytes=4472632 residentBytes=39895040
+IDE live sample cycles=1600 reopens=79 managedBytes=4472632 residentBytes=39895040
+IDE live sample cycles=2100 reopens=104 managedBytes=4472536 residentBytes=39895040
+IDE live sample cycles=2600 reopens=129 managedBytes=4472568 residentBytes=39895040
+IDE live sample cycles=3100 reopens=154 managedBytes=4472632 residentBytes=39895040
+IDE live sample cycles=3600 reopens=179 managedBytes=4472632 residentBytes=39895040
+IDE live sample cycles=4100 reopens=204 managedBytes=4472536 residentBytes=39895040
+IDE live sample cycles=4600 reopens=229 managedBytes=4472568 residentBytes=39895040
+IDE live sample cycles=5100 reopens=254 managedBytes=4472632 residentBytes=39895040
+IDE Mono probe completed at 2026-12-15T12:25:37.9914130+08:00 cycles=5100 reopens=254

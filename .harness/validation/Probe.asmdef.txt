@@ -1,0 +1,1 @@
+{"name":"Bogu.Ide.Probe","references":["Bogu.Ide.Contracts","Bogu.Ide.Core","Bogu.Ide.Entry","Bogu.Ide.UnityUI","UnityEngine.UI"],"autoReferenced":true}

@@ -23,5 +23,5 @@
     "Tests except asmdef",
     ".harness/agents/qa*"
   ],
-  "unity": "root 独立 Mac 和 Windows 构建"
+  "unity": "已释放，无 Unity 任务"
 }

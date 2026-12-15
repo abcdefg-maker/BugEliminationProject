@@ -1,0 +1,39 @@
+# 波咕内置 IDE · 独立版交付
+
+2026 年 12 月 15 日。开发分支 `codex/ide-development`，模块代码提交 `1caf3b5`，Unity 2023.2.20f1。
+
+## 试玩入口
+
+- 本机可以直接打开 [BoguIde.app](builds/BoguIde-macOS/BoguIde.app)，也可取用 [macOS 通用包](builds/BoguIde-macOS.zip)。
+- [Windows x64 版](builds/BoguIde-Windows-x64.zip) 要完整解压后运行 BoguIde.exe。
+- 在 Unity 中打开当前 Worktree，双击 [IdeSandbox.unity](../Assets/BoguIde/Scenes/IdeSandbox.unity)，按 Play。场景与 6 个预制体均已保存。移植可用 [Unity 模块压缩包](builds/BoguIde-Unity.zip)。保留全部 meta。
+- 构建包位于当前 Worktree 的 .harness/builds，按约定仅保留本地。源码、配置、测试、报告和 [复现说明](validation/README.md) 已纳入版本控制。
+
+## 验证“首尾漏印”
+
+进入后先按 F5。当前程序只为第 2、3、4 份档案盖章。点击编辑，调整第 7 行循环的起点和上界，让下标遍历 0 到 count 之前。重新运行后应五份各盖一次。点击「提交结果」验证其他输入。支持在第 8 行调用前停住，按 F10 观察下一次调用。
+
+![首次运行](reports/screens/Initial_1280x720.png)
+
+[双栏阅读](reports/screens/Reference_1920x1080.png) · [快速打开](reports/screens/QuickOpen_1920x1080.png) · [断点](reports/screens/Breakpoint_1920x1080.png) · [修复后](reports/screens/Corrected_1920x1080.png) · [提交通过](reports/screens/Submitted_1920x1080.png) · [英文模式](reports/screens/English_1920x1080.png) · [诊断定位](reports/screens/Diagnostic_1920x1080.png)
+
+## 验收结论
+
+| 核验 | 实测 |
+|---|---|
+| Unity 测试 | [EditMode 114 项](reports/EditMode.xml) 和 [PlayMode 22 项](reports/PlayMode.xml) 全通过，零跳过 |
+| 交互 | 真实保存场景加载、指针事件、编辑与撤销、分屏、断点、控制台、坏档恢复、提交版本和最小化都经过测试 |
+| 画面 | [12 张播放模式截图](reports/Render.txt)，覆盖 1280×720、1920×1080、2560×1440 和 1920×1200。首次和修复后的 1080p 截图中，顶栏与图形终端均与相应基准逐像素一致。细节见 [UI 复核](agents/ui.md) |
+| 压力 | 500 次不同源码编译运行、10,000 次随机编辑、1,250 次越界粘贴、500 次异步取消、1,000 次标签切换、100 次关开。窗口行对象池维持 43 行 |
+| 独立性 | [空白副本验证](reports/Isolation.txt) 只依赖模块、内置组件和 uGUI。没有旧游戏程序集。macOS Metal [播放器复测](reports/Player.txt) 覆盖启动、输出、清屏、内存错误、资源限额与重跑 |
+| 稳定性 | 30 分钟 [首轮纯运行时长测](reports/Soak.txt) 与 [最终核心加速复测](reports/Profile.txt) 分开记录。后者完成 5,100 轮及 254 次重开，预热后 11 次完整回收采样极差为 96 字节。两项都未模拟半小时的图形界面操作 |
+| 交付校验 | [Windows x64 构建检查](reports/Windows.txt) 和 [三份压缩包摘要](reports/Packages.sha256)。macOS 本机通用包验证 arm64 与 x86_64，应用签名完整性检查通过 |
+
+## 使用边界
+
+- 这次范围是 M0–M4。宿主可订阅自动补存通知。正式 WorkScene、GameManager、虚拟桌面、工单 HUD、正式判定服务和剧情存档仍然独立。没有合并、推送或切换原工程分支。
+- 运行器采用 CLanguage 0.23.230 及适配层，支持教学 C 子集。单步以关键事件为单位。样例的公开和自定义输入采用一个有符号整数。完整标准兼容、任意 C 工程、所有指针别名行为和任意宿主调用的超时均不作保证。
+- Windows x64 在 macOS 交叉构建并静态检查，尚无 Windows 实机运行结论。macOS 执行验证使用同版、同场景、同资源的独立测试播放器。交付包已去掉测试入口。未手测原生输入法候选、系统剪贴板或实体键盘。非整数缩放下小字像素间距可能略有差异。
+- 工程内已有字体与美术仅用于此次本地开发。公开发行前应核对原项目素材授权。
+
+[作者操作手册](../Assets/BoguIde/Documentation/README.md) · [程序集和接入](ARCHITECTURE.md) · [语言及限制](agents/backend.md) · [独立 QA 矩阵](agents/qa.md) · [验收时间线](ACCEPTANCE.md)
