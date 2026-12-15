@@ -54,7 +54,7 @@ namespace Bogu.Ide.UnityUI
         }
 
         private void ToggleSide() { showSide = !showSide; full = Full.None; }
-        private void ToggleDock() { showDock = !showDock; full = Full.None; }
+        private void ToggleDock() { showDock = !showDock; full = Full.None; if (!showDock) focus = Focus.Source; }
 
         private void DrawEditorTools(int x, int width)
         {
@@ -211,13 +211,13 @@ namespace Bogu.Ide.UnityUI
                     Item(L("重做", "Redo") + "  Ctrl+Y", () => Undo(true));
                     Item(L("剪切", "Cut") + "  Ctrl+X", () => Copy(true));
                     Item(L("复制", "Copy") + "  Ctrl+C", () => Copy());
-                    Item(L("粘贴", "Paste") + "  Ctrl+V", () => Apply(GUIUtility.systemCopyBuffer, true));
+                    if (CanWrite(Active)) Item(L("粘贴", "Paste") + "  Ctrl+V", () => Apply(GUIUtility.systemCopyBuffer, true));
                     Item(L("查找", "Find") + "  Ctrl+F", () => Search(false));
                     Item(L("全局搜索", "Project search") + "  Ctrl+Shift+F", () => Search(true));
                     break;
                 case 2:
                     Item(L("全选", "Select all") + "  Ctrl+A", SelectAll);
-                    if (Active != null) Item(L("选择单词", "Select word"), () => Active.SelectWord(Active.cursor));
+                    if (SourceFocused && Active != null) Item(L("选择单词", "Select word"), () => Active.SelectWord(Active.cursor));
                     break;
                 case 3:
                     Item(L("侧栏", "Sidebar") + "  Ctrl+B", ToggleSide);

@@ -159,7 +159,13 @@ namespace Bogu.Ide.UnityUI
 
         private Tabs main, other, current;
         private DocumentView Active => current.Active;
-        private bool CanWrite(DocumentView d) => d != null && current == main && !d.snapshot && session.Editing && !session.ReadOnly(d.path);
+        // 焦点与可见性同时成立才允许文档命令，防止终端全屏后修改被遮住的源码。
+        private bool SourceFocused => session != null && current != null && full != Full.Terminal &&
+            focus == Focus.Source && CurrentPanel && CurrentPanel.gameObject.activeInHierarchy;
+        private bool ConsoleFocused => session != null && focus == Focus.Console && page == Page.Console &&
+            terminal && terminal.gameObject.activeInHierarchy;
+        private bool CanWrite(DocumentView d) => SourceFocused && d != null && d == Active && current == main &&
+            !d.snapshot && session.Editing && !session.ReadOnly(d.path);
         private readonly Stack<Hit> backward = new Stack<Hit>(), forward = new Stack<Hit>();
         private IdePanel CurrentPanel => current == main ? source : reference;
         private Hit Position => Active == null || Active.snapshot ? null :
@@ -377,14 +383,15 @@ namespace Bogu.Ide.UnityUI
             int lines = Mathf.Max(2, (CurrentPanel.H - 3) / 21);
             if (Active.Row < Active.scroll || Active.Row >= Active.scroll + lines)
                 Active.scroll = Mathf.Max(0, Active.Row - lines / 2);
-            int width = Mathf.Max(48, CurrentPanel.W - 85);
+            int inset = CurrentPanel.X + CurrentPanel.W == Right ? 48 : 0;
+            int width = Mathf.Max(48, CurrentPanel.W - 85 - inset);
             int x = Active.Pixels(Active.cursor);
             Active.pan = Mathf.Clamp(Active.pan, Mathf.Max(0, x - width), x);
         }
 
         private void Apply(string value, bool clipboard = false)
         {
-            if (Active == null) return;
+            if (!SourceFocused || Active == null) return;
             if (!CanWrite(Active))
             {
                 session.Notice(Active.snapshot || current == other || session.ReadOnly(Active.path) ?
@@ -399,6 +406,7 @@ namespace Bogu.Ide.UnityUI
 
         private void Replace(DocumentView d, int start, int length, string value, EditAction action)
         {
+            if (!CanWrite(d)) return;
             value = value.Replace("\r\n", "\n").Replace('\r', '\n');
             if (!session.Edit(d.path, start, length, value, action))
             {
@@ -435,8 +443,8 @@ namespace Bogu.Ide.UnityUI
 
         private void Copy(bool cut = false)
         {
-            if (focus == Focus.Console) { CopyConsole(); return; }
-            if (Active == null || Active.Count == 0) return;
+            if (ConsoleFocused) { if (!cut) CopyConsole(); return; }
+            if (!SourceFocused || Active == null || Active.Count == 0 || (cut && !CanWrite(Active))) return;
             GUIUtility.systemCopyBuffer = SelectedText;
             if (cut) Apply("");
         }

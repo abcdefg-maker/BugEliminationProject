@@ -53,6 +53,27 @@ namespace Bogu.Ide.UnityUI
             return n < text.Length && text[n] == ' ' ? n : 0;
         }
 
+        // 列表续行从正文起笔。优先在句读和单词之间断行，避免句号单独落在下一行。
+        private static int HangingIndent(string text)
+        {
+            if (text.StartsWith("- ") || text.StartsWith("* ")) return 16;
+            int n = 0;
+            while (n < text.Length && char.IsDigit(text[n])) n++;
+            return n > 0 && n < 8 && n + 1 < text.Length && text[n] == '.' && text[n + 1] == ' ' ? (n + 2) * 8 : 0;
+        }
+
+        private static int WrapAt(string s, int first, int overflow)
+        {
+            int lower = first + Math.Max(3, (overflow - first) / 3);
+            for (int i = overflow; i >= lower; i--)
+            {
+                char previous = s[i - 1];
+                if (char.IsWhiteSpace(previous) || "，。；、！？：,;!?".IndexOf(previous) >= 0) return i;
+            }
+            if (overflow - first > 3 && "，。；、！？：,.?!)]）】".IndexOf(s[overflow]) >= 0) return overflow - 2;
+            return overflow;
+        }
+
         private List<Paragraph> LayoutReadme(DocumentView d, int width, out int height)
         {
             int y = 9, hide = 0;
@@ -135,6 +156,7 @@ namespace Bogu.Ide.UnityUI
                 else
                 {
                     int x = 23, offset = 0;
+                    int continuation = 23 + HangingIndent(text);
                     string[] pieces;
                     try { pieces = Inline.Split(text); }
                     catch (RegexMatchTimeoutException) { pieces = new[] { text }; }
@@ -156,12 +178,15 @@ namespace Bogu.Ide.UnityUI
                             int next = IdeTypeface.Advance(s[j], Face.Small);
                             if (pen + next > width + 23)
                             {
-                                if (j > from) block.Add(x, start + offset + skip + from, s.Substring(from, j - from), style, url);
+                                int cut = WrapAt(s, from, j);
+                                if (cut > from) block.Add(x, start + offset + skip + from, s.Substring(from, cut - from), style, url);
                                 blocks.Add(block);
                                 y += block.h;
                                 block = new Paragraph { line = i, y = y, h = 22 };
-                                x = pen = 23;
-                                from = j;
+                                x = pen = continuation;
+                                from = cut;
+                                j = cut - 1;
+                                continue;
                             }
                             pen += next;
                         }
@@ -203,7 +228,7 @@ namespace Bogu.Ide.UnityUI
 
         private void DrawReadme(IdePanel p, Tabs tabs, DocumentView d)
         {
-            int width = p.W - 45;
+            int width = p.W - 23 - (p.X + p.W == Right ? 48 : 22);
             if (d.revealReadme)
             {
                 // 只展开目标所在的祖先标题。

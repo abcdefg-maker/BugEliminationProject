@@ -9,6 +9,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using Bogu.Ide.Entry;
@@ -131,6 +132,26 @@ namespace Bogu.Ide.Editor
                         break;
                     case 11:
                         Capture("Diagnostic");
+                        if(!s.Close())throw new InvalidOperationException("Review close failed.");
+                        view.Refresh();
+                        s.Reopen();
+                        if(!s.ResetProject())throw new InvalidOperationException("Review template reset failed.");
+                        view.Refresh();
+                        s.Run();
+                        break;
+                    case 12:
+                        DragReference();
+                        break;
+                    case 13:
+                        if(!view.reference.gameObject.activeInHierarchy)
+                            throw new InvalidOperationException("Read-only reference did not open.");
+                        Capture("Reference");
+                        Press(KeyCode.P,EventModifiers.Control);
+                        foreach(char c in "stamp.c")Press(KeyCode.None,EventModifiers.None,c);
+                        break;
+                    case 14:
+                        Capture("QuickOpen");
+                        Press(KeyCode.Escape);
                         Finish(null);
                         return;
                 }
@@ -138,6 +159,25 @@ namespace Bogu.Ide.Editor
                 firstFrame=Time.frameCount+3;
             }
             catch(Exception e){Finish(e.ToString());}
+        }
+
+        // 界面命令走玩家实际使用的键盘和拖放入口。
+        private static void Press(KeyCode key,EventModifiers modifiers=EventModifiers.None,char character='\0')
+        {
+            if(!view.HandleKey(new Event{type=EventType.KeyDown,keyCode=key,modifiers=modifiers,character=character}))
+                throw new InvalidOperationException("Review key was ignored: "+key);
+        }
+        private static void DragReference()
+        {
+            Vector2 Point(float x,float y)=>RectTransformUtility.WorldToScreenPoint(camera,
+                view.window.TransformPoint(new Vector3(x-480,270-y,0)));
+            var data=new PointerEventData(EventSystem.current){
+                pressPosition=Point(560,53),position=Point(812,176),dragging=true,
+                pointerPressRaycast=new RaycastResult{module=canvas.GetComponent<GraphicRaycaster>()}
+            };
+            view.OnBeginDrag(data);
+            view.OnDrag(data);
+            view.OnEndDrag(data);
         }
 
         // 使用与编辑器相同的区域接口修改示例，不写入模板。

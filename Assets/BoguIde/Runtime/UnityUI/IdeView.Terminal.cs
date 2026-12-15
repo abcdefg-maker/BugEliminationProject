@@ -15,8 +15,8 @@ namespace Bogu.Ide.UnityUI
 {
     public sealed partial class IdeView
     {
-        private int archivePage, shownMarks, consoleScroll, consoleAnchor, consoleEnd;
-        private bool following, stoppedAt, pendingSubmit;
+        private int archivePage, shownMarks, consoleScroll, consoleAnchor, consoleEnd, consoleLimit;
+        private bool following, stoppedAt, pendingSubmit, incompleteInput;
         private string consoleText = "", custom = "";
         private long seenRun;
         private bool followFirstEvent;
@@ -29,7 +29,7 @@ namespace Bogu.Ide.UnityUI
             seenRun = 0;
             lastError = null;
             following = true;
-            stoppedAt = pendingSubmit = false;
+            stoppedAt = pendingSubmit = incompleteInput = false;
             custom = session.BatchSize.ToString();
             consoleText = "";
         }
@@ -104,6 +104,15 @@ namespace Bogu.Ide.UnityUI
         {
             full = Full.None;
             showDock = true;
+            // 输入尚未完成时保留测试页，不能回退到先前已选定的参数。
+            if (incompleteInput || session.BatchSize < session.MinInput || session.BatchSize > session.MaxInput)
+            {
+                OpenPage(Page.Cases);
+                session.Notice(L("请输入范围内的整数", "Enter an integer within range.") +
+                    "  " + session.MinInput + " - " + session.MaxInput);
+                return;
+            }
+            if (focus == Focus.Input) focus = Focus.Source;
             pendingSubmit = false;
             if (!split) page = GraphicsEnabled ? Page.Graphics : Page.Console;
             session.Run();
@@ -137,6 +146,7 @@ namespace Bogu.Ide.UnityUI
             showDock = true;
             if (full == Full.Source) full = Full.None;
             if (next == Page.Graphics) split = false;
+            if ((focus == Focus.Input && next != Page.Cases) || (focus == Focus.Console && next != Page.Console)) focus = Focus.Source;
             page = next;
         }
 
@@ -144,6 +154,12 @@ namespace Bogu.Ide.UnityUI
         {
             full = full == value ? Full.None : value;
             if (value == Full.Terminal) showDock = true;
+            if (full == Full.Terminal)
+            {
+                searchOpen = false;
+                focus = page == Page.Console ? Focus.Console : Focus.Terminal;
+            }
+            else focus = Focus.Source;
         }
 
         private void ToggleSplit()
@@ -184,7 +200,11 @@ namespace Bogu.Ide.UnityUI
                 Button(terminalHeader, x - 7, 1, n + 12, 32, () =>
                 {
                     if (clicks > 1) ToggleFull(Full.Terminal);
-                    else OpenPage(next);
+                    else
+                    {
+                        OpenPage(next);
+                        focus = next == Page.Console ? Focus.Console : Focus.Terminal;
+                    }
                 });
             }
             if (session.IsRunning && w >= 680)
@@ -223,7 +243,7 @@ namespace Bogu.Ide.UnityUI
             dockSplit.gameObject.SetActive(GraphicsEnabled);
             Button(terminalHeader, w - 106, 1, 37, 33, ToggleSplit, L("终端分屏", "Split terminal"));
             Button(terminalHeader, w - 62, 1, 30, 33, () => ToggleFull(Full.Terminal), L("终端全屏", "Maximize panel"));
-            Button(terminalHeader, w - 30, 1, 30, 33, () => { full = Full.None; showDock = false; }, L("收起终端", "Hide panel"));
+            Button(terminalHeader, w - 30, 1, 30, 33, () => { full = Full.None; showDock = false; focus = Focus.Source; }, L("收起终端", "Hide panel"));
             terminalHeader.Finish();
 
             int gw = split ? Mathf.Clamp(splitX - left, 190, w - 190) : page == Page.Graphics ? w : 0;
@@ -268,7 +288,7 @@ namespace Bogu.Ide.UnityUI
             }
             consoleText = latestText;
             var lines = Wrap(consoleText, w);
-            int max = Math.Max(0, lines.Count - count);
+            int max = consoleLimit = Math.Max(0, lines.Count - count);
             int[] offsets = new int[lines.Count];
             for (int i = 1; i < offsets.Length; i++)
             {
@@ -295,6 +315,7 @@ namespace Bogu.Ide.UnityUI
             };
             region.Context = () =>
             {
+                focus = Focus.Console;
                 BeginMenu();
                 Item(L("复制所选", "Copy selection"), CopyConsole);
                 Item(L("清空控制台", "Clear console"), session.ClearConsole);
@@ -349,19 +370,19 @@ namespace Bogu.Ide.UnityUI
             for (int i = ncols * caseScroll; i < samples.Length && i < ncols * (caseScroll + 1); i++)
             {
                 int value = samples[i], x = 12 + i % ncols * 64;
-                cases.Box(x, 0, 58, 23, session.BatchSize == value ? Shade : Panel);
+                cases.Box(x, 0, 58, 23, !incompleteInput && session.BatchSize == value ? Shade : Panel);
                 cases.Center(value.ToString(), x + 29, 12, White, Face.Small);
-                Button(terminal, x, 26, 58, 24, () => { custom = value.ToString(); session.BatchSize = value; focus = Focus.Source; });
+                Button(terminal, x, 26, 58, 24, () => { custom = value.ToString(); incompleteInput = false; session.BatchSize = value; focus = Focus.Source; });
             }
             if (session.AllowCustom)
             {
                 var edit = terminal.Row(54, 25);
                 edit.Write(L("自定义", "Custom"), 12, 12, Dim, Face.Small);
-                edit.Box(78, 0, 80, 24, focus == Focus.Input ? Shade : Panel);
+                edit.Box(78, 0, 108, 24, focus == Focus.Input ? Shade : Panel);
                 edit.Write(custom + (focus == Focus.Input ? "|" : ""), 83, 12, White, Face.Small);
-                Button(terminal, 78, 54, 80, 24, () => { focus = Focus.Input; custom = ""; });
+                Button(terminal, 78, 54, 108, 24, () => { focus = Focus.Input; custom = ""; incompleteInput = true; });
             }
-            bool ok = session.BatchSize >= session.MinInput && session.BatchSize <= session.MaxInput;
+            bool ok = !incompleteInput && session.BatchSize >= session.MinInput && session.BatchSize <= session.MaxInput;
             var foot = terminal.Row(81, 32);
             foot.Write(session.MinInput + " - " + session.MaxInput, 12, 13, ok ? Dim : Red, Face.Small);
             foot.Write(L("运行", "Run"), 109, 13, ok ? Green : Red);

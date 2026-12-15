@@ -47,6 +47,7 @@ namespace Bogu.Ide.UnityUI
         public static int Advance(char c, Face face)
         {
             if (char.IsLowSurrogate(c)) return 0;
+            if (face == Face.Small && (c == '。' || c == '、')) return 6;
             if (c > 126) return 16;
             int width = face == Face.Normal ? 9 : face == Face.Small ? 8 : 10;
             return c == '\t' ? 4 * width : width;

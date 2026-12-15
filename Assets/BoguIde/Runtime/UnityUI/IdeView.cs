@@ -50,19 +50,20 @@ namespace Bogu.Ide.UnityUI
         {
             get
             {
-                if (focus == Focus.Console)
+                if (ConsoleFocused)
                 {
                     int a = Mathf.Clamp(Math.Min(consoleAnchor, consoleEnd), 0, consoleText.Length);
                     int b = Mathf.Clamp(Math.Max(consoleAnchor, consoleEnd), a, consoleText.Length);
                     return consoleText.Substring(a, b - a);
                 }
-                return current?.Active == null ? "" : Active.text.Substring(Active.Start, Active.Count);
+                return !SourceFocused || Active == null ? "" : Active.text.Substring(Active.Start, Active.Count);
             }
         }
 
         private IdeSession session;
+        private Action onClosed;
         private bool GraphicsEnabled => session.HasGraphics && stage;
-        private enum Focus { Source, Tree, Console, Find, Quick, Input }
+        private enum Focus { Source, Tree, Console, Find, Quick, Input, Terminal }
         private enum Side { Files, Search, Debug }
         private enum Page { Graphics, Console, Cases, Submission }
         private enum Full { None, Source, Terminal }
@@ -98,7 +99,19 @@ namespace Bogu.Ide.UnityUI
 
         public void Bind(IdeSession value)
         {
-            session = value ?? throw new ArgumentNullException(nameof(value));
+            if (value == null) throw new ArgumentNullException(nameof(value));
+            Unbind();
+            session = value;
+            // 捕获本次绑定身份，避免旧宿主在关闭通知中换项目时清空新工作区。
+            onClosed = () =>
+            {
+                if (!ReferenceEquals(session, value)) return;
+                ClearSessionState();
+                hadClosed = true;
+                if (window)
+                    foreach (var row in window.GetComponentsInChildren<PixelLine>(true)) row.ClearLine();
+            };
+            session.Closed += onClosed;
             recoverConfirm = false;
             if (!session.IsClosed) ResetLayout();
             Refresh();
@@ -106,11 +119,35 @@ namespace Bogu.Ide.UnityUI
 
         public void Unbind()
         {
-            targets.Clear();
-            menu.Clear();
-            drag = hover = null;
-            ReleaseComposition();
+            if (session == null) return;
+            if (onClosed != null) session.Closed -= onClosed;
+            onClosed = null;
+            ClearSessionState();
             session = null;
+        }
+
+        private void OnDestroy() => Unbind();
+
+        // 关窗通知可能与重新打开同帧发生，不依赖中间是否渲染过启动器。
+        private void ClearSessionState()
+        {
+            targets.Clear();
+            Dismiss();
+            drag = hover = null;
+            main = current = new Tabs();
+            other = new Tabs();
+            backward.Clear();
+            forward.Clear();
+            collapsed.Clear();
+            expanded.Clear();
+            visibleFiles.Clear();
+            results.Clear();
+            query = scope = referenceQuery = treeFile = null;
+            consoleText = custom = "";
+            consoleAnchor = consoleEnd = 0;
+            lastError = null;
+            recoverConfirm = false;
+            ReleaseComposition();
         }
 
         private void ResetLayout()

@@ -157,11 +157,19 @@ namespace Bogu.Ide.Core
             into.Add(item);
         }
 
+        // 另一份文件可能已经使用了本文件上次释放的容量。先比较变化量再移动历史。
+        private bool Fits(string[] nextValues,int available)
+        {
+            int growth=0;
+            for(int i=0;i<values.Length;i++)growth+=nextValues[i].Length-values[i].Length;
+            return growth<=available;
+        }
+
         // 移动一组历史并保留另一个方向的记录。
-        internal bool Move(bool forward)
+        internal bool Move(bool forward,int available)
         {
             var from=forward?redo:undo;
-            if(from.Count==0) return false;
+            if(from.Count==0 || !Fits(from[from.Count-1],available))return false;
             Push(forward?undo:redo,values);
             Replace(from[from.Count-1]);
             from.RemoveAt(from.Count-1);
@@ -169,12 +177,13 @@ namespace Bogu.Ide.Core
         }
 
         // 单区域与单文件恢复均可撤销。
-        internal bool Reset(string id=null)
+        internal bool Reset(int available,string id=null)
         {
             var copy=(string[])values.Clone();
             for(int i=0;i<values.Length;i++)
                 if(spec.Parts[i].Kind!=EditKind.ReadOnly && (id==null || spec.Parts[i].Id==id))
                     copy[i]=spec.Parts[i].Text;
+            if(!Fits(copy,available))return false;
             if(!copy.SequenceEqual(values))
             {
                 Push(undo,values);

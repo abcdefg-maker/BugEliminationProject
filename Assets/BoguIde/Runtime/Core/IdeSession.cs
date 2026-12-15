@@ -166,24 +166,28 @@ namespace Bogu.Ide.Core
             if(replacing || closing || !editing || secondary || IsClosed || IsMinimized || (expectedRevision>=0 && expectedRevision!=Revision)
                 || !docs.TryGetValue(path,out var doc)) return false;
             var before=doc.Text(en);
-            var remaining=Math.Min(project.MaxFileChars-doc.Size,project.MaxProjectChars-docs.Values.Sum(d=>d.Size));
+            var remaining=Available(doc);
             return Changed(path,before,doc.Edit(en,start,length,text,now(),remaining,action));
         }
 
+        // 历史、区域重置与键盘输入共用同一份实时容量。
+        private int Available(Document doc)=>Math.Min(project.MaxFileChars-doc.Size,
+            project.MaxProjectChars-docs.Values.Sum(d=>d.Size));
+
         // 可逆操作只作用于当前文档。
-        private bool Change(string path,Func<Document,bool> apply)
+        private bool Change(string path,Func<Document,int,bool> apply)
         {
             if(replacing || closing || IsClosed || IsMinimized || !docs.TryGetValue(path,out var doc) || doc.ReadOnly) return false;
             string before=doc.Text(en);
-            return Changed(path,before,apply(doc));
+            return Changed(path,before,apply(doc,Available(doc)));
         }
-        public bool Undo(string path)=>Change(path,d=>d.Move(false));
-        public bool Redo(string path)=>Change(path,d=>d.Move(true));
-        public bool ResetFile(string path)=>Change(path,d=>d.Reset());
+        public bool Undo(string path)=>Change(path,(d,n)=>d.Move(false,n));
+        public bool Redo(string path)=>Change(path,(d,n)=>d.Move(true,n));
+        public bool ResetFile(string path)=>Change(path,(d,n)=>d.Reset(n));
         public bool ResetRegion(string path,int offset)
         {
             var r=At(path,offset);
-            return r!=null && Change(path,d=>d.Reset(r.Id));
+            return r!=null && Change(path,(d,n)=>d.Reset(n,r.Id));
         }
 
         // 先提交完整的新批次，再更新各文件保存点。订阅故障不改变写盘结果。
@@ -207,6 +211,17 @@ namespace Bogu.Ide.Core
                 if(doc.Dirty)staged[doc.Path]=doc.Stage(candidate);
             }
             if(staged.Count==0)return true;
+            // 单文件保存的其他文件仍来自上次落盘。验证组合后的实际存档再推进修订。
+            if(path!=null)
+            {
+                try { Build(candidate); }
+                catch(InvalidOperationException)
+                {
+                    Notice(L("保存后将超出项目容量，请一起保存全部文件。",
+                        "The saved project would be too large. Save all files together."));
+                    return false;
+                }
+            }
             candidate.Revision++;
             try { store.Commit(project.Key,baseline.Revision,candidate.Copy()); }
             catch(Exception e){ Notice(L("保存失败，请重试","Save failed. Retry")+" · "+e.Message);return false; }

@@ -180,9 +180,9 @@ namespace Bogu.Ide.UnityUI
 
         private void SelectAll()
         {
-            if (focus == Focus.Console) { consoleAnchor = 0; consoleEnd = consoleText.Length; return; }
+            if (ConsoleFocused) { consoleAnchor = 0; consoleEnd = consoleText.Length; return; }
             if (focus == Focus.Find || focus == Focus.Quick) { selectQuery = true; return; }
-            if (Active != null) { Active.anchor = 0; Active.cursor = Active.text.Length; }
+            if (SourceFocused && Active != null) { Active.anchor = 0; Active.cursor = Active.text.Length; }
         }
 
         // 只在编辑框焦点内启用输入法。对应窗口失活或释放时恢复原来的组合模式。
@@ -294,21 +294,24 @@ namespace Bogu.Ide.UnityUI
                 else
                 {
                     if (key == KeyCode.Backspace && custom.Length > 0) custom = custom.Substring(0, custom.Length - 1);
-                    else if (char.IsDigit(e.character) && custom.Length < 9) custom += e.character;
+                    else if (custom.Length == 0 && (e.character == '-' || e.character == '+')) custom = e.character.ToString();
+                    else if (e.character >= '0' && e.character <= '9' &&
+                        custom.Length < (custom.StartsWith("-") || custom.StartsWith("+") ? 11 : 10)) custom += e.character;
                     else if (ctrl && key == KeyCode.V)
                     {
                         string value = GUIUtility.systemCopyBuffer.Trim();
-                        custom = value.Length < 11 ? value : "?";
+                        custom = value.Length <= 11 ? value : "?";
                     }
                     else return false;
-                    session.BatchSize = int.TryParse(custom, out var n) ? n : int.MinValue;
+                    incompleteInput = !int.TryParse(custom, out var n);
+                    if (!incompleteInput) session.BatchSize = n;
                 }
                 return true;
             }
             if (e.alt && (key == KeyCode.LeftArrow || key == KeyCode.RightArrow)) { History(key == KeyCode.RightArrow); return true; }
             if (key == KeyCode.F5) { if (e.shift) session.Stop(); else RunButton(); return true; }
             if (key == KeyCode.F10) { Step(); return true; }
-            if (key == KeyCode.F12) { Definition(); return true; }
+            if (key == KeyCode.F12) { if (SourceFocused) Definition(); return true; }
             if (enter && focus == Focus.Tree) { Activate(ctrl ? other : main, treeFile); return true; }
             if (focus == Focus.Tree && (key == KeyCode.UpArrow || key == KeyCode.DownArrow) && visibleFiles.Count > 0)
             {
@@ -322,8 +325,8 @@ namespace Bogu.Ide.UnityUI
             {
                 switch (key)
                 {
-                    case KeyCode.S: session.Save(e.shift ? null : Active?.path); break;
-                    case KeyCode.W: CloseTab(current, Active); break;
+                    case KeyCode.S: if (e.shift || SourceFocused || focus == Focus.Tree) session.Save(e.shift ? null : Active?.path); break;
+                    case KeyCode.W: if (SourceFocused || focus == Focus.Tree) CloseTab(current, Active); break;
                     case KeyCode.F: Search(e.shift); break;
                     case KeyCode.P: QuickOpen(); break;
                     case KeyCode.B: ToggleSide(); break;
@@ -332,15 +335,31 @@ namespace Bogu.Ide.UnityUI
                     case KeyCode.A: SelectAll(); break;
                     case KeyCode.X: Copy(true); break;
                     case KeyCode.C: Copy(); break;
-                    case KeyCode.V: if (focus != Focus.Console) Apply(GUIUtility.systemCopyBuffer, true); break;
+                    case KeyCode.V: if (CanWrite(Active)) Apply(GUIUtility.systemCopyBuffer, true); break;
                     case KeyCode.Z: Undo(e.shift); break;
                     case KeyCode.Y: Undo(true); break;
                     default: return false;
                 }
                 return true;
             }
-            if (Active == null || focus == Focus.Console) return false;
-            if (focus == Focus.Tree) focus = Focus.Source;
+            if (ConsoleFocused)
+            {
+                int rows = Math.Max(1, (terminal.H - 8) / 20);
+                switch (key)
+                {
+                    case KeyCode.UpArrow: consoleScroll--; break;
+                    case KeyCode.DownArrow: consoleScroll++; break;
+                    case KeyCode.PageUp: consoleScroll -= rows; break;
+                    case KeyCode.PageDown: consoleScroll += rows; break;
+                    case KeyCode.Home: consoleScroll = 0; break;
+                    case KeyCode.End: consoleScroll = consoleLimit; break;
+                    default: return false;
+                }
+                consoleScroll = Mathf.Clamp(consoleScroll, 0, consoleLimit);
+                following = consoleScroll == consoleLimit;
+                return true;
+            }
+            if (!SourceFocused || Active == null) return false;
             var d = Active;
             int next = d.cursor;
             switch (key)

@@ -72,7 +72,8 @@ namespace Bogu.Ide.UnityUI
         {
             int count = Math.Max(1, (panel.H - 2) / 21);
             int max = Mathf.Max(0, d.starts.Length - count);
-            int maxPan = Mathf.Max(0, d.maxWidth - panel.W + 86);
+            int usable = panel.W - (panel.X + panel.W == Right ? 48 : 0);
+            int maxPan = Mathf.Max(0, d.maxWidth - usable + 86);
             d.pan = Mathf.Clamp(d.pan, 0, maxPan);
             d.scroll = Mathf.Clamp(d.scroll, 0, max);
             bool draftMatches = !session.SnapshotChanged || d.snapshot;
@@ -129,7 +130,7 @@ namespace Bogu.Ide.UnityUI
                     if (value[k] != ' ') break;
                     if (baseX + k * 10 >= 52) line.Box(baseX + k * 10, 0, 1, 21, Ink(0x334041));
                 }
-                Highlight(line, value, baseX, 10, panel.W);
+                Highlight(line, value, baseX, 10, usable);
                 var diagnostic = d.snapshot ? null : session.Diagnostics.FirstOrDefault(a => a.File == d.path && a.Line == number);
                 if (diagnostic != null && diagnostic.Column > 0)
                 {
@@ -138,6 +139,7 @@ namespace Bogu.Ide.UnityUI
                 }
                 if (current == tabs && d.Row == index && CanWrite(d) && focus == Focus.Source)
                     line.Box(baseX + d.Pixels(d.cursor), 1, 1, 18, White);
+                if (usable < panel.W) line.Box(usable, 0, panel.W - usable, 21, Ink(0x191e21));
                 line.Box(0, 0, 51, 21, active ? bg : Ink(0x1b2023));
                 if (changed.Any(r => r.Start <= end && r.Start + r.Length >= start)) line.Box(53, 1, 2, 19, Gold);
                 line.Box(50, 0, 1, 21, active ? Ink(0x435655) : Ink(0x283032));
@@ -149,6 +151,30 @@ namespace Bogu.Ide.UnityUI
                 if (diagnostic != null) line.Write("!", 38, 10, diagnostic.Warning ? Gold : Red, Face.Strong);
             }
             ScrollThumb(panel, max, d.scroll, n => d.scroll = n);
+            DrawHorizontalScroll(panel, d, usable, maxPan);
+        }
+
+        // 水平方向保留固定行号栏。拖动滑块、点击轨道和 Shift + 滚轮使用同一偏移量。
+        private int horizontalGrip;
+        private void DrawHorizontalScroll(IdePanel panel, DocumentView d, int width, int max)
+        {
+            if (max <= 0) return;
+            const int start = 56;
+            int track = width - start - 10;
+            int size = Mathf.Clamp(Mathf.RoundToInt((float)track * track / (track + max)), 25, track - 1);
+            int head = start + Mathf.RoundToInt((track - size) * (d.pan / (float)max));
+            var bar = panel.Row();
+            bar.Box(start, panel.H - 8, track, 4, Panel);
+            bar.Box(head, panel.H - 8, size, 4, Ink(0x657977));
+            Action<Vector2> seek = pos => d.pan = Mathf.RoundToInt(Mathf.Clamp01((pos.x - panel.X - start - horizontalGrip) / (track - size)) * max);
+            var handle = Button(panel, start, panel.H - 11, track, 8, () => seek(mouse), L("左右滚动 · Shift + 滚轮", "Pan · Shift + wheel"));
+            handle.Down = () =>
+            {
+                int offset = (int)mouse.x - panel.X - head;
+                horizontalGrip = offset >= 0 && offset < size ? offset : size / 2;
+            };
+            handle.Drag = seek;
+            handle.Scroll = n => d.pan = Mathf.Clamp(d.pan + n * 30, 0, max);
         }
 
         private void ScrollThumb(IdePanel panel, int maximum, int first, Action<int> scroll)
@@ -156,9 +182,10 @@ namespace Bogu.Ide.UnityUI
             if (maximum <= 0) return;
             int h = Mathf.Clamp(panel.H * panel.H / (panel.H + maximum * 21), 15, panel.H);
             var bar = panel.Row();
-            bar.Box(panel.W - 5, (panel.H - h) * first / maximum, 4, h, Ink(0x52615e));
+            int edge = panel.W - ((panel == source || panel == reference) && panel.X + panel.W == Right ? 42 : 0);
+            bar.Box(edge - 5, (panel.H - h) * first / maximum, 4, h, Ink(0x52615e));
             Action<Vector2> seek = pos => scroll(Mathf.RoundToInt(Mathf.Clamp01((pos.y - panel.Y - h * 0.5f) / Mathf.Max(1, panel.H - h)) * maximum));
-            Button(panel, panel.W - 7, 0, 7, panel.H, () => seek(mouse)).Drag = seek;
+            Button(panel, edge - 7, 0, 7, panel.H, () => seek(mouse)).Drag = seek;
         }
 
         private static void Highlight(PixelLine line, string value, int x, int y, int limit)
@@ -177,6 +204,14 @@ namespace Bogu.Ide.UnityUI
                 else if ("(){}".IndexOf(c) >= 0) ink = value.StartsWith("        ", StringComparison.Ordinal) ? Cyan :
                     value.Contains("for ") || value.Trim() == "}" && value[0] == ' ' ? Violet : value.Contains("const ") ? Lilac : Gold;
                 else if (m.Index + word.Length < value.Length && value[m.Index + word.Length] == '(' && char.IsLetter(c)) ink = Cream;
+                if (x + IdeTypeface.Width(word, Face.Code) > limit)
+                {
+                    int end = 0, at = x;
+                    while (end < word.Length && at + IdeTypeface.Advance(word[end], Face.Code) <= limit)
+                        at += IdeTypeface.Advance(word[end++], Face.Code);
+                    line.Write(word.Substring(0, end), x, y, ink, Face.Code);
+                    break;
+                }
                 x = line.Write(word, x, y, ink, Face.Code);
             }
         }

@@ -23,7 +23,7 @@ using UnityEditor.SceneManagement;
 
 namespace Bogu.Ide.Tests.Play
 {
-    public sealed class SandboxInteractions
+    public sealed partial class SandboxInteractions
     {
         private const string Path = "Assets/BoguIde/Scenes/IdeSandbox.unity";
         private const string Main = "src/main.c";
@@ -292,6 +292,21 @@ namespace Bogu.Ide.Tests.Play
             Assert.IsEmpty(Session.Breakpoints);
             Assert.IsEmpty(Session.Marks);
             Assert.IsEmpty(Session.ConsoleText);
+            yield return null;
+
+            // 外部宿主在同帧关闭又打开时，中间没有 LateUpdate。
+            Click(560, 53);
+            Assert.AreEqual("README.md", view.PrimaryPath);
+            Drag(280, 53, 812, 176);
+            Assert.AreEqual(Main, view.SecondaryPath);
+            Assert.IsTrue(host.RequestClose());
+            Session.Reopen();
+            view.Refresh();
+            Assert.AreEqual(Session.DefaultFile, view.PrimaryPath);
+            Assert.IsNull(view.SecondaryPath);
+            Assert.AreEqual(0, view.SelectionLength);
+            Assert.IsFalse(view.reference.gameObject.activeInHierarchy);
+            StringAssert.Contains("main.c", Visible(view.mainPath));
         }
 
         [UnityTest]

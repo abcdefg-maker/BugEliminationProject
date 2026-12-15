@@ -23,5 +23,5 @@
     "Tests except asmdef",
     ".harness/agents/qa*"
   ],
-  "unity": "root A01、T16、Win64"
+  "unity": "root 独立 Mac 和 Windows 构建"
 }
